@@ -11,16 +11,39 @@ These projects show how I build systems that can explain an answer, recover inte
 - [A research workflow from intake to report](cases/prototype-to-report.md) — Make a multi-step research workflow usable through an app and API.
 - [Locating errors in a mesh fit](cases/mesh-diagnostics.md) — Find where a mesh fit differs and reproduce the check on a small example.
 
-## More projects
+## Product workflows
 
 | Case | What it shows |
 |---|---|
-| [Email triage and scheduling](cases/inbox-workflow.md) | Turn messages into reviewable drafts, labels, and candidate meeting slots. |
-| [Scheduled collection with replay protection](cases/scheduled-collection.md) | Handle missed runs and repeated items in a scheduled workflow. |
-| [Preparing industrial telemetry for analysis](cases/industrial-telemetry.md) | Check timing and make signal defects visible before analysis. |
-| [Parcel changes and repeatable delivery](cases/parcel-change.md) | Produce field-level changes from successive snapshots and exercise retry behavior. |
-| [Cleaning and reconciling transaction histories](cases/marketplace-histories.md) | Reconcile dated transaction records and failed work in a parallel batch. |
-| [Normalizing event listings from multiple sources](cases/event-normalization.md) | Map varied event listings into a shared shape and deal with ambiguous dates. |
-| [Harmonizing records across historical extracts](cases/early-data-preparation.md) | Reconcile duplicate records across historical extracts. |
+| [Email triage and scheduling](cases/inbox-workflow.md) | Turn an inbox into reviewable drafts, labels and candidate meeting slots. |
+| [Making visual draft decisions traceable](cases/visual-review-workspace.md) | Trace a visual decision from draft variants to a final report. |
+
+## Data pipelines and reliability
+
+| Case | What it shows |
+|---|---|
+| [Scheduled collection with replay protection](cases/scheduled-collection.md) | Recover missed work and suppress repeats. |
+| [Keeping candidate provenance through batch verification](cases/candidate-provenance.md) | Keep source evidence attached to each verification result. |
+| [Parcel changes and repeatable delivery](cases/parcel-change.md) | Produce field-level changes and exercise delivery retry behavior. |
+| [Capturing size-level stock across storefronts](cases/size-level-inventory.md) | Capture availability for each size in a product snapshot. |
+| [Cleaning and reconciling transaction histories](cases/marketplace-histories.md) | Reconcile dated transaction records and retry outcomes. |
+| [Normalizing event listings from multiple sources](cases/event-normalization.md) | Resolve varied input formats and flag ambiguous dates. |
+| [Harmonizing records across historical extracts](cases/early-data-preparation.md) | Reconcile duplicate records from historical extracts. |
+
+## Vision and annotation
+
+| Case | What it shows |
+|---|---|
+| [Turning image detections into reviewable regions](cases/image-region-extraction.md) | Inspect how predicted regions overlap before reviewing detections. |
+| [Building and checking pixel-level annotation masks](cases/segmentation-labels.md) | Open the exact class mask and compare it with the review overlay. |
+
+## Time series and simulation
+
+| Case | What it shows |
+|---|---|
+| [Explaining a multi-timeframe market screen](cases/market-research-dashboard.md) | Trace a screening decision back to underlying bars and time windows. |
+| [Preparing industrial telemetry for analysis](cases/industrial-telemetry.md) | Identify timing defects before analyzing sensor data. |
+| [Separating operating baselines from forecasts](cases/industrial-signal-modeling.md) | Compare observation timestamps with both baseline and forecast outputs. |
+| [Tracing vehicle arrivals through a parking simulation](cases/parking-flow-simulation.md) | Track how a capacity limit creates a queue. |
 
 [GitHub profile](https://github.com/Me-AU) · [Complete public project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)

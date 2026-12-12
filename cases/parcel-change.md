@@ -26,14 +26,16 @@ flowchart LR
 
 | Step | Example |
 |---|---|
-| Input | The prior snapshot has `P-101` at area `120` and `P-102` at area `80`.|The new snapshot has `P-101` at `125`, leaves `P-102` unchanged, and adds `P-103` at `95`.|Expected export lists `P-101` changed (`120` to `125`) and `P-103` added. Replaying the same snapshot produces no new changes. |
-| Processing | Three offline fixture tests exercised repeat/add/change handling, state preservation on empty or invalid input, and simulated delivery retries. The public tool illustrates the comparison with fabricated CSVs. |
-| Expected output | Downstream users can inspect the field-level changes. The isolated delivery step makes retries testable without a live destination. |
+| Input | The prior snapshot has `P-101` at area `120` and `P-102` at area `80`. |
+| Processing | The new snapshot has `P-101` at `125`, leaves `P-102` unchanged, and adds `P-103` at `95`. |
+| Expected output | Expected export lists `P-101` changed (`120` to `125`) and `P-103` added. Replaying the same snapshot produces no new changes. |
 
 ## What the design enables
 
-undefined
+Downstream users can inspect the field-level changes. The isolated delivery step makes retries testable without a live destination.
 
 ## Verification
+
+Three offline fixture tests exercised repeat/add/change handling, state preservation on empty or invalid input, and simulated delivery retries. The public tool illustrates the comparison with fabricated CSVs.
 
 [Try Parcel Snapshot Diff](https://github.com/Me-AU/parcel-snapshot-diff)

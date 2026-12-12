@@ -26,17 +26,17 @@ flowchart LR
 
 | Step | Example |
 |---|---|
-| Input | Which deliveries slipped and why?|Report A records a delayed delivery on Tuesday. Report B mentions maintenance but gives no reason for the delay.|One Tuesday delay is supported by Report A. Cause remains undetermined. |
-| Processing | Twelve focused source-budget regression cases passed in the reviewed checkout. These tests covered how the workflow handled the available sources. Answer accuracy on live investigations was outside those checks. |
-| Expected output | An answer can remain useful when the evidence is incomplete. In this example it confirms the delay and makes the unresolved cause visible. |
+| Input | Which deliveries slipped and why? |
+| Processing | Report A records a delayed delivery on Tuesday. Report B mentions maintenance but gives no reason for the delay. |
+| Expected output | One Tuesday delay is supported by Report A. Cause remains undetermined. |
 
 ## What the design enables
 
-undefined
+An answer can remain useful when the evidence is incomplete. In this example it confirms the delay and makes the unresolved cause visible.
 
 ## Verification
 
-undefined
+Twelve focused source-budget regression cases passed in the reviewed checkout. These tests covered how the workflow handled the available sources. Answer accuracy on live investigations was outside those checks.
 
 ## Try the evidence trace
 

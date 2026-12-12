@@ -26,14 +26,14 @@ flowchart LR
 
 | Step | Example |
 |---|---|
-| Input | Sensor `DEMO-A` reports at 12:00:00, repeats at 12:00:00, and reports again at 12:00:02.|An illustrative quality summary flags one repeated timestamp and a gap at 12:00:01.|The interval summary shows the observed readings and exposes the missing second for review. |
-| Processing | The audit matched the preparation notebooks to a task report and verified a whole-second timestamp check. Subsecond behavior and model quality remain open. |
-| Expected output | The prepared series makes timing defects visible before the readings inform downstream analysis. |
+| Input | Sensor `DEMO-A` reports at 12:00:00, repeats at 12:00:00, and reports again at 12:00:02. |
+| Processing | An illustrative quality summary flags one repeated timestamp and a gap at 12:00:01. |
+| Expected output | The interval summary shows the observed readings and exposes the missing second for review. |
 
 ## What the design enables
 
-undefined
+The prepared series makes timing defects visible before the readings inform downstream analysis.
 
 ## Verification
 
-undefined
+The audit matched the preparation notebooks to a task report and verified a whole-second timestamp check. Subsecond behavior and model quality remain open.

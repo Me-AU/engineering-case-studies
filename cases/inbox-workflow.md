@@ -26,14 +26,14 @@ flowchart LR
 
 | Step | Example |
 |---|---|
-| Input | A sender requests a 30-minute call tomorrow. A second sender asks for a decision. A third shares a progress update.|The example calendar has a busy block from 10:00 to 11:00.|The review queue shows candidate slots at 09:30 and 11:30, a reply draft for the decision, and a label for the update. |
-| Processing | Two isolated calendar-helper checks passed. A third found that just after a half-hour boundary the helper could propose an elapsed time. Full Gmail and Calendar integration was outside the verification. |
-| Expected output | A reviewer can assess both the proposed communication and the available slots before acting. |
+| Input | A sender requests a 30-minute call tomorrow. A second sender asks for a decision. A third shares a progress update. |
+| Processing | The example calendar has a busy block from 10:00 to 11:00. |
+| Expected output | The review queue shows candidate slots at 09:30 and 11:30, a reply draft for the decision, and a label for the update. |
 
 ## What the design enables
 
-undefined
+A reviewer can assess both the proposed communication and the available slots before acting.
 
 ## Verification
 
-undefined
+Two isolated calendar-helper checks passed. A third found that just after a half-hour boundary the helper could propose an elapsed time. Full Gmail and Calendar integration was outside the verification.

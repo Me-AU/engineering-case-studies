@@ -26,14 +26,16 @@ flowchart LR
 
 | Step | Example |
 |---|---|
-| Input | Nine corresponding vertices. The fitted mesh displaces vertices 5 and 6 by 0.20 and 0.10 coordinate units.|The paired distances contain seven zeros and the two known offsets.|Maximum distance is 0.20 and RMSE is about 0.0745. The detailed output isolates the two affected vertices. |
-| Processing | Ten synthetic assertions passed across the reviewed original metric variants. The independent public tool also passed four tests. These checks establish behavior on controlled inputs. |
-| Expected output | A researcher can inspect whether an aggregate error comes from a broad shift or a small region before interpreting the fit. |
+| Input | Nine corresponding vertices. The fitted mesh displaces vertices 5 and 6 by 0.20 and 0.10 coordinate units. |
+| Processing | The paired distances contain seven zeros and the two known offsets. |
+| Expected output | Maximum distance is 0.20 and RMSE is about 0.0745. The detailed output isolates the two affected vertices. |
 
 ## What the design enables
 
-undefined
+A researcher can inspect whether an aggregate error comes from a broad shift or a small region before interpreting the fit.
 
 ## Verification
+
+Ten synthetic assertions passed across the reviewed original metric variants. The independent public tool also passed four tests. These checks establish behavior on controlled inputs.
 
 [Run Mesh Fit Diagnostics](https://github.com/Me-AU/mesh-fit-diagnostics)

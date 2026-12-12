@@ -26,14 +26,14 @@ flowchart LR
 
 | Step | Example |
 |---|---|
-| Input | Submit sample request `DEMO-104`.|The app first displays `received`, then `processing`. The illustrative processor returns a stubbed result.|The status page shows `complete`, and the request ID resolves to the sample report. |
-| Processing | The reviewed checkout contains my changes in UI, backend, and test paths. Full end-to-end application execution was outside the verification. |
-| Expected output | The visible status gives users a way to come back to a submission while processing is underway and retrieve the report once it is ready. |
+| Input | Submit sample request `DEMO-104`. |
+| Processing | The app first displays `received`, then `processing`. The illustrative processor returns a stubbed result. |
+| Expected output | The status page shows `complete`, and the request ID resolves to the sample report. |
 
 ## What the design enables
 
-undefined
+The visible status gives users a way to come back to a submission while processing is underway and retrieve the report once it is ready.
 
 ## Verification
 
-undefined
+The reviewed checkout contains my changes in UI, backend, and test paths. Full end-to-end application execution was outside the verification.
