@@ -43,6 +43,7 @@ These projects show how I build systems that can explain an answer, recover inte
 | [Action-segmentation batching](cases/action-segmentation-batching.md) | Follow two clips through padding, target masks and a CPU training step. |
 | [Python 3 renderer compatibility](cases/renderer-python3.md) | Trace the Python 3 batch-loop change in a face-reconstruction fork. |
 | [Aerial annotation overlap](cases/aerial-annotation-overlap.md) | Review candidate pairs in the overlap between invented image tiles. |
+| [Geometry surface preparation](cases/geometry-surface-preparation.md) | Follow mesh regions and UV coordinates through material assignment. |
 
 ## Time series and simulation
 
