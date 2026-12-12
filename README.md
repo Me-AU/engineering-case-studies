@@ -17,6 +17,7 @@ These projects show how I build systems that can explain an answer, recover inte
 |---|---|
 | [Email triage and scheduling](cases/inbox-workflow.md) | Turn an inbox into reviewable drafts, labels and candidate meeting slots. |
 | [Making visual draft decisions traceable](cases/visual-review-workspace.md) | Trace a visual decision from draft variants to a final report. |
+| [Coursework document retrieval](cases/coursework-document-retrieval.md) | Check the sources a support assistant retrieves before generating a reply. |
 
 ## Data pipelines and reliability
 
@@ -29,6 +30,9 @@ These projects show how I build systems that can explain an answer, recover inte
 | [Cleaning and reconciling transaction histories](cases/marketplace-histories.md) | Reconcile dated transaction records and retry outcomes. |
 | [Normalizing event listings from multiple sources](cases/event-normalization.md) | Resolve varied input formats and flag ambiguous dates. |
 | [Harmonizing records across historical extracts](cases/early-data-preparation.md) | Reconcile duplicate records from historical extracts. |
+| [Publication-date audit](cases/publication-date-audit.md) | Reconcile a first pass, a broader retry, and an exception list by URL. |
+| [Electronics comparison records](cases/comparison-records.md) | Preserve price, shipping, condition, and warranty as distinct fields. |
+| [Incremental exports during a source outage](cases/recurring-record-exports.md) | Replay three batches and download the changes while one source is unavailable. |
 
 ## Vision and annotation
 
@@ -38,6 +42,7 @@ These projects show how I build systems that can explain an answer, recover inte
 | [Building and checking pixel-level annotation masks](cases/segmentation-labels.md) | Open the exact class mask and compare it with the review overlay. |
 | [Action-segmentation batching](cases/action-segmentation-batching.md) | Follow two clips through padding, target masks and a CPU training step. |
 | [Python 3 renderer compatibility](cases/renderer-python3.md) | Trace the Python 3 batch-loop change in a face-reconstruction fork. |
+| [Aerial annotation overlap](cases/aerial-annotation-overlap.md) | Review candidate pairs in the overlap between invented image tiles. |
 
 ## Time series and simulation
 

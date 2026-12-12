@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>County Records Pipeline Demo</title><style>:root{--navy:#142538;--ink:#183047;--teal:#087f76;--line:#dce5e9;--paper:#f1f5f6;--muted:#506679}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "Segoe UI",Arial,sans-serif}main{max-width:1110px;margin:auto;padding:34px 26px}.hero{background:var(--navy);color:white;padding:34px 40px;border-radius:18px;border-top:5px solid #50d5bd}.kicker{color:#6be7d0;text-transform:uppercase;letter-spacing:.16em;font-weight:700;font-size:11px}h1{font-size:clamp(30px,5vw,54px);line-height:1.06;letter-spacing:-.045em;margin:12px 0}h2{font-size:22px;line-height:1.2;margin:0 0 10px}h3{font-size:15px;margin:0 0 5px}p{margin:0 0 10px}.hero p{max-width:660px;color:#d4e5eb;margin-bottom:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.card,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:16px 20px}.panel{margin:14px 0}.number{font-size:32px;font-weight:750;color:var(--teal);line-height:1.15}.label,small{color:var(--muted);font-size:13px}.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.step{background:#e7f7f3;border-radius:9px;padding:10px}.step strong{display:block}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}button{font:inherit;font-weight:650;border:1px solid #adc6c8;border-radius:8px;background:white;color:var(--ink);padding:8px 13px;cursor:pointer}button[aria-pressed=true]{background:#086d66;color:white;border-color:#086d66}button:disabled{opacity:.45;cursor:default}button:focus-visible{outline:3px solid #ca8c20;outline-offset:2px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--muted)}td{font-size:13px}.tag{display:inline-block;padding:1px 7px;border-radius:10px;background:#dff5ef;color:#075f54;font-weight:700;white-space:nowrap}.warn{background:#fff0cc;color:#71490b}.neutral{background:#e9eef2;color:#42586d}.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}.bar{height:10px;background:#e1ebed;border-radius:20px;margin:4px 0 11px;overflow:hidden}.bar span{display:block;height:100%;background:var(--teal)}footer{margin:14px 0 0;color:var(--muted);font-size:12px}@media(max-width:700px){main{padding:14px}.hero{padding:25px 20px}.flow{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.card{padding:10px}.number{font-size:24px}}@page{size:A4;margin:13mm}@media print{body{background:white;font-size:11px;print-color-adjust:exact;-webkit-print-color-adjust:exact}main{padding:0;max-width:none}.hero{padding:22px 26px}h1{font-size:35px}h2{font-size:17px}.panel,.card{padding:10px 13px;break-inside:avoid}.panel{margin:9px 0}.grid{margin:10px 0}.number{font-size:26px}.label,small,footer{font-size:10px}.step{padding:8px}}</style><main><header class="hero"><div class="kicker">Interactive demo · Synthetic public records</div><h1>County records<br>batch review</h1><p>Run consecutive collection batches and see how the pipeline exports new and changed records while retaining history.</p></header>
+<div class="actions" aria-label="Collection batch"><button data-index="0">Day 1 · Initial import</button><button data-index="1">Day 2 · Repeat and update</button><button data-index="2">Day 3 · Source unavailable</button><button id="download">Download batch CSV</button></div>
+<p id="narrative" aria-live="polite"></p><div class="grid" id="metrics"></div>
+<section class="panel"><h2>Batch decisions</h2><div class="scroll"><table><thead><tr><th>County / record</th><th>Document</th><th>Decision</th><th>Reason</th></tr></thead><tbody id="events"></tbody></table></div></section>
+<div class="split"><section class="panel"><h2>Saved record state</h2><div class="scroll"><table><thead><tr><th>County / record</th><th>Status</th><th>Last seen</th></tr></thead><tbody id="state"></tbody></table></div></section><section class="panel"><h2>Incremental export</h2><div class="scroll"><table><thead><tr><th>County / record</th><th>Status</th><th>Change</th></tr></thead><tbody id="exports"></tbody></table></div></section></div>
+<footer>Illustrative implementation for county collection. Runs locally with generated fixtures.</footer></main><script>
+const record = (county,id,document,status) => ({county,id,document,status,source:'https://example.com/'+county.toLowerCase()+'/'+id});
+const batches = [
+ {date:'2025-09-15',description:'The first run establishes the master list and exports three new records.', records:[record('Alder','PR-1042','Notice of sale','Filed'),record('Alder','PR-1051','Lien release','Recorded'),record('Cedar','PR-1042','Deed transfer','Recorded')]},
+ {date:'2025-09-16',description:'One record repeats, one changes status and one is new. The same record ID can appear in different counties.', records:[record('Alder','PR-1042','Notice of sale','Withdrawn'),record('Alder','PR-1051','Lien release','Recorded'),record('Cedar','PR-1108','Tax lien','Filed')]},
+ {date:'2025-09-17',description:'Alder County is temporarily unavailable. Its saved status remains intact while Cedar County continues processing.', unavailable:'Alder', records:[record('Cedar','PR-1042','Deed transfer','Recorded'),record('Cedar','PR-1108','Tax lien','Released')]}
+];
+function replay(index){
+ const state=new Map();
+ let events, exports;
+ for(const batch of batches.slice(0,index+1)){
+  events=[]; exports=[];
+  if(batch.unavailable) events.push({key:batch.unavailable,document:'County source',decision:'Fetch failed',reason:'Saved rows retained'});
+  for(const item of batch.records){
+   const key=item.county+' / '+item.id;
+   const previous=state.get(key);
+   const decision=previous ? (previous.status===item.status && previous.document===item.document ? 'Unchanged' : 'Updated') : 'New';
+   const reason=decision==='New' ? 'First observation' : decision==='Unchanged' ? 'Same document and status' : previous.status+' → '+item.status;
+   state.set(key,{...item,key,lastSeen:batch.date});
+   events.push({key,document:item.document,decision,reason});
+   if(decision!=='Unchanged') exports.push({...item,key,decision,date:batch.date});
+  }
+ }
+ return {state:[...state.values()],events,exports};
+}
+const get=id=>document.getElementById(id);
+const empty=(columns,message)=>'<tr><td colspan="'+columns+'">'+message+'</td></tr>';
+let current=[];
+function render(index){
+ const result=replay(index);
+ current=result.exports;
+ document.querySelectorAll('[data-index]').forEach(button=>button.setAttribute('aria-pressed',Number(button.dataset.index)===index));
+ get('narrative').textContent=batches[index].description;
+ get('metrics').innerHTML=[[current.length,'Rows in export'],[result.events.filter(e=>e.decision==='Unchanged').length,'Unchanged rows skipped'],[result.state.length,'Records in master']].map(([value,label])=>'<div class="card"><div class="number">'+value+'</div><div class="label">'+label+'</div></div>').join('');
+ get('events').innerHTML=result.events.map(e=>'<tr><td>'+e.key+'</td><td>'+e.document+'</td><td><span class="tag '+(e.decision==='Fetch failed'?'warn':e.decision==='Unchanged'?'neutral':'')+'">'+e.decision+'</span></td><td>'+e.reason+'</td></tr>').join('');
+ get('state').innerHTML=result.state.map(e=>'<tr><td>'+e.key+'</td><td>'+e.status+'</td><td>'+e.lastSeen+'</td></tr>').join('');
+ get('exports').innerHTML=current.map(e=>'<tr><td>'+e.key+'</td><td>'+e.status+'</td><td>'+e.decision+'</td></tr>').join('')||empty(3,'No export rows');
+ get('download').disabled=!current.length;
+}
+document.querySelectorAll('[data-index]').forEach(button=>button.onclick=()=>render(Number(button.dataset.index)));
+get('download').onclick=()=>{
+ const header=['county','record_id','document','status','source_url','batch_date','change'];
+ const rows=current.map(e=>[e.county,e.id,e.document,e.status,e.source,e.date,e.decision]);
+ const csv=[header,...rows].map(row=>row.map(value=>'"'+value.replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+ const link=document.createElement('a'); link.href=url; link.download='county-changes-'+current[0].date+'.csv'; link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+render(1);
+</script></html>
