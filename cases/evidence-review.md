@@ -37,3 +37,7 @@ undefined
 ## Verification
 
 undefined
+
+## Try the evidence trace
+
+Download [the standalone HTML demo](../demos/evidence-trace.html) and open the saved file in a browser. Select **Missing source** to see the answer retain the inspection time while marking the required signer as unknown. Select the source name to inspect the excerpt. The demo uses invented records and deterministic checks and runs locally.

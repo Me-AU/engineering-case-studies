@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evidence trace · portfolio work sample</title>
+  <style>
+    :root { color-scheme: light; --bg:#eef3f2; --paper:#fff; --ink:#152b37; --muted:#4f6470; --line:#d5e0df; --accent:#0a6559; --warm:#834311; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui,sans-serif; }
+    main { max-width:1120px; margin:auto; padding:clamp(24px,5vw,64px) clamp(16px,4vw,44px); }
+    h1,h2,h3,p { margin:0; }
+    h1 { margin-bottom:10px; font-size:clamp(2rem,6vw,3.6rem); letter-spacing:-.06em; line-height:1.05; }
+    h2 { font-size:1.23rem; letter-spacing:-.025em; }
+    h3 { font-size:1rem; }
+    header p,.note { color:var(--muted); }
+    header { max-width:660px; margin-bottom:28px; }
+    .query { margin:0 0 18px; background:#16333d; color:#f5fbfa; padding:18px 22px; border-radius:10px; }
+    .query span { display:block; font-size:.80rem; font-weight:700; color:#b7d9d3; }
+    .controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:18px; }
+    button { border:1px solid var(--accent); background:var(--paper); color:var(--accent); padding:9px 13px; border-radius:6px; cursor:pointer; font:600 .90rem system-ui,sans-serif; }
+    button[aria-pressed="true"] { background:var(--accent); color:#fff; }
+    button:focus-visible { outline:3px solid #a35721; outline-offset:3px; }
+    .grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:16px; }
+    .panel { background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:20px; }
+    .answer { border-block-end:1px solid var(--line); padding:12px 0 16px; margin-bottom:8px; }
+    .item { padding:12px 0; }
+    .item + .item { border-block-start:1px solid var(--line); }
+    .status { font-size:.81rem; font-weight:700; color:var(--accent); margin-bottom:1px; }
+    .status.unavailable { color:var(--warm); }
+    .item p + p { margin-top:5px; }
+    .source-button { margin-top:7px; padding:5px 9px; font-size:.80rem; }
+    .source-button.active { background:#d9eee9; }
+    .source-detail { background:#f5f8f7; border-left:3px solid var(--accent); margin-top:9px; padding:12px; }
+    .source-detail p { color:var(--muted); }
+    .note { font-size:.83rem; margin-top:17px; max-width:710px; }
+    @media(max-width:720px){ .grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>From question to evidence</h1>
+    <p>Follow each statement to its source, then remove a document to see which claim the answer drops.</p>
+  </header>
+  <div class="query"><span>Question</span>When is the Ridge Hall inspection, and who must sign it off?</div>
+  <div class="controls" role="group" aria-label="Available records">
+    <button type="button" id="complete" aria-pressed="true">Both records available</button>
+    <button type="button" id="missing" aria-pressed="false">Sign-off record missing</button>
+  </div>
+  <div class="grid">
+    <section class="panel" aria-labelledby="answer-heading">
+      <h2 id="answer-heading">Answer and claim checks</h2>
+      <p class="answer" id="answer" role="status"></p>
+      <div id="claims"></div>
+    </section>
+    <section class="panel" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Evidence in scope</h2>
+      <div id="sources"></div>
+      <div id="excerpt" class="source-detail"></div>
+    </section>
+  </div>
+  <p class="note">Standalone demonstration using fabricated records and deterministic checks. The example shows how available sources can limit the claims carried into an answer.</p>
+</main>
+<script>
+const records = {
+  schedule: {
+    title: 'Inspection schedule',
+    text: 'Ridge Hall — inspection scheduled for Tuesday at 10:30 a.m.'
+  },
+  policy: {
+    title: 'Inspection sign-off checklist',
+    text: 'Facilities lead sign-off is required for Ridge Hall.'
+  }
+};
+const claims = [
+  {
+    label: 'Inspection time',
+    answer: 'Ridge Hall is scheduled for Tuesday at 10:30 a.m.',
+    source: 'schedule',
+    quote: 'inspection scheduled for Tuesday at 10:30 a.m.'
+  },
+  {
+    label: 'Required sign-off',
+    answer: 'The facilities lead must sign off.',
+    unavailable: 'The required signer could not be confirmed from the available record.',
+    source: 'policy',
+    quote: 'Facilities lead sign-off is required for Ridge Hall.'
+  }
+];
+const byId = id => document.getElementById(id);
+let missing = false;
+let selected = 'schedule';
+
+function node(tag, text, cssClass) {
+  const el = document.createElement(tag);
+  if (cssClass) el.className = cssClass;
+  el.textContent = text;
+  return el;
+}
+
+function render() {
+  const inScope = missing ? ['schedule'] : ['schedule', 'policy'];
+  if (!inScope.includes(selected)) selected = inScope[0];
+  byId('complete').setAttribute('aria-pressed', String(!missing));
+  byId('missing').setAttribute('aria-pressed', String(missing));
+
+  const checked = claims.map(claim => ({
+    ...claim,
+    supported: inScope.includes(claim.source) && records[claim.source].text.includes(claim.quote)
+  }));
+  const answer = checked.map(claim => claim.supported ? claim.answer : claim.unavailable);
+  byId('answer').textContent = answer.filter(Boolean).join(' ');
+
+  const claimItems = checked.map(claim => {
+    const item = node('div', '', 'item');
+    item.append(node('p', claim.supported ? 'Supported' : 'Withheld',
+      claim.supported ? 'status' : 'status unavailable'));
+    item.append(node('h3', claim.label));
+    item.append(node('p', claim.supported ? records[claim.source].title : 'The matching source is out of scope.'));
+    return item;
+  });
+  byId('claims').replaceChildren(...claimItems);
+
+  const sourceItems = inScope.map(id => {
+    const button = node('button', records[id].title, id === selected ? 'source-button active' : 'source-button');
+    button.type = 'button';
+    button.setAttribute('aria-pressed', String(id === selected));
+    button.addEventListener('click', () => {
+      selected = id;
+      render();
+      byId('sources').querySelector('[aria-pressed="true"]').focus();
+    });
+    return button;
+  });
+  byId('sources').replaceChildren(...sourceItems);
+  byId('excerpt').replaceChildren(node('h3', records[selected].title), node('p', records[selected].text));
+}
+
+byId('complete').addEventListener('click', () => { missing = false; render(); });
+byId('missing').addEventListener('click', () => { missing = true; render(); });
+render();
+</script>
+</body>
+</html>
