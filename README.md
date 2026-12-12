@@ -36,6 +36,8 @@ These projects show how I build systems that can explain an answer, recover inte
 |---|---|
 | [Turning image detections into reviewable regions](cases/image-region-extraction.md) | Inspect how predicted regions overlap before reviewing detections. |
 | [Building and checking pixel-level annotation masks](cases/segmentation-labels.md) | Open the exact class mask and compare it with the review overlay. |
+| [Action-segmentation batching](cases/action-segmentation-batching.md) | Follow two clips through padding, target masks and a CPU training step. |
+| [Python 3 renderer compatibility](cases/renderer-python3.md) | Trace the Python 3 batch-loop change in a face-reconstruction fork. |
 
 ## Time series and simulation
 
