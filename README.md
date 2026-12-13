@@ -18,6 +18,8 @@ These projects show how I build systems that can explain an answer, recover inte
 | [Email triage and scheduling](cases/inbox-workflow.md) | Turn an inbox into reviewable drafts, labels and candidate meeting slots. |
 | [Making visual draft decisions traceable](cases/visual-review-workspace.md) | Trace a visual decision from draft variants to a final report. |
 | [Coursework document retrieval](cases/coursework-document-retrieval.md) | Check the sources a support assistant retrieves before generating a reply. |
+| [Turning a sports feed concept into a buildable MVP](cases/sports-feed-mvp.md) | Define a narrow feed contract and document which features belong to a later phase. |
+| [Teaching Python through an automation workflow](cases/teaching-automation.md) | Teach Python through a bounded, fictional automation exercise. |
 
 ## Data pipelines and reliability
 
@@ -33,6 +35,12 @@ These projects show how I build systems that can explain an answer, recover inte
 | [Publication-date audit](cases/publication-date-audit.md) | Reconcile a first pass, a broader retry, and an exception list by URL. |
 | [Electronics comparison records](cases/comparison-records.md) | Preserve price, shipping, condition, and warranty as distinct fields. |
 | [Incremental exports during a source outage](cases/recurring-record-exports.md) | Replay three batches and download the changes while one source is unavailable. |
+| [Reconciling a directory by stable identifiers](cases/directory-identity.md) | Reconcile stable IDs and surface conflicts and missing keys. |
+| [Generating comparable reports from regional listings](cases/regional-listing-reports.md) | Produce comparable regional workbooks while preserving overlap. |
+| [Keeping opportunity and company research aligned](cases/opportunity-research-joins.md) | Validate record order before and after research enrichment. |
+| [Preserving source context for moderation and review](cases/contextual-record-review.md) | Preserve a comment’s original context and collection date. |
+| [Separating research, sends and conference replies](cases/campaign-response-ledger.md) | Separate research coverage, sends and replies. |
+| [Making screenshot batches auditable](cases/capture-run-accounting.md) | Use a per-run report to distinguish recorded successes from failures. |
 
 ## Vision and annotation
 

@@ -34,6 +34,10 @@ flowchart LR
 
 Keeping the verification decision attached to a stable key preserves the difference between a plausible match and a checked result during review.
 
+## Related lookup decision
+
+A separate engagement record describes using candidate evidence to decide whether to request a paid lookup. Accuracy, savings and deployment for that work are unverified. The public example focuses on the verified provenance and parsing workstream.
+
 ## Verification
 
 Four offline normalization and parsing assertions passed in the reviewed work. External verification, identity match accuracy, and live result quality were outside those checks.

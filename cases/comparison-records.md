@@ -34,6 +34,10 @@ flowchart LR
 
 The comparison exposes the trade-off between the delivered cost and documented support terms, while retaining a source record for review.
 
+## Related extraction prototype
+
+A separate browser-rendered extraction experiment explored product details such as stock, warranty, related items and review fields. Inspectable source establishes which fields it attempted to read. The experiment has no verified delivery count and is separate from the retained comparison exports.
+
 ## Verification
 
 Inspected the retained export structure and confirmed fields for price, currency, delivery, condition, warranty and specifications. Coverage across all stores, current availability and completeness of optional fields remain unverified.
