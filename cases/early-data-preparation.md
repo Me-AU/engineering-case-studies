@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Engineering note  ·  Fictional example
 
+In my first professional role I helped decide how a research team could combine extracts that used different names for the same fields.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -25,4 +27,4 @@ A newer file can repeat an older observation. Choosing West would require a reli
 
 ## My contribution
 
-In my first professional role I worked on research data collection, parsing, restartable processing and tabular cleanup. I checked duplicate removal with fabricated rows. The conflict policy extends that example. The work shown here ends at data preparation.
+My work ran from source-specific collection and parsing through restartable processing and tabular cleanup. I tested duplicate removal with invented rows. The conflicting regions here extend that exercise to show how I would preserve an unresolved disagreement.

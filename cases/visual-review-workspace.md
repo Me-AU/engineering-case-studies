@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Offline walkthrough  ·  Fictional example
 
+I designed the flow of our team’s visual review prototype from the initial session through the final report.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -23,4 +25,4 @@ A report says “use variant B.” Which version? The title spans both columns o
 
 ## My contribution
 
-I worked on a team prototype with React and TanStack session routes, draft history and a report view. This recreated interface uses fixed layouts and scripted state. There is no live generator or persistent session.
+We needed a reviewer to see why one revision had survived while still being able to revisit alternatives. My work connected the React and TanStack session views with draft history and report selection. This recreation uses fixed layouts and scripted state, with no live generation or stored session.

@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Code walkthrough  ·  Fictional example
 
+I designed the schedule and recovery strategy for a recurring data collector.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -24,4 +26,4 @@ Blindly marking 09:15 complete on entry could lose C if it never appeared again.
 
 ## My contribution
 
-I worked on scheduling, persistence and recovery for a monitor. The independent SQLite example uses a simulated clock. Its tests also terminate a process during a write and check the next due slot on restart. The transaction covers local state only.
+Which scheduled runs are due, and which items have already been saved? I built a separate Python and SQLite example with a simulated clock to make both decisions visible. One test stops a process mid-write and checks the next due slot on restart. The transaction protects local state only.

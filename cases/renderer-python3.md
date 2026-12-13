@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Project note  ·  Fictional example
 
+I tackled Python 3 compatibility in a local face-reconstruction setup and isolated a failing batch loop in the renderer integration.
+
 <a name="example-with-invented-inputs"></a>
 
 <a name="architecture"></a>
@@ -22,4 +24,4 @@ I checked iteration in isolation. The native TensorFlow library, reconstruction 
 
 ## My contribution
 
-My [public fork change](https://github.com/Me-AU/Deep3DFaceReconstruction/commit/9d2df721f0e9b5803b40846e939f72c5a86a6605) corrected a clone link. The compatibility change is in my local renderer integration. The renderer belongs to [Google’s mesh renderer project](https://github.com/google/tf_mesh_renderer), and [Microsoft’s research team](https://github.com/microsoft/Deep3DFaceReconstruction) developed the reconstruction model.
+My [public fork change](https://github.com/Me-AU/Deep3DFaceReconstruction/commit/9d2df721f0e9b5803b40846e939f72c5a86a6605) corrected the clone link. The loop change remains local. [Google’s mesh renderer project](https://github.com/google/tf_mesh_renderer) supplied the renderer, and [Microsoft’s research team](https://github.com/microsoft/Deep3DFaceReconstruction) developed the reconstruction model.

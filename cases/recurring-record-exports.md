@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Offline walkthrough  ·  Fictional example
 
+I built a replay of a daily export to show how I handled missing sources and previously saved records.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -24,4 +26,4 @@ Inspect the saved rows on day 3. Alder’s PR-1042 still says Withdrawn. The col
 
 ## My contribution
 
-I built the standalone example to explain incremental export and source outages. The replay uses fictional county records and rebuilds each state locally from the initial batch.
+I kept the source alongside each record ID and made the saved state visible next to the downloadable CSV. Each replay starts with the same fictional county records.

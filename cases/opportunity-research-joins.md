@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Project note  ·  Fictional example
 
+I designed the research workflow so a person could trace an enriched job listing back to the original posting.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -23,4 +25,4 @@ The company export can now contain `CO-9 → North Works`. The separate recruite
 
 ## My contribution
 
-I consolidated job discoveries and joined them to company research. I checked that a saved enrichment run preserved posting URLs in order and inspected the separate company and recruiter exports.
+I consolidated discoveries, joined company research and checked that the posting URLs stayed in order after enrichment. I also reviewed separate company and recruiter exports because a possible affiliation alone cannot establish who is responsible for a vacancy.

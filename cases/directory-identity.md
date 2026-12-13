@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Offline walkthrough  ·  Fictional example
 
+I organized the collection and cleanup of a professional directory around its registration identifiers.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -26,4 +28,4 @@ If both regions agree the flag clears. With no input, both output lists are empt
 
 ## My contribution
 
-I worked on collecting and cleaning a professional directory. I checked how the exported registration field handled missing values. This independent example uses fabricated records and a case-insensitive ID rule.
+I checked the export for missing keys because merging two blank identifiers could turn unrelated observations into a single record. In this independent script I used fictional inputs and a case-insensitive rule to demonstrate which records can be grouped and which still need a person’s judgment.

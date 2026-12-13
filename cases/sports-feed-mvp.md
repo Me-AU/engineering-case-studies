@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Project note  ·  Fictional example
 
+I turned a sports news concept into a plan for a working feed and coordinated two contributors.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -25,4 +27,4 @@ The JSON item appears first when sorted newest first. Both entries keep a route 
 
 ## My contribution
 
-I worked on news collection and backend planning and coordinated two contributors. The requirements, component notes and feature decisions document the prototype and handoff. A launch or audience size is outside that evidence.
+I planned the backend and the collection of updates from different sources, then documented which features the first feed needed and which could wait. The project reached planning and prototype handoff. The sample feed illustrates the proposed contract.

@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Engineering note  ·  Fictional example
 
+I designed the path from cleaning candidate records to matching them and checking a batch of possible matches.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -27,4 +29,4 @@ The lookup decision comes from a separate engagement. These invented responses d
 
 ## My contribution
 
-I helped design the cleanup, matching and batch verification stages. Four offline normalization and parsing checks passed. They exercised the data handling before any external identity check.
+A key decision was how to keep a verifier’s answer attached to the candidate that prompted it, especially when one input produced several possibilities. Four offline checks passed on normalization and parsing. External identity verification falls outside those checks.

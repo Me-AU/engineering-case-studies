@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Engineering note  ·  Fictional example
 
+As the data engineer on [Pricegram’s founding team](https://github.com/Me-AU/pricegram), I co-designed how buyers could compare offers across stores.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -29,4 +31,4 @@ In a separate browser-based experiment I explored reading stock, warranty, relat
 
 ## My contribution
 
-I was the data engineer on [Pricegram’s founding team](https://github.com/Me-AU/pricegram). I worked on collection and inspected retailer scripts and electronics exports for price, currency, shipping, condition, warranty and specifications. Optional fields vary across sellers.
+I built retailer crawlers and checked the electronics exports against the store scripts for price, currency, delivery, condition, warranty and specifications. Sellers varied in what they disclosed, so an absent term mattered as much as a quoted price.

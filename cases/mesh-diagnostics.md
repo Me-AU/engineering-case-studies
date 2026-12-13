@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Code walkthrough  ·  Fictional example
 
+At GeMorph, I designed tools to show our team where a 3D reconstruction differed from its reference.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -22,4 +24,4 @@ Now try the [reversed face](https://github.com/Me-AU/mesh-fit-diagnostics/blob/m
 
 ## My contribution
 
-I worked on comparing geometry in GeMorph and built the independent OBJ diagnostic. The checks cover controlled offsets and topology mismatch. They assume corresponding vertices on already aligned surfaces.
+We needed to know where the surface had moved as well as how far it had moved on average. I built this independent OBJ tool to make that decision inspectable, with known offsets and a deliberately reversed face. The measurement assumes aligned surfaces with corresponding vertices.

@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Illustrated method  ·  Fictional example
 
+I developed two ways for our GeMorph team to assign appearance to a mesh.
+
 <a name="example-with-invented-inputs"></a>
 
 <a name="architecture"></a>
@@ -20,4 +22,4 @@ The two triangles form a square. Give their corners UV coordinates between zero 
 
 ## My contribution
 
-I wrote two preprocessing tools for a team geometry project. The first colored indexed mesh regions. The second configured a material on a UV-mapped mesh in Blender. I checked the two samples on an independent diagram. It contains no original mesh or texture.
+My first tool colored indexed mesh regions. My second used Blender to assign a material through UV coordinates, letting us change the texture while keeping the shape fixed. I drew the square and checked both sample points independently of the original mesh and texture.

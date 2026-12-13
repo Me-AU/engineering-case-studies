@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Engineering note  ·  Fictional example
 
+I organized the audit around a record of every URL that still needed a date.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -24,4 +26,4 @@ I would flag an unexpected retry key separately. It cannot resolve a failure tha
 
 ## My contribution
 
-I paired titles and URLs with displayed dates and maintained the exception list. For the archived audit I reconciled the dated retries to their original exceptions and checked that the remainder matched the final list. This checks record handling, independent of the publisher’s date accuracy.
+I paired page titles and URLs with displayed dates, then traced each successful retry back to its original exception. The outstanding keys matched the final exception list. That reconciliation checks the handling of records. It cannot establish whether each publisher displayed the right date.

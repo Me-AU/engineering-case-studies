@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Engineering note  ·  Fictional example
 
+I designed the capture workflow and its run reports together.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -25,4 +27,4 @@ I would retain the individual attempt rows with timestamps and file references, 
 
 ## My contribution
 
-I worked on capture automation and run reports. The notebook includes timeout handling and the CSV formats record status or occurrence. This invented run explains how to interpret them without exposing captured pages.
+A person deciding what to retry needs to know which requests timed out and which produced a file. I built capture automation and checked the notebook’s timeout handling against the available CSV status and occurrence fields. The fictional report illustrates the accounting without exposing a captured page.

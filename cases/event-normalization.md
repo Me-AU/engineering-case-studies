@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Engineering note  ·  Fictional example
 
+I designed a collection workflow to bring several event sources into one calendar.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -30,4 +32,4 @@ Keep B in storage and out of the timed calendar. Saving the raw value makes it p
 
 ## My contribution
 
-I worked on the collection workflow connecting source-specific fetchers, date normalization and storage. The example shows how I would handle ambiguity. The exact review rule is illustrative.
+I connected source-specific collection, date normalization and storage, paying particular attention to how much the original text could tell us about the time of an event. The review queue in this example illustrates how I would handle a source that omits its locale.

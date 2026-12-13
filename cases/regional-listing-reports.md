@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Project note  ·  Fictional example
 
+I built a location-based collection workflow that carried listing data through to regional workbooks.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -24,4 +26,4 @@ Keep both D observations for regional reporting. Assuming the ID is stable acros
 
 ## My contribution
 
-I worked on the location-based collector and workbook output. I checked the common seven-column structure across saved reports. The field names and records above illustrate the counting rule with invented data.
+I checked that the saved reports shared a seven-column layout, so the same field had the same meaning across regions. I chose fictional listings for this example to illustrate why combining regional reports requires a separate decision about identity.

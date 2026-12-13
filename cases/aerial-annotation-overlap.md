@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Project note  ·  Fictional example
 
+During a computer vision internship I labeled aerial imagery and proposed a way to review the same object across adjacent images.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -25,4 +27,4 @@ I would flag one pair for visual review and keep both source annotations until t
 
 ## My contribution
 
-During a computer vision internship I labeled aerial images and proposed grouping centers into rows and columns and handling neighboring tiles. This sketch documents the design. It makes no claim of automatic stitching or detection.
+I documented how to group centers into rows and columns and compare marks inside the shared strip. The sketch illustrates a candidate for human review, with no automated stitching or detection result.

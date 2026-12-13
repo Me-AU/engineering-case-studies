@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Engineering note  ·  Fictional example
 
+I took the catalog from product discovery through cleanup, grouped CSV files and a workbook.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -27,4 +29,4 @@ Every saved detail should trace back to a listing. The reverse join finds listin
 
 ## My contribution
 
-I worked on catalog collection and cleanup through to grouped CSVs and a workbook. In the saved exports every model link had a listing. Some listing links lacked a saved detail, and the available columns varied by product group.
+To check coverage I compared the listing and detail links in both directions. Every saved model traced back to a listing, but some listings lacked a detail record. I kept that gap separate from the missing attributes that varied by product group.

@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Engineering note  ·  Fictional example
 
+I co-designed our team’s coursework assistant from document upload through retrieval and answer generation.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -22,4 +24,4 @@ For a two-result query the mock index returns positions `[1, 2]` and distances `
 
 ## My contribution
 
-I worked on preprocessing, vector retrieval, a retrieval and generation prototype and upload interface notes for the team coursework project. I ran the notebook’s chunking and retrieval helpers with fabricated text, stub embeddings and a mock index. A fixed ranking tests the handoff. It cannot measure how well a model retrieves or answers.
+I planned the upload interface and built a notebook prototype connecting preprocessing and vector search to generation. To check what the generator would receive, I ran the chunking and retrieval helpers with invented text, stub embeddings and a fixed ranking. That isolates the handoff and leaves model quality unmeasured.

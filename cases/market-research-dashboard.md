@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Offline walkthrough  ·  Fictional example
 
+I co-designed and built a Python dashboard that turned market histories into a sortable list of results.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -28,4 +30,4 @@ Check the last row with `(12 + 14) / 2` and `(9 + 10 + 12 + 14) / 4`. These calc
 
 ## My contribution
 
-I contributed to a Python dashboard that combined data, indicators and a sortable review view. A separate prototype explored pattern detection and notifications. The replay isolates the window calculation and makes no prediction or investment claim.
+I wanted a reviewer to be able to trace an indicator back to the bars that produced it. I built this replay to expose that calculation one observation at a time. Pattern detection and notifications belonged to a separate prototype. This example makes no performance prediction.

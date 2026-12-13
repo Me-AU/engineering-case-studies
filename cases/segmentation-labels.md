@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Pixel inspection  ·  Fictional example
 
+I traced room surfaces by hand and designed the checks for delivering pixel labels and review overlays.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -31,4 +33,4 @@ The door should have zero opacity in the overlay. Reading a display color as a c
 
 ## My contribution
 
-I manually traced room surfaces and checked lossless class and overlay exports. I drew the public illustration independently. It demonstrates annotation and export checks without training a model.
+The recipient needed both a machine-readable mask and a way to spot a boundary error by eye. I traced the surfaces manually and checked the lossless class and overlay exports. I drew this illustration independently to demonstrate the annotation checks. No model training was involved.

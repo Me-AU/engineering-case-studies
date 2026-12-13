@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Code walkthrough  ·  Fictional example
 
+I designed a collection pipeline to resume from the records it had already saved.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -24,4 +26,4 @@ Resume from the stored cursor. The **505,000** rows written after restart alread
 
 ## My contribution
 
-I worked on partitioning, asynchronous retrieval and intermediate writes in a collection pipeline. I built this separate SQLite demonstration to test recovery at a transaction boundary. It uses generated data and a single writer. External requests can still repeat.
+I partitioned the input, ran retrieval concurrently and saved intermediate results so a restart could pick up where the last successful write ended. For this independent experiment I paired each batch with its checkpoint in one SQLite transaction. It uses synthetic rows and a single writer. External requests can still repeat.

@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Code walkthrough  ·  Fictional example
 
+I designed industrial analyses to compare current operating behavior with a baseline and forecast future readings.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -27,4 +29,4 @@ Across 87 common timestamps the forecast’s mean absolute error is 1.1347 kW ve
 
 ## My contribution
 
-I worked on industrial analytics involving both operating behavior and forecasts. I built this independent experiment to show how the time alignment affects evaluation. Its scores describe one simulated day.
+I aligned each estimate with its target reading and checked that no forecast could see a later input. The figures describe one simulated day.

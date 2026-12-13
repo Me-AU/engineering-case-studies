@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Code walkthrough  ·  Fictional example
 
+I co-designed our team’s AI system from search planning and retrieval through to the review of individual claims.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -27,6 +29,4 @@
 
 ## My contribution
 
-I helped design how a team evidence system moves from a question to a checked answer. I worked on retrieval traces, missing citations and review of individual statements. Offline checks of the original response workflow covered incorrect references and partial answers using simulated reviews.
-
-I built the public tracer separately. Its ten tests cover deterministic rules and citation handling. Neither exercise measures live answer accuracy.
+I built retrieval traces and refined how the system reviews individual claims when a citation is missing or wrong. We exercised partial answers with simulated reviews. I built this public tracer separately. Its ten deterministic tests check citation behavior, leaving real-world answer accuracy an open question.

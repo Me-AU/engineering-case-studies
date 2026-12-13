@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Code walkthrough  ·  Fictional example
 
+I built the data preparation workflow for industrial sensor analysis around a simple rule. A forecast can use only the readings available when it is issued.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -24,4 +26,4 @@ Three isolated gaps on the final day leave **87 of 96** timestamps for [comparin
 
 ## My contribution
 
-I worked on industrial data preparation and exploratory analysis. I created this separate fixture to demonstrate how a timestamp defect changes model inputs. The first-arrival policy is specific to the example.
+I checked the original timestamps before building input windows. In this separate experiment I introduced repeats and gaps to show how they change the available training and evaluation windows. Keeping the first arrival is a rule I chose for this fixture.

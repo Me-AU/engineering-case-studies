@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Code walkthrough  ·  Fictional example
 
+I designed the workflow for comparing parcel snapshots and delivering changes to a recipient.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -27,4 +29,4 @@ A missing source is a different problem. [See what to preserve during an outage]
 
 ## My contribution
 
-I worked on snapshot ingestion, prior state and change delivery. Offline fixtures covered invalid inputs and simulated delivery retries in the original workflow. The public tool stops at the CSV report.
+The difficult decision was when a file could safely replace the previous state. I checked invalid inputs and simulated delivery retries in the original workflow. The standalone comparison here ends with the CSV so you can inspect every change.

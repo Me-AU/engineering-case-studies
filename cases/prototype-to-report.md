@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Recreated application  ·  Fictional example
 
+As technical co-founder of [GeMorph](https://github.com/Me-AU/GeMorph), I co-designed our research prototype and built the application with my two teammates.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -24,4 +26,4 @@ Keeping the receipt and report distinct lets a client display progress without t
 
 ## My contribution
 
-I worked on the Flutter screens, FastAPI backend and tests in [our GeMorph team project](https://github.com/Me-AU/GeMorph). I recreated these screens with simulated processing and an invented grid. The walkthrough illustrates the application contract independently of the research model.
+Our team needed a way for someone to leave the app and come back to the same request. I carried that decision through the Flutter status and report screens, FastAPI processing and tests for submission and retrieval. I recreated the walkthrough with simulated processing and an invented grid.

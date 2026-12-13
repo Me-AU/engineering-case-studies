@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Project note  ·  Fictional example
 
+I designed a research workflow that kept comments connected to the posts they answered.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -23,4 +25,4 @@ The capture time records when the collector observed the comment. It says nothin
 
 ## My contribution
 
-I worked on a research export that kept comments with the parent post, group reference and observation date. I checked that those fields survived export. The example stops at contextual review.
+I kept the parent post, group reference and observation date with the comment and checked those fields in the export. The invented conversation illustrates how to reconstruct context without drawing conclusions about the speaker.

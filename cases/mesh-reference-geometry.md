@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Code walkthrough  ·  Fictional example
 
+At [GeMorph](https://github.com/Me-AU/GeMorph), I designed and implemented a way to build a reference shape from aligned meshes.
+
 <a name="example-with-invented-inputs"></a>
 
 <a name="architecture"></a>
@@ -22,4 +24,4 @@ Change the second triangle’s face order to (0, 2, 1). The script refuses to av
 
 ## My contribution
 
-I added a [GeMorph](https://github.com/Me-AU/GeMorph) experiment for averaging corresponding vertices and comparing meshes. The original helper reused the first mesh’s faces when the order differed. I added the rejection check to this independent example.
+I built an experiment that averaged corresponding vertices and measured distances between shapes. The original helper reused the first mesh’s faces even when the second mesh ordered them differently. In this standalone script I added a check that rejects that mismatch.

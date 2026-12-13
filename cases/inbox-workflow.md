@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Offline walkthrough  ·  Fictional example
 
+I designed an inbox workflow that sorts messages, drafts replies and proposes meeting times for human review.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -22,4 +24,4 @@ The original scheduling helper passed two isolated checks but could offer an ela
 
 ## My contribution
 
-I worked on message and attachment handling, labels, reply drafts and meeting suggestions. I recreated the workflow with three invented messages. It never connects to a mailbox or a calendar.
+An update can take a label, a request for approval needs a draft, and a meeting suggestion needs a fresh calendar check. I connected those decisions to message and attachment handling. My three-message replay illustrates the intended rule for the unresolved scheduling defect without connecting to a mailbox or calendar.

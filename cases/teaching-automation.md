@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Project note  ·  Fictional example
 
+I built and taught a Python automation lesson around the steps involved in reading an inbox message.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -29,4 +31,4 @@ The learning objective is to distinguish decoding bytes, reading a header and ha
 
 ## My contribution
 
-I prepared and taught Python automation material using an inbox workflow to introduce programming and API concepts. This standalone exercise uses the standard library and a fabricated message. No mailbox or credentials are needed.
+I used the workflow to introduce API concepts, decoding and the choice a programmer faces when a field is missing. I wrote this standalone exercise so a learner can test that choice using only Python’s standard library and an invented message.

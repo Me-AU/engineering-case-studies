@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Engineering note  ·  Fictional example
 
+I designed the collection workflow around what a shopper could actually order.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -24,4 +26,4 @@ I keep one observation per storefront, model and size, with the time and source 
 
 ## My contribution
 
-I separated category discovery from item extraction and worked on store-specific price and size outputs. Saved extracts preserve the size states. Some database writes failed in the historical logs, so a row in an export alone cannot prove successful persistence.
+I separated category discovery from product extraction and mapped each storefront’s price and stock information down to the size level. The saved exports preserve those distinctions. The run logs also record failed database writes, so I check storage separately from extraction.

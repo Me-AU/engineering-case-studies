@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Engineering note  ·  Fictional example
 
+I organized the processing of marketplace histories around two timelines.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -24,4 +26,4 @@ B’s second attempt returned May 3 before May 1. Its history starts on May 1 ev
 
 ## My contribution
 
-I processed dated marketplace transactions and tracked parallel jobs and retries. The historical run records support reconciliation of a saved input set. The small ledger here is independent of any live marketplace.
+I kept transaction dates separate from the times collection attempts finished. I tracked parallel jobs and retries, then checked that the saved outcomes reconciled with the inputs. The example ledger uses fictional records and requires no marketplace access.

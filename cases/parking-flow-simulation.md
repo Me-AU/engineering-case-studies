@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Project note  ·  Fictional example
 
+I co-designed an AnyLogic simulation for a university project, following vehicles from arrival through routing, movement and departure.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -23,4 +25,4 @@ With a first-in, first-out queue and instant admission, C waits **5 − 2 = 3 mi
 
 ## My contribution
 
-I worked on a university parking simulation in AnyLogic. The model includes vehicle sources, route decisions, movement and exits. This is a hand calculation to illustrate a queue, independent of a calibrated simulation or site measurement.
+One question I wanted to make visible was how a full lot could conceal a queue. I calculated this example by hand to show that effect. The waiting time is illustrative and independent of any site measurement.

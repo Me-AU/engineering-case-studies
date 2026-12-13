@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Project note  ·  Fictional example
 
+I designed the research and tracking workflow for a conference outreach effort, from selecting and deduplicating organizations to enriching records and reviewing responses.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -24,4 +26,4 @@ The example has 12 researched organizations, 10 contacted and one reply attached
 
 ## My contribution
 
-I researched, deduplicated and enriched conference targets and tracked responses. The historical send reports do not establish every reply-to-campaign link. The IDs here demonstrate the linkage a reviewer would need.
+To interpret a reply, I wanted to know which invitation prompted it. The historical reports leave some links unresolved, so I used fictional IDs here to show how a reviewer could follow the full path.

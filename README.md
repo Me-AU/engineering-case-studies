@@ -2,6 +2,8 @@
 
 **Syed Ahsan Ullah Tanweer** · [Profile](https://github.com/Me-AU) · [Run the code](https://github.com/Me-AU/Me-AU/blob/main/WORK-SAMPLES.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
+I designed and built systems for research teams, products and clients. These cases pair decisions from that work with examples you can inspect. Each one separates the original project from the public demonstration.
+
 ## Start here
 
 - [Which claim survives a missing citation?](cases/evidence-review.md) · Change a source and inspect the highlighted evidence in an offline viewer.

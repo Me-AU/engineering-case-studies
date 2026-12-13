@@ -2,6 +2,8 @@
 
 [Case library](../README.md)  /  Offline walkthrough  ·  Fictional example
 
+I co-designed an industrial vision workflow that turned model detections into regions a person could inspect.
+
 <a name="what-the-design-enables"></a>
 
 <a name="example-with-invented-inputs"></a>
@@ -22,4 +24,4 @@ Choose **Intersection** and then **Union**. Each box covers 100 × 100 pixels. T
 
 ## My contribution
 
-I contributed to industrial vision work involving region segmentation and overlap handling. I also explored inference separately from the region-processing notebook. The boxes, scores and policy are invented. They illustrate the geometric decision without implying an operating threshold or measured accuracy.
+I examined overlap decisions in the segmentation notebook and explored inference separately. I chose the boxes, scores and threshold here to illustrate a tradeoff. A rule that catches duplicate boxes can also combine neighboring objects. The example uses fictional inputs and scores.
