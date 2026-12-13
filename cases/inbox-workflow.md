@@ -1,39 +1,25 @@
 # Email triage and scheduling
 
-[All engineering case studies](../README.md)
+[Case library](../README.md)  /  Offline walkthrough  ·  Fictional example
 
-An inbox can contain scheduling requests, messages that need a considered reply, and updates that only need categorizing.
+<a name="what-the-design-enables"></a>
+
+<a name="example-with-invented-inputs"></a>
+
+<a name="architecture"></a>
+
+**At 09:31 the 09:30 option should disappear.** The calendar can be completely empty at that time and the suggested start is still in the past.
+
+[Download the three-message inbox](../demos/inbox.html) and open the saved file in your browser.
+
+![The meeting request has one expired option and one conflict. The other messages produce a draft and a label.](../assets/inbox.png)
+
+Switch between 09:30 and 09:31. The 10:00–11:00 appointment blocks a 10:00 start in both views. The available 11:30 option survives. A request for approval stays in drafts and a progress update receives a label.
+
+The original scheduling helper passed two isolated checks but could offer an elapsed time just after the half hour. The walkthrough illustrates the desired behavior. The defect remains open in the original helper.
+
+<a name="verification"></a>
 
 ## My contribution
 
-I worked on the workflow for reading messages and attachments, applying labels, preparing drafts, and finding candidate meeting times.
-
-## Architecture
-
-Message parsing and routing feed three outputs: categorization, draft preparation, and calendar options. The scheduling helper can be checked in isolation for working hours, busy intervals, and time boundaries.
-
-```mermaid
-flowchart LR
-    A["Message and attachments"]
-    B["Parse and categorize"]
-    C["Choose next action"]
-    D["Draft or candidate slots"]
-    E["Human review"]
-    A --> B --> C --> D --> E
-```
-
-## Example with invented inputs
-
-| Step | Example |
-|---|---|
-| Input | A sender requests a 30-minute call tomorrow. A second sender asks for a decision. A third shares a progress update. |
-| Processing | The example calendar has a busy block from 10:00 to 11:00. |
-| Expected output | The review queue shows candidate slots at 09:30 and 11:30, a reply draft for the decision, and a label for the update. |
-
-## What the design enables
-
-A reviewer can assess both the proposed communication and the available slots before acting.
-
-## Verification
-
-Two isolated calendar-helper checks passed. A third found that just after a half-hour boundary the helper could propose an elapsed time. Full Gmail and Calendar integration was outside the verification.
+I worked on message and attachment handling, labels, reply drafts and meeting suggestions. I recreated the workflow with three invented messages. It never connects to a mailbox or a calendar.

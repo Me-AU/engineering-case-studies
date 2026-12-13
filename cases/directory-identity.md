@@ -1,41 +1,29 @@
 # Reconciling a directory by stable identifiers
 
-[All engineering case studies](../README.md)
+[Case library](../README.md)  /  Offline walkthrough  ·  Fictional example
 
-A directory export needs a reliable key for reconciling repeated observations and an exception path for records without one.
+<a name="what-the-design-enables"></a>
 
-## My contribution
+<a name="example-with-invented-inputs"></a>
 
-I worked on collecting and cleaning a professional directory. The reviewed output preserves the registration ID alongside source attributes.
-
-## Architecture
-
-```mermaid
-flowchart LR
-    A["Directory cards"]
-    B["Structured observations"]
-    C["Normalize identifiers"]
-    D["Review unmatched rows"]
-    E["Directory export"]
-    A --> B --> C --> D --> E
-```
-
-## Example with invented inputs
-
-| Step | Example |
-|---|---|
-| Input | Three fictional entries are labeled `REG‑17`, `REG‑17`, and blank. The two identified rows have different region text. |
-| Processing | Group the two identified observations under the same normalized key. Retain the conflict and put the blank key in a review queue. |
-| Expected output | One identified group and one unresolved observation. The unresolved row stays out of the verified-identity count. |
-
-## What the design enables
-
-A reviewer can distinguish a consolidated identity from an extra row whose identity still needs checking.
-
-## Verification
-
-I inspected the cleaned export and checked the identifier column. Populated identifiers were distinct in that file, and one row had a blank identifier. This verifies the export structure and exception. The directory’s current accuracy and an exact before-and-after reduction remain unverified.
+<a name="architecture"></a>
 
 ## Run the example
 
-Download [the standalone Python script](../demos/directory-id-review.py) and run `python directory-id-review.py`. It uses three invented records. The output separates identified observations, conflicting region labels, and missing-key exceptions.
+Download [the directory script](../demos/directory-id-review.py). Run `python directory-id-review.py` using Python 3.10 or later. Look for **one identified group and one exception**.
+
+| Observation | Input ID | Region |
+|---|---|---|
+| row-001 | REG-17 | North |
+| row-002 | `" reg-17 "` | Central |
+| row-003 | Empty | South |
+
+Trimming and uppercasing joins the first two observations. Their regions still disagree. Both appear under REG-17 with `requires_region_review` set to true. South remains attached to the missing-key observation in the input and row-003 enters the exception list.
+
+If both regions agree the flag clears. With no input, both output lists are empty. Grouping every blank key together would invent an identity.
+
+<a name="verification"></a>
+
+## My contribution
+
+I worked on collecting and cleaning a professional directory. I checked how the exported registration field handled missing values. This independent example uses fabricated records and a case-insensitive ID rule.

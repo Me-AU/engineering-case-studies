@@ -1,39 +1,33 @@
 # Normalizing event listings from multiple sources
 
-[All engineering case studies](../README.md)
+[Case library](../README.md)  /  Engineering note  ·  Fictional example
 
-Event feeds use different field names and date formats. A shared store needs a consistent record shape while preserving ambiguity for review.
+<a name="what-the-design-enables"></a>
+
+<a name="example-with-invented-inputs"></a>
+
+<a name="architecture"></a>
+
+Should two performances join the same calendar entry? Both sources say “Evening set,” but only one gives an unambiguous start time.
+
+- **Hall A** sends `2025-05-09 18:00 +0500`. Subtract five hours to get 13:00 UTC on May 9.
+- **Hall B** sends `09/05/25`. Either May 9 or September 5 fits. Its time zone and hour are also missing.
+
+## One format for both feeds
+
+```json
+[
+  {"source":"A","title":"Evening set","raw":"2025-05-09 18:00 +0500",
+   "start_utc":"2025-05-09T13:00:00Z","status":"ready"},
+  {"source":"B","title":"Evening set","raw":"09/05/25",
+   "start_utc":null,"status":"review"}
+]
+```
+
+Keep B in storage and out of the timed calendar. Saving the raw value makes it possible to reprocess the record when the source supplies a locale and time.
+
+<a name="verification"></a>
 
 ## My contribution
 
-I contributed to the project. The surviving source establishes how fetchers, date normalization, and persistence fit together. Ownership of individual modules was harder to trace.
-
-## Architecture
-
-Source-specific fetchers isolate the input formats. A normalization stage maps common fields and dates. Database helpers persist normalized records for downstream use.
-
-```mermaid
-flowchart LR
-    A["Source feeds"]
-    B["Dispatch to source fetcher"]
-    C["Map fields and interpret dates"]
-    D["Build common record"]
-    E["Persist"]
-    A --> B --> C --> D --> E
-```
-
-## Example with invented inputs
-
-| Step | Example |
-|---|---|
-| Input | One feed reports `2025-05-09 18:00` with a UTC offset. Another reports `09/05/25` without a locale. |
-| Processing | The first timestamp has a unique interpretation. The second could be May 9 or September 5. |
-| Expected output | Illustrative policy stores the first record with its explicit offset and marks the second date for review. |
-
-## What the design enables
-
-A downstream consumer can work with consistent fields and identify dates that require a human decision.
-
-## Verification
-
-The surviving source establishes the dispatch, normalization, and persistence design. The ambiguity policy above illustrates a design choice. Service uptime was outside verification.
+I worked on the collection workflow connecting source-specific fetchers, date normalization and storage. The example shows how I would handle ambiguity. The exact review rule is illustrative.

@@ -1,43 +1,31 @@
 # Explaining a multi-timeframe market screen
 
-[All engineering case studies](../README.md)
+[Case library](../README.md)  /  Offline walkthrough  ·  Fictional example
 
-A screen can compress a long price history into one row. The hard part is making that row traceable to the bars and time windows that produced it.
+<a name="what-the-design-enables"></a>
+
+<a name="example-with-invented-inputs"></a>
+
+<a name="architecture"></a>
+
+The screen admits DEMO-A on the fifth bar. Step back one observation to see why the same filter excluded it.
+
+[Download the chart replay](../demos/window-replay.html) and open the saved file in your browser.
+
+![A dashed line marks the first included bar. The final means are 13 and 11.25.](../assets/window-replay.png)
+
+Start at bar 1. Each step shows only closes available through that bar. The filter needs both means before making a decision.
+
+| Through bar | Last two | Last four | Short above long? |
+|---|---|---|---|
+| 4 | 9.5 | 10 | No |
+| 5 | 11 | 10.5 | Yes |
+| 6 | 13 | 11.25 | Yes |
+
+Check the last row with `(12 + 14) / 2` and `(9 + 10 + 12 + 14) / 4`. These calculations describe a screen on six invented values.
+
+<a name="verification"></a>
 
 ## My contribution
 
-I contributed to the Python dashboard, including changes to the analytical application. I also reviewed the archive for a separate chart-pattern and notification prototype.
-
-## Architecture
-
-The dashboard joined market-data inputs, indicator calculations and a sortable review surface. The reviewed variants included a Python and Eel interface. A separate prototype explored pattern detection and notification. Its saved inference artifacts represent a distinct experiment.
-
-```mermaid
-flowchart LR
-    A["Market bars"]
-    B["Window calculations"]
-    C["Screen results"]
-    D["Chart explanation"]
-    E["Research export"]
-    A --> B --> C --> D --> E
-```
-
-## Example with invented inputs
-
-| Step | Example |
-|---|---|
-| Input | Six invented closing values for `DEMO-A`: 10, 11, 9, 10, 12, 14. |
-| Processing | Compute a trailing 2-bar mean once two bars exist and a trailing 4-bar mean once four exist. The last two means are 13 and 11.25. |
-| Expected output | The illustrative filter `2-bar mean > 4-bar mean` includes the sixth bar. The chart shows where each mean came from. |
-
-![Six invented market closes with two trailing means and both end values labeled](../assets/market-screen-example.png)
-
-The plotted calculation is illustrative and uses invented prices.
-
-## What the design enables
-
-A review row can point back to its underlying series and derived values. The same row can be inspected later from an export.
-
-## Verification
-
-The retained files include dated histories, indicator snapshots and a screen export. Changes attributable to me appear in the dashboard application. The separate notifier has prototype source and sample inference artifacts. Live data operation, accuracy, and investment results were outside the audit.
+I contributed to a Python dashboard that combined data, indicators and a sortable review view. A separate prototype explored pattern detection and notifications. The replay isolates the window calculation and makes no prediction or investment claim.

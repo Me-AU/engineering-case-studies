@@ -1,39 +1,26 @@
 # Making visual draft decisions traceable
 
-[All engineering case studies](../README.md)
+[Case library](../README.md)  /  Offline walkthrough  ·  Fictional example
 
-An iterative visual task can produce several plausible drafts. The reviewer needs to see which branch was selected and how the final result relates to earlier versions.
+<a name="what-the-design-enables"></a>
+
+<a name="example-with-invented-inputs"></a>
+
+<a name="architecture"></a>
+
+A report says “use variant B.” Which version? The title spans both columns only after a second review.
+
+[Download the draft history](../demos/draft-history.html) and open the saved file in your browser.
+
+![Report R-04 selects B-2 and preserves the path from P-04 through B-1.](../assets/draft-history.png)
+
+1. **P-04** asks for a three-card exhibition poster. A-1 stacks the cards.
+2. **B-1** puts them in two columns. The reviewer chooses that branch and requests a full-width title.
+3. **B-2** keeps B-1 as its parent. The venue and time now sit together under the title.
+4. **R-04** selects B-2. Revisit A-1 and return to Report. Viewing an older draft should leave the selected revision unchanged.
+
+<a name="verification"></a>
 
 ## My contribution
 
-I worked on a team application prototype. My contribution is grounded in the inspected application checkout and its React and TanStack session routes.
-
-## Architecture
-
-The inspected UI exposes a new-session form, a session view, draft history and a final report tab. The local checkout contains scripted session data and version state. The public example uses a fictional layout design.
-
-```mermaid
-flowchart LR
-    A["New session"]
-    B["Draft variants"]
-    C["Select and revise"]
-    D["Review history"]
-    E["Final report"]
-    A --> B --> C --> D --> E
-```
-
-## Example with invented inputs
-
-| Step | Example |
-|---|---|
-| Input | Create a session to arrange three information cards on a poster. |
-| Processing | Draft A uses a single column. Draft B uses two columns. The reviewer picks B and widens the first card in a second version. |
-| Expected output | The history retains A and B, identifies B as the parent of the second version, and shows the second version in the report. |
-
-## What the design enables
-
-A reviewer can discuss an intermediate choice or recover the reasoning behind the final draft without relying on the finished image alone.
-
-## Verification
-
-Static inspection confirmed the session routes, variant and version types, scripted fixtures and report view. The public example illustrates the interaction. Live visual generation, persistence and serving were outside the checks.
+I worked on a team prototype with React and TanStack session routes, draft history and a report view. This recreated interface uses fixed layouts and scripted state. There is no live generator or persistent session.

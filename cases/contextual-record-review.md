@@ -1,37 +1,26 @@
 # Preserving source context for moderation and review
 
-[All engineering case studies](../README.md)
+[Case library](../README.md)  /  Project note  ·  Fictional example
 
-An isolated comment can be hard to interpret once it has been moved into a review spreadsheet. The parent record and collection date preserve useful context.
+<a name="what-the-design-enables"></a>
+
+<a name="example-with-invented-inputs"></a>
+
+<a name="architecture"></a>
+
+**“I’m interested.”** Read alone, the comment gives no clue what its author wants. Both lines below use that exact invented text in the same fictional museum forum.
+
+| Seen in UTC | Parent | Topic |
+|---|---|---|
+| May 8 · 10:05 | P-4 | Volunteer signup |
+| May 8 · 10:09 | P-8 | Book club |
+
+To review the second observation, open the museum forum’s P-8 announcement as captured at 10:09. The comment makes sense as a response to a reading group. Collapsing the records by text alone would lose one of those contexts.
+
+The capture time records when the collector observed the comment. It says nothing about when the author posted it.
+
+<a name="verification"></a>
 
 ## My contribution
 
-I worked on a research collection whose review export kept comments alongside the posts and groups they came from. This case focuses on evidence structure and review.
-
-## Architecture
-
-```mermaid
-flowchart LR
-    A["Source discussion"]
-    B["Capture comment observation"]
-    C["Attach parent and collection date"]
-    D["Keep source provenance"]
-    E["Review evidence"]
-    A --> B --> C --> D --> E
-```
-
-## Example with invented inputs
-
-| Step | Example |
-|---|---|
-| Input | An invented museum forum has the same comment, “I’m interested,” under a volunteer signup and a book-club announcement. |
-| Processing | Store each observation with its own parent record and capture date instead of treating the identical phrase as the same context. |
-| Expected output | Two review rows. One refers to volunteering and the other refers to a book club. |
-
-## What the design enables
-
-A reviewer can return to the source context before drawing a conclusion from a short statement.
-
-## Verification
-
-I inspected the retained comment export and verified that it separates comment text, parent-post reference, group reference, and collection date. Contact accuracy, source completeness and outreach outcomes remain unverified.
+I worked on a research export that kept comments with the parent post, group reference and observation date. I checked that those fields survived export. The example stops at contextual review.

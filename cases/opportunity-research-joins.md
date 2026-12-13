@@ -1,37 +1,26 @@
 # Keeping opportunity and company research aligned
 
-[All engineering case studies](../README.md)
+[Case library](../README.md)  /  Project note  ·  Fictional example
 
-Attaching research to the wrong opening can make a plausible-looking dataset unusable. A posting ID or URL is the anchor for the enrichment step.
+<a name="what-the-design-enables"></a>
+
+<a name="example-with-invented-inputs"></a>
+
+<a name="architecture"></a>
+
+Only the second posting has a research match. An inner join would make the first one disappear.
+
+| Before | After | Company key |
+|---|---|---|
+| JOB-1 | JOB-1 | Unresolved |
+| JOB-2 | JOB-2 | CO-9 |
+
+I attach an input position before matching. Sort the result back into that order and compare the full ID sequence with the input. A count alone would miss a substitution.
+
+The company export can now contain `CO-9 → North Works`. The separate recruiter export can hold `R-3 → CO-9 · tentative`. There is no evidence connecting R-3 to JOB-2. Keeping those tables separate prevents that inference.
+
+<a name="verification"></a>
 
 ## My contribution
 
-I worked on consolidating job discoveries and matching them against company research. Related work kept company-level and recruiter-level records in separate exports.
-
-## Architecture
-
-```mermaid
-flowchart LR
-    A["Posting observations"]
-    B["Company-level research"]
-    C["Return tentative matches"]
-    D["Join by original posting key"]
-    E["Review missing or uncertain rows"]
-    A --> B --> C --> D --> E
-```
-
-## Example with invented inputs
-
-| Step | Example |
-|---|---|
-| Input | Invented postings `JOB‑1` and `JOB‑2` refer to two organizations. A mock research result arrives for `JOB‑2` only. |
-| Processing | Join on the posting key and preserve the inbound order. Keep tentative research separate from confirmed ownership. |
-| Expected output | `JOB‑1` stays unresolved. `JOB‑2` receives a tentative match linked to its original key. |
-
-## What the design enables
-
-Preserving the posting identity and uncertainty helps a reviewer spot missing research and review a proposed match against the original opening.
-
-## Verification
-
-I compared a retained before-and-after posting pair and verified the same URL sequence after enrichment. Company and recruiter exports show separate output shapes. The check did not establish that a suggested candidate actually owned a vacancy or that the workflow ran on a live schedule.
+I consolidated job discoveries and joined them to company research. I checked that a saved enrichment run preserved posting URLs in order and inspected the separate company and recruiter exports.

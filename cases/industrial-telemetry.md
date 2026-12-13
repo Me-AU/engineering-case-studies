@@ -1,39 +1,27 @@
 # Preparing industrial telemetry for analysis
 
-[All engineering case studies](../README.md)
+[Case library](../README.md)  /  Code walkthrough  ·  Fictional example
 
-Time-series analysis starts with knowing whether the underlying timestamps have the expected precision and where samples are missing.
+<a name="what-the-design-enables"></a>
+
+<a name="example-with-invented-inputs"></a>
+
+<a name="architecture"></a>
+
+A 04:30 reading is missing. The next one, at 04:45, is 67.405 kW. Copying it backward would give a forecast access to a future measurement.
+
+[Inspect the clean grid](https://github.com/Me-AU/telemetry-baselines/blob/main/results/clean.csv) at 04:30 UTC on January 8. The timestamp exists. Its load and power cells stay blank.
+
+## Count observations before building windows
+
+1. Start with [383 arrivals](https://github.com/Me-AU/telemetry-baselines/blob/main/results/raw.csv). Keep the first arrival per timestamp, dropping seven repeats.
+2. Place 376 measurements on the 384 expected quarter hours. Leave eight gaps.
+3. Require a target and its two predecessors. The missing 04:30 observation rules out 04:30, 04:45 and 05:00. The next complete window ends at 05:15.
+
+Three isolated gaps on the final day leave **87 of 96** timestamps for [comparing the two estimates](industrial-signal-modeling.md).
+
+<a name="verification"></a>
 
 ## My contribution
 
-I contributed to the industrial data work. The surviving notebooks and project report document preparation and exploratory analysis across multiple workstreams.
-
-## Architecture
-
-Timestamp validation and signal preparation sit upstream of exploratory modeling. Separating those steps lets an analyst distinguish a source timing issue from behavior in the measured signal.
-
-```mermaid
-flowchart LR
-    A["Timestamped readings"]
-    B["Check time precision"]
-    C["Prepare time series"]
-    D["Summarize intervals"]
-    E["Explore behavior"]
-    A --> B --> C --> D --> E
-```
-
-## Example with invented inputs
-
-| Step | Example |
-|---|---|
-| Input | Sensor `DEMO-A` reports at 12:00:00, repeats at 12:00:00, and reports again at 12:00:02. |
-| Processing | An illustrative quality summary flags one repeated timestamp and a gap at 12:00:01. |
-| Expected output | The interval summary shows the observed readings and exposes the missing second for review. |
-
-## What the design enables
-
-The prepared series makes timing defects visible before the readings inform downstream analysis.
-
-## Verification
-
-The audit matched the preparation notebooks to a task report and verified a whole-second timestamp check. Subsecond behavior and model quality remain open.
+I worked on industrial data preparation and exploratory analysis. I created this separate fixture to demonstrate how a timestamp defect changes model inputs. The first-arrival policy is specific to the example.

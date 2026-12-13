@@ -1,39 +1,27 @@
 # Scheduled collection with replay protection
 
-[All engineering case studies](../README.md)
+[Case library](../README.md)  /  Code walkthrough  ·  Fictional example
 
-A recurring feed can repeat the same item, while a restart can leave the collector behind schedule.
+<a name="what-the-design-enables"></a>
+
+<a name="example-with-invented-inputs"></a>
+
+<a name="architecture"></a>
+
+At 09:32 two slots are due. That tells the collector **when** to run. It still needs item IDs to decide **what** to save.
+
+![Rollback of the 09:15 write and recovery of both due slots at 09:32](https://raw.githubusercontent.com/Me-AU/persistent-job-scheduler/main/example/timeline.svg)
+
+[Run the scheduler](https://github.com/Me-AU/persistent-job-scheduler) and inspect [the event log](https://github.com/Me-AU/persistent-job-scheduler/blob/main/example/run.json).
+
+- A and B are already stored when the 09:15 write fails after inserting C. The exception rolls back C and the slot advance.
+- On restart the 09:15 snapshot contains B and C. Save only C.
+- The 09:30 snapshot contains C and D. Save only D. The next slot is 09:45, so a repeat at 09:32 adds nothing.
+
+Blindly marking 09:15 complete on entry could lose C if it never appeared again.
+
+<a name="verification"></a>
 
 ## My contribution
 
-I worked on the monitor across scheduling, persistence, and recovery.
-
-## Architecture
-
-A schedule determines when collection is due. Stable item identities let persisted state distinguish new work from a replayed item. Recovery refers to the saved state to determine what needs to run after an interruption.
-
-```mermaid
-flowchart LR
-    A["Run schedule"]
-    B["Collect feed snapshot"]
-    C["Match persisted item identities"]
-    D["Process unseen items"]
-    E["Save run state"]
-    A --> B --> C --> D --> E
-```
-
-## Example with invented inputs
-
-| Step | Example |
-|---|---|
-| Input | The 09:00 snapshot contains `item-42`. The following run is missed. |
-| Processing | After restart, the available snapshot contains `item-42` and `item-43`. |
-| Expected output | The recovery run marks `item-42` as seen and processes `item-43` once. |
-
-## What the design enables
-
-The persisted schedule and item identities provide separate answers to two questions: whether the job should run and which records it should process.
-
-## Verification
-
-Six targeted offline fixture tests passed for scheduling and recovery. Live feeds and notification services were outside those tests.
+I worked on scheduling, persistence and recovery for a monitor. The independent SQLite example uses a simulated clock. Its tests also terminate a process during a write and check the next due slot on restart. The transaction covers local state only.

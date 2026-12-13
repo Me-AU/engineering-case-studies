@@ -1,41 +1,25 @@
 # Locating errors in a mesh fit
 
-[All engineering case studies](../README.md)
+[Case library](../README.md)  /  Code walkthrough  ·  Fictional example
 
-A single error statistic can hide a concentrated geometric defect. Per-vertex distances make it possible to inspect where the fit differs.
+<a name="what-the-design-enables"></a>
+
+<a name="example-with-invented-inputs"></a>
+
+<a name="architecture"></a>
+
+![A bright local peak on the displacement map beside the reference and fitted surfaces](https://raw.githubusercontent.com/Me-AU/mesh-fit-diagnostics/main/assets/mesh-fit-preview.png)
+
+**Peak 0.22, mean 0.013.** The bright patch shows where the fit moved. Across 1,089 synthetic vertices most points barely moved, so the average gives little warning of the peak.
+
+## Check the arithmetic on nine vertices
+
+[Run the CLI](https://github.com/Me-AU/mesh-fit-diagnostics#run-it) and open the CSV. Vertex 5 moved 0.20 units and vertex 6 moved 0.10. The other seven stayed fixed. Dividing 0.30 by nine gives a mean near 0.0333.
+
+Now try the [reversed face](https://github.com/Me-AU/mesh-fit-diagnostics/blob/main/samples/reversed-face.obj). The coordinates are identical, yet the tool rejects the changed face order before reporting a misleading zero.
+
+<a name="verification"></a>
 
 ## My contribution
 
-I participated in the original geometry work and published a standalone diagnostic using corresponding OBJ vertices and fabricated meshes.
-
-## Architecture
-
-The diagnostic checks the inputs, compares paired vertices in their shared coordinate units, and summarizes the distribution alongside a spatial error view. The vertex pairing is an input assumption.
-
-```mermaid
-flowchart LR
-    A["Reference and fitted meshes"]
-    B["Validate vertex pairing"]
-    C["Compute per-vertex distances"]
-    D["Summarize error"]
-    E["Locate local deviations"]
-    A --> B --> C --> D --> E
-```
-
-## Example with invented inputs
-
-| Step | Example |
-|---|---|
-| Input | Nine corresponding vertices. The fitted mesh displaces vertices 5 and 6 by 0.20 and 0.10 coordinate units. |
-| Processing | The paired distances contain seven zeros and the two known offsets. |
-| Expected output | Maximum distance is 0.20 and RMSE is about 0.0745. The detailed output isolates the two affected vertices. |
-
-## What the design enables
-
-A researcher can inspect whether an aggregate error comes from a broad shift or a small region before interpreting the fit.
-
-## Verification
-
-Ten synthetic assertions passed across the reviewed original metric variants. The independent public tool also passed four tests. These checks establish behavior on controlled inputs.
-
-[Run Mesh Fit Diagnostics](https://github.com/Me-AU/mesh-fit-diagnostics)
+I worked on comparing geometry in GeMorph and built the independent OBJ diagnostic. The checks cover controlled offsets and topology mismatch. They assume corresponding vertices on already aligned surfaces.

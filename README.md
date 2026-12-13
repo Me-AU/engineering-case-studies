@@ -1,67 +1,60 @@
 # Engineering case studies
 
-**Syed Ahsan Ullah Tanweer** · AI and software engineering across research, products, and client work
-
-These projects show how I build systems that can explain an answer, recover interrupted work, or make a result easier to inspect. Each case covers my role, the system design, an example with invented inputs, and what I could verify.
+**Syed Ahsan Ullah Tanweer** · [Profile](https://github.com/Me-AU) · [Run the code](https://github.com/Me-AU/Me-AU/blob/main/WORK-SAMPLES.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
 ## Start here
 
-- [Evidence retrieval and answer review](cases/evidence-review.md) — Trace a claim back to its source and handle gaps in the evidence.
-- [Restartable batch data collection](cases/batch-recovery.md) — Resume a partially completed collection and inspect what got written.
-- [A research workflow from intake to report](cases/prototype-to-report.md) — Make a multi-step research workflow usable through an app and API.
-- [Locating errors in a mesh fit](cases/mesh-diagnostics.md) — Find where a mesh fit differs and reproduce the check on a small example.
+- [Which claim survives a missing citation?](cases/evidence-review.md) · Change a source and inspect the highlighted evidence in an offline viewer.
+- [What survives a batch failure?](cases/batch-recovery.md) · Follow a restart through 505,000 remaining SQLite writes.
+- [How does an app return a research result?](cases/prototype-to-report.md) · Step through the recreated GeMorph screens with one request ID.
 
 ## Product workflows
 
-| Case | What it shows |
-|---|---|
-| [Email triage and scheduling](cases/inbox-workflow.md) | Turn an inbox into reviewable drafts, labels and candidate meeting slots. |
-| [Making visual draft decisions traceable](cases/visual-review-workspace.md) | Trace a visual decision from draft variants to a final report. |
-| [Coursework document retrieval](cases/coursework-document-retrieval.md) | Check the sources a support assistant retrieves before generating a reply. |
-| [Turning a sports feed concept into a buildable MVP](cases/sports-feed-mvp.md) | Define a narrow feed contract and document which features belong to a later phase. |
-| [Teaching Python through an automation workflow](cases/teaching-automation.md) | Teach Python through a bounded, fictional automation exercise. |
-
-## Data pipelines and reliability
-
-| Case | What it shows |
-|---|---|
-| [Scheduled collection with replay protection](cases/scheduled-collection.md) | Recover missed work and suppress repeats. |
-| [Keeping candidate provenance through batch verification](cases/candidate-provenance.md) | Keep source evidence attached to each verification result. |
-| [Parcel changes and repeatable delivery](cases/parcel-change.md) | Produce field-level changes and exercise delivery retry behavior. |
-| [Capturing size-level stock across storefronts](cases/size-level-inventory.md) | Capture availability for each size in a product snapshot. |
-| [Cleaning and reconciling transaction histories](cases/marketplace-histories.md) | Reconcile dated transaction records and retry outcomes. |
-| [Normalizing event listings from multiple sources](cases/event-normalization.md) | Resolve varied input formats and flag ambiguous dates. |
-| [Harmonizing records across historical extracts](cases/early-data-preparation.md) | Reconcile duplicate records from historical extracts. |
-| [Publication-date audit](cases/publication-date-audit.md) | Reconcile a first pass, a broader retry, and an exception list by URL. |
-| [Electronics comparison records](cases/comparison-records.md) | Preserve price, shipping, condition, and warranty as distinct fields. |
-| [Incremental exports during a source outage](cases/recurring-record-exports.md) | Replay three batches and download the changes while one source is unavailable. |
-| [Reconciling a directory by stable identifiers](cases/directory-identity.md) | Reconcile stable IDs and surface conflicts and missing keys. |
-| [Generating comparable reports from regional listings](cases/regional-listing-reports.md) | Produce comparable regional workbooks while preserving overlap. |
-| [Keeping opportunity and company research aligned](cases/opportunity-research-joins.md) | Validate record order before and after research enrichment. |
-| [Preserving source context for moderation and review](cases/contextual-record-review.md) | Preserve a comment’s original context and collection date. |
-| [Separating research, sends and conference replies](cases/campaign-response-ledger.md) | Separate research coverage, sends and replies. |
-| [Making screenshot batches auditable](cases/capture-run-accounting.md) | Use a per-run report to distinguish recorded successes from failures. |
-| [Model-level specification tables](cases/model-specification-tables.md) | Keep family provenance, distinct models, and sparse attributes visible. |
+- [A meeting time that already passed](cases/inbox-workflow.md) · Advance an inbox clock one minute.
+- [Which poster revision was approved?](cases/visual-review-workspace.md) · Follow a branch to its report.
+- [The cost of a warranty](cases/comparison-records.md) · Compare two offers after delivery.
+- [Stock by size](cases/size-level-inventory.md) · Read a storefront matrix with unknown values.
+- [One family, two models](cases/model-specification-tables.md) · Keep sparse specifications attached to their source.
+- [Sports feed prototype](cases/sports-feed-mvp.md) · Map two formats to a shared feed.
+- [Teaching Python](cases/teaching-automation.md) · Decode an invented email and handle a missing field.
 
 ## Vision and annotation
 
-| Case | What it shows |
-|---|---|
-| [Turning image detections into reviewable regions](cases/image-region-extraction.md) | Inspect how predicted regions overlap before reviewing detections. |
-| [Building and checking pixel-level annotation masks](cases/segmentation-labels.md) | Open the exact class mask and compare it with the review overlay. |
-| [Action-segmentation batching](cases/action-segmentation-batching.md) | Follow two clips through padding, target masks and a CPU training step. |
-| [Python 3 renderer compatibility](cases/renderer-python3.md) | Trace the Python 3 batch-loop change in a face-reconstruction fork. |
-| [Aerial annotation overlap](cases/aerial-annotation-overlap.md) | Review candidate pairs in the overlap between invented image tiles. |
-| [Geometry surface preparation](cases/geometry-surface-preparation.md) | Follow mesh regions and UV coordinates through material assignment. |
-| [Building a reference mesh](cases/mesh-reference-geometry.md) | Reproduce a shape average, including a check for mismatched topology. |
+- [Where a mesh moved](cases/mesh-diagnostics.md) · Find the worst vertex in an error map and CSV.
+- [A reference shape](cases/mesh-reference-geometry.md) · Run a triangle average and test the face order.
+- [Surface materials](cases/geometry-surface-preparation.md) · Trace two UV samples to colors.
+- [Training on short clips](cases/action-segmentation-batching.md) · Inspect the padded batch and run the CPU check.
+- [Which detection stays?](cases/image-region-extraction.md) · Toggle the intersection and union.
+- [Pixel labels](cases/segmentation-labels.md) · Read the exact mask and overlay.
+- [Overlapping aerial tiles](cases/aerial-annotation-overlap.md) · Translate local annotations to one grid.
+- [Renderer compatibility](cases/renderer-python3.md) · Check Python iteration at three batch sizes.
+
+## Data pipelines and reliability
+
+- [A missed collection slot](cases/scheduled-collection.md) · Replay a scheduler timeline with SQLite.
+- [What changed between snapshots?](cases/parcel-change.md) · Compare two parcel files and check the expected CSV.
+- [A failed source](cases/recurring-record-exports.md) · Replay three days and download each incremental export.
+- [Conflicting identifiers](cases/directory-identity.md) · Run the directory reconciliation script.
+- [Retries in marketplace histories](cases/marketplace-histories.md) · Count histories independently of attempts.
+- [Capture accounting](cases/capture-run-accounting.md) · Find the unresolved request after retries.
+- [An ambiguous date](cases/event-normalization.md) · Convert two event inputs to one schema.
+- [A second pass for missing dates](cases/publication-date-audit.md) · Reconcile fallback keys.
+- [Merging historical extracts](cases/early-data-preparation.md) · Preserve both sides of a conflict.
+- [One listing in two regions](cases/regional-listing-reports.md) · Reconcile seven observations with six IDs.
+
+## Search and review
+
+- [Coursework retrieval](cases/coursework-document-retrieval.md) · Trace mocked search results back to document chunks.
+- [Candidate provenance](cases/candidate-provenance.md) · Decide when to defer a lookup.
+- [Company research](cases/opportunity-research-joins.md) · Preserve posting order after a partial join.
+- [Identical comments](cases/contextual-record-review.md) · Recover meaning from the parent posts.
+- [Campaign tracking](cases/campaign-response-ledger.md) · Trace one reply to one invitation.
 
 ## Time series and simulation
 
-| Case | What it shows |
-|---|---|
-| [Explaining a multi-timeframe market screen](cases/market-research-dashboard.md) | Trace a screening decision back to underlying bars and time windows. |
-| [Preparing industrial telemetry for analysis](cases/industrial-telemetry.md) | Identify timing defects before analyzing sensor data. |
-| [Separating operating baselines from forecasts](cases/industrial-signal-modeling.md) | Compare observation timestamps with both baseline and forecast outputs. |
-| [Tracing vehicle arrivals through a parking simulation](cases/parking-flow-simulation.md) | Track how a capacity limit creates a queue. |
+- [Operating baseline or forecast?](cases/industrial-signal-modeling.md) · Compare errors at the same observation time.
+- [A missing quarter hour](cases/industrial-telemetry.md) · Count the windows lost after cleaning.
+- [Two rolling windows](cases/market-research-dashboard.md) · Replay the chart up to a selected observation.
+- [Parking capacity](cases/parking-flow-simulation.md) · Calculate the wait at a two-space lot.
 
-[GitHub profile](https://github.com/Me-AU) · [Complete public project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
+All 37 cases use invented examples. Each page distinguishes my work on the original project from any new code, diagrams or walkthroughs. Download HTML examples with **Download raw file** and open them locally.

@@ -1,39 +1,27 @@
 # Reconciling dates across two collection passes
 
-[All engineering case studies](../README.md)
+[Case library](../README.md)  /  Engineering note  ·  Fictional example
 
-A date inventory needs to preserve the difference between a date shown by a search source and a date confirmed by the publisher. It also needs to show which URLs still lack evidence.
+<a name="what-the-design-enables"></a>
+
+<a name="example-with-invented-inputs"></a>
+
+<a name="architecture"></a>
+
+A fallback pass recovered a date for a page that still appeared in the exception list. The retry key ended in a space. Here is a miniature reconciliation using paths on one fictional site.
+
+| First pass | Fallback key | Final date and source |
+|---|---|---|
+| /a · May 2 | — | May 2 · page |
+| /b · missing | `"/b "` | May 6 · retry |
+| /c · missing | — | Unresolved |
+
+Strip only surrounding whitespace before comparing complete keys. The exception set starts as `{/b, /c}`. Removing the trimmed retry key leaves `{/c}`. All three inputs survive as two dated records and one exception.
+
+I would flag an unexpected retry key separately. It cannot resolve a failure that never occurred.
+
+<a name="verification"></a>
 
 ## My contribution
 
-I worked on a client audit that paired page titles and URLs with displayed dates and maintained a separate list of unresolved URLs.
-
-## Architecture
-
-The first pass produced dated and unresolved records. A second pass revisited the unresolved set with a broader query. The saved results can be joined back by URL after trimming incidental whitespace.
-
-```mermaid
-flowchart LR
-    A["Original URL inventory"]
-    B["Collect displayed dates"]
-    C["Retry unresolved URLs"]
-    D["Join by trimmed URL"]
-    E["Preserve unresolved list"]
-    A --> B --> C --> D --> E
-```
-
-## Example with invented inputs
-
-| Step | Example |
-|---|---|
-| Input | Three invented URLs enter the first pass. The first has a displayed date and the other two are unresolved. |
-| Processing | The retry returns a displayed date for only the second URL. Match it against the first-pass exception list. |
-| Expected output | Two dated records preserve their source type. The third URL stays unresolved. |
-
-## What the design enables
-
-A reviewer can check how each date entered the inventory and see the coverage gained from the second pass without mistaking an unresolved row for a lost record.
-
-## Verification
-
-Reconciled the retained retry and exception files by exact URL after trimming whitespace. Every dated retry matched a previously unresolved URL, and the remaining keys exactly matched the saved final exception list. Publisher-side dates and original site coverage were outside that verification.
+I paired titles and URLs with displayed dates and maintained the exception list. For the archived audit I reconciled the dated retries to their original exceptions and checked that the remainder matched the final list. This checks record handling, independent of the publisher’s date accuracy.

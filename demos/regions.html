@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two boxes, one review · Ahsan Tanweer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf1f1;color:#142c39;font:16px/1.5 system-ui}
+main{width:min(850px,96%);margin:3vh auto;padding:clamp(14px,4vw,36px);background:#fff;border-top:5px solid #147569;border-radius:5px}
+header,b,small{font-weight:650;color:#006c63}header{letter-spacing:.12em;font-size:.76rem;text-transform:uppercase}
+h1{font:500 clamp(30px,5vw,43px)/1.12 Georgia;margin:14px 0}p{margin:10px 0 20px}nav,.row{display:flex;flex-wrap:wrap;gap:8px}
+button{background:white;border:1px solid #adbfbe;font:inherit;padding:9px 13px;border-radius:6px;cursor:pointer;color:inherit}
+button[aria-pressed=true]{background:#143747;color:white}button:hover{border-color:#027568}button:focus-visible{outline:3px solid #eb8f35}
+section{margin:22px 0 10px;border-radius:8px;background:#f4f7f7;padding:clamp(10px,3vw,23px)}article{padding:12px 0;border-bottom:1px solid #cedbdc}article:last-child{border:0}
+output{font-weight:600;display:block;color:#105951;margin:12px 0}svg{width:100%;display:block}.poster{max-width:440px;display:grid;gap:7px;margin:auto;background:#102e3b;padding:14px}
+.poster div{background:#ffe5af;padding:19px 10px;font-weight:650}.poster div:first-child{background:#8be1cb}.poster div:last-child{background:#f3b3a1}
+footer{font-size:13px;color:#506574}@media(max-width:480px){button{padding:9px;font-size:14px}}
+</style>
+<main><header>Engineering notebook &nbsp; / &nbsp; Fictional data</header><h1>Two boxes, one review</h1><p>Both candidates have the same class. Compare the shared area with the area covered by either box. The example retains the higher score when the ratio exceeds 0.60.</p>
+<nav aria-label="Example steps"><button>Pair</button><button>Intersection</button><button>Union</button><button>Decision</button></nav>
+<section aria-live="polite"></section><footer>Syed Ahsan Ullah Tanweer · Independent offline illustration</footer></main>
+<script>
+const buttons=[...document.querySelectorAll('nav button')], area=document.querySelector('section')
+function choose(i){
+ buttons.forEach((b,n)=>b.setAttribute('aria-pressed',n===i))
+ 
+area.innerHTML=`<svg viewBox="0 0 350 220" role="img" aria-label="Box B shifted 20 pixels right of A">
+<text x="85" y="23" fill="#00695d">A · 0.91</text><text x="200" y="23" fill="#ad3b20">B · 0.76</text>
+<rect x="${[85,115,85,85][i]}" y="36" width="${[150,120,180,150][i]}" height="150" fill="${['#b4e5df','#d4c9ec','#ffe2ac','#93ddca'][i]}"/>
+${i===0?'<rect x="115" y="36" width="150" height="150" fill="#ea916f" opacity=".45"/>':''}
+<rect x="85" y="36" width="150" height="150" stroke="#00695d" fill="none" stroke-width="3"/>
+<rect x="115" y="36" width="150" height="150" stroke="#b84622" fill="none" stroke-width="2" stroke-dasharray="6" opacity="${i===3?.28:1}"/>
+<text x="175" text-anchor="middle" y="119" font-weight="600">${['Pair','8,000','12,000','Keep A'][i]}</text>
+<text x="175" y="211" text-anchor="middle">20 px shift →</text></svg>
+<output>${['Two 100 × 100 px boxes','Shared · 80 × 100 = 8,000 px²','Combined · 20,000 − 8,000 = 12,000 px²','8,000 / 12,000 ≈ 0.67 · retain A'][i]}</output>Illustrative threshold and scores. The rule can merge distinct nearby objects.`
+
+}
+buttons.forEach((b,i)=>b.onclick=()=>choose(i))
+choose(0)
+</script></html>

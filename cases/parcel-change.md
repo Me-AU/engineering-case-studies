@@ -1,41 +1,30 @@
 # Parcel changes and repeatable delivery
 
-[All engineering case studies](../README.md)
+[Case library](../README.md)  /  Code walkthrough  ·  Fictional example
 
-A new parcel export needs to tell downstream users which records changed and what a retry should do.
+<a name="what-the-design-enables"></a>
+
+<a name="example-with-invented-inputs"></a>
+
+<a name="architecture"></a>
+
+Both parcel files have three rows. Comparing just their lengths would miss every change.
+
+[Before](https://github.com/Me-AU/parcel-snapshot-diff/blob/main/before.csv) · [After](https://github.com/Me-AU/parcel-snapshot-diff/blob/main/after.csv) · [Expected CSV](https://github.com/Me-AU/parcel-snapshot-diff/blob/main/expected.csv)
+
+| ID | Before | After |
+|---|---|---|
+| P-101 | 180,000 · R1 | Same |
+| P-102 | 240,000 · R1 | 250,000 · R2 |
+| P-103 | 325,000 · C1 | Absent |
+| P-104 | Absent | 290,000 · R1 |
+
+[Run the comparison](https://github.com/Me-AU/parcel-snapshot-diff). P-102 produces two field rows, P-103 a removal and P-104 an addition. Comparing the same file to itself leaves only the header.
+
+A missing source is a different problem. [See what to preserve during an outage](recurring-record-exports.md).
+
+<a name="verification"></a>
 
 ## My contribution
 
-I worked on the pipeline that ingests snapshots, tracks prior state, and prepares changes for export and delivery.
-
-## Architecture
-
-The original workflow reads an extract and compares records with prior SQLite state. It materializes changes for export and separates delivery behind an adapter so retry behavior can be checked independently.
-
-```mermaid
-flowchart LR
-    A["Incoming extract"]
-    B["Read and validate records"]
-    C["Compare with SQLite state"]
-    D["Materialize changes"]
-    E["Delivery adapter"]
-    A --> B --> C --> D --> E
-```
-
-## Example with invented inputs
-
-| Step | Example |
-|---|---|
-| Input | The prior snapshot has `P-101` at area `120` and `P-102` at area `80`. |
-| Processing | The new snapshot has `P-101` at `125`, leaves `P-102` unchanged, and adds `P-103` at `95`. |
-| Expected output | Expected export lists `P-101` changed (`120` to `125`) and `P-103` added. Replaying the same snapshot produces no new changes. |
-
-## What the design enables
-
-Downstream users can inspect the field-level changes. The isolated delivery step makes retries testable without a live destination.
-
-## Verification
-
-Three offline fixture tests exercised repeat/add/change handling, state preservation on empty or invalid input, and simulated delivery retries. The public tool illustrates the comparison with fabricated CSVs.
-
-[Try Parcel Snapshot Diff](https://github.com/Me-AU/parcel-snapshot-diff)
+I worked on snapshot ingestion, prior state and change delivery. Offline fixtures covered invalid inputs and simulated delivery retries in the original workflow. The public tool stops at the CSV report.

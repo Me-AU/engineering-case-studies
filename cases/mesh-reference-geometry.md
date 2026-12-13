@@ -1,37 +1,25 @@
 # Building a reference mesh from aligned shapes
 
-[All engineering case studies](../README.md)
+[Case library](../README.md)  /  Code walkthrough  ·  Fictional example
 
-A reference shape can summarize a group of aligned meshes, but averaging only makes sense when the vertex positions correspond and the meshes share a topology. I worked on this geometry step for the GeMorph team research prototype.
+<a name="example-with-invented-inputs"></a>
 
-## My contribution
+<a name="architecture"></a>
 
-I added the reference-generation experiment, including scripts that averaged corresponding vertices and measured the distance between meshes. The public demonstration isolates the geometry calculation and replaces the original inputs with two invented triangles.
+Only one vertex changes between two triangles. At index 1 the inputs are (1, 0, 0) and (1, 0, 2). Their mean is **(1, 0, 1)**.
 
-## Architecture
-
-```mermaid
-flowchart LR
-    A["Aligned sample meshes"] --> B["Check vertex count and ordered faces"]
-    B --> C["Average corresponding coordinates"]
-    C --> D["Reuse the common topology"]
-    D --> E["Inspect the reference geometry"]
-```
-
-## Example with invented inputs
-
-| Step | Example |
-|---|---|
-| Input | Two triangles have the same ordered faces. The second vertex is at z=0 in the first triangle and z=2 in the second. |
-| Processing | Average the coordinates at each matching vertex index. |
-| Expected output | The second vertex lands at z=1. The other two vertices and the triangle connectivity stay the same. |
-
-![Independently drawn triangles showing a flat input, a raised input and their mean reference geometry](../assets/mesh-reference-mean.png)
-
-## Verification
-
-The original geometry helpers passed a synthetic vertex-mean and distance check. The archived averaging helper reused the first mesh’s faces when the second input had different face ordering. The independent demo rejects that mismatch, rejects unequal vertex counts, and verifies the two-input average. Topology agreement is necessary for the demo, and alignment and correspondence are still assumed.
+![Two input triangles and the resulting mean shape](../assets/mesh-reference-mean.png)
 
 ## Reproduce the example
 
-Download [the standalone Python script](../demos/mesh-reference-demo.py) and run `python mesh-reference-demo.py` with Python 3.10 or later. It prints the exact vertices and face indices for the invented reference mesh. [Related surface-preparation case](geometry-surface-preparation.md) · [Public GeMorph research overview](https://github.com/Me-AU/GeMorph)
+Run [the standalone script](../demos/mesh-reference-demo.py) with `python mesh-reference-demo.py` on Python 3.10+. The face remains (0, 1, 2).
+
+Change the second triangle’s face order to (0, 2, 1). The script refuses to average it. Reversing a face can reverse its normal even if the vertex positions are unchanged. This guard still assumes aligned shapes and meaningful correspondence.
+
+[Next step · assigning a material](geometry-surface-preparation.md)
+
+<a name="verification"></a>
+
+## My contribution
+
+I added a [GeMorph](https://github.com/Me-AU/GeMorph) experiment for averaging corresponding vertices and comparing meshes. The original helper reused the first mesh’s faces when the order differed. I added the rejection check to this independent example.

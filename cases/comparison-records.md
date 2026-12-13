@@ -1,45 +1,32 @@
 # Preserving warranty and delivery terms in product comparisons
 
-[All engineering case studies](../README.md)
+[Case library](../README.md)  /  Engineering note  ·  Fictional example
 
-Two listings with the same product title and price can differ in shipping, condition, or warranty. A comparison that drops those fields can hide the reason the offers differ.
+<a name="what-the-design-enables"></a>
 
-## My contribution
+<a name="example-with-invented-inputs"></a>
 
-I contributed to Pricegram’s collection work. I reviewed retained electronics exports and storefront scripts to document the fields the data actually preserved.
+<a name="architecture"></a>
 
-## Architecture
+Two sellers advertise the same laptop for 700 credits. One offer costs 20 more on delivery. It also includes a warranty the other listing never mentions.
 
-The retained schema keeps vendor and product context alongside price, currency, delivery, warranty, condition, and specifications. Field availability can vary across source records. The example keeps unknown values explicit.
+| Term | Offer A | Offer B |
+|---|---|---|
+| Condition | New | Open box |
+| Delivery | 20 | Included |
+| Total | 720 | 700 |
+| Warranty | 12 months | Unknown |
 
-```mermaid
-flowchart LR
-    A["Storefront records"]
-    B["Extract offer details"]
-    C["Normalize comparison fields"]
-    D["Keep vendor and source"]
-    E["Inspect meaningful differences"]
-    A --> B --> C --> D --> E
-```
+A price sort puts B first. A filter for a documented one-year warranty returns A alone. I would store an explicit “no warranty” as zero months and a missing term as null. The same distinction matters for delivery before summing a total.
 
-## Example with invented inputs
-
-| Step | Example |
-|---|---|
-| Input | Two invented offers list the same laptop at 700 credits. Offer A lists 20 credits shipping and a 12-month warranty. Offer B includes shipping but gives no warranty term. |
-| Processing | Preserve each vendor, base price, shipping amount and warranty field. Compute delivered price only where shipping is known. |
-| Expected output | Offer A has a delivered price of 720 and a 12-month warranty. Offer B has a delivered price of 700 with warranty unknown. |
-
-## What the design enables
-
-The comparison exposes the trade-off between the delivered cost and documented support terms, while retaining a source record for review.
+[Try a different pair in the Pricegram crawler](https://github.com/Me-AU/pricegram-crawler) · [Compare size-level stock](size-level-inventory.md)
 
 ## Related extraction prototype
 
-A separate browser-rendered extraction experiment explored product details such as stock, warranty, related items and review fields. Inspectable source establishes which fields it attempted to read. The experiment has no verified delivery count and is separate from the retained comparison exports.
+In a separate browser-based experiment I explored reading stock, warranty, related items and reviews from rendered pages. The scripts show the fields attempted. The comparison above illustrates the output design independently of that prototype.
 
-## Verification
+<a name="verification"></a>
 
-Inspected the retained export structure and confirmed fields for price, currency, delivery, condition, warranty and specifications. Coverage across all stores, current availability and completeness of optional fields remain unverified.
+## My contribution
 
-[Read the public Pricegram project](https://github.com/Me-AU/pricegram) · [See the size-level stock case](size-level-inventory.md)
+I was the data engineer on [Pricegram’s founding team](https://github.com/Me-AU/pricegram). I worked on collection and inspected retailer scripts and electronics exports for price, currency, shipping, condition, warranty and specifications. Optional fields vary across sellers.

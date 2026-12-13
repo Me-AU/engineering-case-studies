@@ -1,43 +1,30 @@
 # Keeping candidate provenance through batch verification
 
-[All engineering case studies](../README.md)
+[Case library](../README.md)  /  Engineering note  ·  Fictional example
 
-A batch enrichment job may return several plausible candidates for one row. A reviewer needs to know where each came from and whether the verification result actually applies to it.
+<a name="what-the-design-enables"></a>
 
-## My contribution
+<a name="example-with-invented-inputs"></a>
 
-I contributed to enrichment work that separated candidate cleanup, matching and batch verification. The surviving scripts establish the workflow more strongly than authorship of individual modules.
+<a name="architecture"></a>
 
-## Architecture
+Two directories return a candidate for the same input, `ROW-8`. If a verifier writes a single checkbox on that input, a successful lookup could accidentally endorse both candidates.
 
-The original work includes normalization, attribution, an asynchronous verification stage and report merging. This public example uses fictional organization records and identifier checks to illustrate the join.
+| Source | Candidate | Mock reply |
+|---|---|---|
+| North index | DEMO-17 | Key exists |
+| East index | DEMO-71 | No result |
 
-```mermaid
-flowchart LR
-    A["Input records"]
-    B["Normalize candidates"]
-    C["Record source evidence"]
-    D["Verify a batch"]
-    E["Merge results for review"]
-    A --> B --> C --> D --> E
-```
-
-## Example with invented inputs
-
-| Step | Example |
-|---|---|
-| Input | Fictional organizations return candidate IDs `DEMO-17` and `DEMO-71` for input `ROW-8`. |
-| Processing | Keep each candidate’s source next to its key. The mock verifier returns a match for `DEMO-17` and no result for `DEMO-71`. |
-| Expected output | One candidate is marked verified by the mock service, the second stays unresolved, and both retain their source labels. |
-
-## What the design enables
-
-Keeping the verification decision attached to a stable key preserves the difference between a plausible match and a checked result during review.
+I keep the source, candidate key and reply together. A positive response for 17 tells me that key exists. It tells me nothing about 71 or which record belongs to ROW-8.
 
 ## Related lookup decision
 
-A separate engagement record describes using candidate evidence to decide whether to request a paid lookup. Accuracy, savings and deployment for that work are unverified. The public example focuses on the verified provenance and parsing workstream.
+Suppose a paid lookup needs one candidate. I would defer it until a shared attribute breaks the tie. Discarding 71 on a timeout would quietly turn a service failure into an identity decision.
 
-## Verification
+The lookup decision comes from a separate engagement. These invented responses demonstrate the tradeoff. They cannot measure match accuracy or savings.
 
-Four offline normalization and parsing assertions passed in the reviewed work. External verification, identity match accuracy, and live result quality were outside those checks.
+<a name="verification"></a>
+
+## My contribution
+
+I helped design the cleanup, matching and batch verification stages. Four offline normalization and parsing checks passed. They exercised the data handling before any external identity check.

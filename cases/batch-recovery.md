@@ -1,41 +1,27 @@
 # Restartable batch data collection
 
-[All engineering case studies](../README.md)
+[Case library](../README.md)  /  Code walkthrough  ·  Fictional example
 
-A long-running collection job can stop with some records already on disk and others still buffered. The restart needs to recognize the difference.
+<a name="what-the-design-enables"></a>
+
+<a name="example-with-invented-inputs"></a>
+
+<a name="architecture"></a>
+
+A collection worker disappears during batch 100. The first question on restart is which rows actually reached storage.
+
+[Run Batch Recovery](https://github.com/Me-AU/batch-recovery-demo) with the six-row CSV. Stop after one batch, resume, then replay. The number of new rows falls from **3 to 3 to 0**. A record waiting in memory cannot advance a checkpoint.
+
+## What survived a process exit
+
+![Progress across eight partitions at interruption and after restart](https://raw.githubusercontent.com/Me-AU/batch-recovery-demo/main/results/recovery.svg)
+
+In the [million-row experiment](https://github.com/Me-AU/batch-recovery-demo/blob/main/results/million.json), 99 batches of 5,000 rows had committed. A child process exited after another 2,500 inserts in partition 3. The transaction never committed, so that partition’s cursor stayed at 60,000.
+
+Resume from the stored cursor. The **505,000** rows written after restart already include those 2,500. Adding them again would inflate the total. A comparison with an uninterrupted database found no missing, extra or changed records. Replay added zero.
+
+<a name="verification"></a>
 
 ## My contribution
 
-I worked on the collection pipeline and the decisions around partitioning, asynchronous retrieval, and intermediate writes.
-
-## Architecture
-
-Input records are split into independent partitions. Python workers fetch and parse records concurrently, then flush buffered results to partition outputs. On restart, existing records supply the keys for skipping saved work.
-
-```mermaid
-flowchart LR
-    A["Partitioned input"]
-    B["Async fetch and parse"]
-    C["Buffered records"]
-    D["Persisted partition output"]
-    E["Resume from saved keys"]
-    A --> B --> C --> D --> E
-```
-
-## Example with invented inputs
-
-| Step | Example |
-|---|---|
-| Input | Partition A contains keys `A1`, `A2`, and `A3`. |
-| Processing | `A1` and `A2` reach disk. The run stops with `A3` still in memory. |
-| Expected output | Resume skips `A1` and `A2`, processes `A3`, and leaves one saved record per key. |
-
-## What the design enables
-
-Durable state makes recovery local to the affected partition. The operator can resume from disk and inspect what was already written.
-
-## Verification
-
-Reviewed source and saved outputs show partitioned runs and persisted records. The standalone demo uses six invented inputs to show interruption, restart, and replay.
-
-[Run Batch Recovery](https://github.com/Me-AU/batch-recovery-demo)
+I worked on partitioning, asynchronous retrieval and intermediate writes in a collection pipeline. I built this separate SQLite demonstration to test recovery at a transaction boundary. It uses generated data and a single writer. External requests can still repeat.

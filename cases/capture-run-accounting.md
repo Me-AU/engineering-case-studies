@@ -1,37 +1,28 @@
 # Making screenshot batches auditable
 
-[All engineering case studies](../README.md)
+[Case library](../README.md)  /  Engineering note  ·  Fictional example
 
-A folder of images gives little indication of which URLs were attempted or which items need another run. The capture report is useful alongside the files.
+<a name="what-the-design-enables"></a>
+
+<a name="example-with-invented-inputs"></a>
+
+<a name="architecture"></a>
+
+A report shows three successful captures. Are all requested pages covered? Repeated attempts make a count of output files unreliable.
+
+| Request | Attempt 1 | Attempt 2 |
+|---|---|---|
+| A | Saved | — |
+| B | Timeout | Saved |
+| C | Timeout | Timeout |
+| D | Saved | — |
+
+**Run 06** has four requests, six attempts, two retries and three saved pages. Three attempts timed out, yet only C remains unresolved.
+
+I would retain the individual attempt rows with timestamps and file references, then queue only C. A separate visual check would still be needed to detect a page that saved successfully but rendered blank.
+
+<a name="verification"></a>
 
 ## My contribution
 
-I worked on website capture tooling. The archived work includes an automation notebook and per-run CSV outputs.
-
-## Architecture
-
-```mermaid
-flowchart LR
-    A["Input URLs"]
-    B["Attempt capture"]
-    C["Record outcome and timestamp"]
-    D["Preserve per-run CSV"]
-    E["Review failures and repeats"]
-    A --> B --> C --> D --> E
-```
-
-## Example with invented inputs
-
-| Step | Example |
-|---|---|
-| Input | A fabricated capture queue has three URL keys. Two record success and one records a timeout. |
-| Processing | Write a dated result for each attempted key. Keep the failed key visible so a reviewer can decide whether to retry it. |
-| Expected output | Three attempt rows, with two successful outcomes and one flagged failure. |
-
-## What the design enables
-
-The report makes it possible to compare inputs with recorded outcomes without guessing from the contents of the screenshot folder.
-
-## Verification
-
-I inspected the notebook’s status and timeout handling and checked saved run-table schemas. Some versions record explicit success and occurrence columns. Image quality, service availability and a fresh end-to-end capture run were outside the verification.
+I worked on capture automation and run reports. The notebook includes timeout handling and the CSV formats record status or occurrence. This invented run explains how to interpret them without exposing captured pages.

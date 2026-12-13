@@ -1,39 +1,27 @@
 # A research workflow from intake to report
 
-[All engineering case studies](../README.md)
+[Case library](../README.md)  /  Recreated application  ·  Fictional example
 
-An application around a research workflow needs to show users whether their submission was accepted, where it stands, and how to retrieve the result.
+<a name="what-the-design-enables"></a>
+
+<a name="example-with-invented-inputs"></a>
+
+<a name="architecture"></a>
+
+**A receipt is enough to leave the app.** The user can return with the same request ID and find out whether a report exists, without submitting the job twice.
+
+![Recreated receipt, processing view and report for the same request](https://raw.githubusercontent.com/Me-AU/GeMorph/main/assets/app-walkthrough.png)
+
+[Save the GeMorph walkthrough](https://github.com/Me-AU/GeMorph/blob/main/walkthrough.html) and open it locally.
+
+1. **Submit** · Start the walkthrough. The receipt identifies request DEMO-104.
+2. **Check status** · The first check shows processing. Check again on the same request to see completion.
+3. **Fetch** · View report R-104. Vertex 5 moved the most in the [nine-point comparison](mesh-diagnostics.md).
+
+Keeping the receipt and report distinct lets a client display progress without treating an accepted request as a finished result.
+
+<a name="verification"></a>
 
 ## My contribution
 
-I contributed to the Flutter application, FastAPI backend, and tests in the team project.
-
-## Architecture
-
-The app submits inputs through the API and displays progress. The backend persists workflow state and exposes the resulting report. Status and report retrieval remain separate so the app can show progress before the result exists.
-
-```mermaid
-flowchart LR
-    A["Flutter intake"]
-    B["FastAPI submission"]
-    C["Persisted workflow state"]
-    D["Processing"]
-    E["Report retrieval"]
-    A --> B --> C --> D --> E
-```
-
-## Example with invented inputs
-
-| Step | Example |
-|---|---|
-| Input | Submit sample request `DEMO-104`. |
-| Processing | The app first displays `received`, then `processing`. The illustrative processor returns a stubbed result. |
-| Expected output | The status page shows `complete`, and the request ID resolves to the sample report. |
-
-## What the design enables
-
-The visible status gives users a way to come back to a submission while processing is underway and retrieve the report once it is ready.
-
-## Verification
-
-The reviewed checkout contains my changes in UI, backend, and test paths. Full end-to-end application execution was outside the verification.
+I worked on the Flutter screens, FastAPI backend and tests in [our GeMorph team project](https://github.com/Me-AU/GeMorph). I recreated these screens with simulated processing and an invented grid. The walkthrough illustrates the application contract independently of the research model.

@@ -1,37 +1,32 @@
 # Teaching Python through an automation workflow
 
-[All engineering case studies](../README.md)
+[Case library](../README.md)  /  Project note  ·  Fictional example
 
-A client who wants to understand an automation project needs exercises that connect basic language skills to the work they see.
+<a name="what-the-design-enables"></a>
+
+<a name="example-with-invented-inputs"></a>
+
+<a name="architecture"></a>
+
+**Exercise** · Decode a message and preserve a missing reference without dropping the subject. The learner can practice the data transformation before connecting any account.
+
+```python
+from base64 import b64decode
+from email import message_from_bytes
+
+payload = b"U3ViamVjdDogVGVhbSB1cGRhdGUKCg=="
+message = message_from_bytes(b64decode(payload))
+row = {"subject": message["Subject"], "ref": message.get("X-Ref")}
+assert row == {"subject": "Team update", "ref": None}
+print(row)
+```
+
+Run with Python 3.10 or later. The result is `{'subject': 'Team update', 'ref': None}`. Try adding a reference header to the decoded message and predict which assertion should change.
+
+The learning objective is to distinguish decoding bytes, reading a header and handling a missing value.
+
+<a name="verification"></a>
 
 ## My contribution
 
-I prepared and taught Python material as part of an automation engagement. The retained materials use an inbox workflow to explain programming and API concepts.
-
-## Architecture
-
-```mermaid
-flowchart LR
-    A["Invented input record"]
-    B["Decode and parse"]
-    C["Extract relevant fields"]
-    D["Handle missing values"]
-    E["Review structured result"]
-    A --> B --> C --> D --> E
-```
-
-## Example with invented inputs
-
-| Step | Example |
-|---|---|
-| Input | An invented encoded message decodes to a note with a subject line but no optional reference ID. |
-| Processing | Practice decoding, extract the subject and handle the missing field explicitly. Use a mock input with no mailbox access. |
-| Expected output | One structured record with a subject and an empty optional reference field. |
-
-## What the design enables
-
-The exercise connects a small program to a real integration concern and shows what the learner can inspect at each stage.
-
-## Verification
-
-I inspected the saved study materials and assistant notebook structure. They establish the curriculum and example workflow. Instruction hours and assessed learner outcomes were outside the verification.
+I prepared and taught Python automation material using an inbox workflow to introduce programming and API concepts. This standalone exercise uses the standard library and a fabricated message. No mailbox or credentials are needed.

@@ -1,43 +1,32 @@
 # Evidence retrieval and answer review
 
-[All engineering case studies](../README.md)
+[Case library](../README.md)  /  Code walkthrough  ·  Fictional example
 
-A question can span several records, and a useful answer needs to show which record supports each claim.
+<a name="what-the-design-enables"></a>
 
-## My contribution
+<a name="example-with-invented-inputs"></a>
 
-I contributed to the team workflow that scopes the question, plans retrieval, follows structured relationships when they help, and reviews the draft against the returned evidence.
+<a name="architecture"></a>
 
-## Architecture
-
-The planner hands off a search scope. The review step can narrow what the draft says when the returned sources support only part of the request. A reviewer can follow a citation back to its underlying excerpt.
-
-```mermaid
-flowchart LR
-    A["Question"]
-    B["Search plan"]
-    C["Records and relationships"]
-    D["Draft with citations"]
-    E["Evidence review"]
-    A --> B --> C --> D --> E
-```
-
-## Example with invented inputs
-
-| Step | Example |
-|---|---|
-| Input | Which deliveries slipped and why? |
-| Processing | Report A records a delayed delivery on Tuesday. Report B mentions maintenance but gives no reason for the delay. |
-| Expected output | One Tuesday delay is supported by Report A. Cause remains undetermined. |
-
-## What the design enables
-
-An answer can remain useful when the evidence is incomplete. In this example it confirms the delay and makes the unresolved cause visible.
-
-## Verification
-
-Twelve focused source-budget regression cases passed in the reviewed checkout. These tests covered how the workflow handled the available sources. Answer accuracy on live investigations was outside those checks.
+**Kestrel 17 left 14 minutes late. What caused the delay?** The departure log establishes the timing. Two linked reports disagree on the reason. I would keep the time in the answer and show the disagreement beside it.
 
 ## Try the evidence trace
 
-Download [the standalone HTML demo](../demos/evidence-trace.html) and open the saved file in a browser. Select **Missing source** to see the answer retain the inspection time while marking the required signer as unknown. Select the source name to inspect the excerpt. The demo uses invented records and deterministic checks and runs locally.
+[Download the viewer](../demos/evidence-trace.html) and open it locally. Choose **Conflict** and select O06. The highlighted sentence attributes the delay to a crew change.
+
+![Conflict view with both linked explanations](https://raw.githubusercontent.com/Me-AU/claim-evidence-tracer/main/example/conflict.png)
+
+- **Unknown** · D77 mentions a signal inspection on another train. Matching words are insufficient.
+- **Supported** · M42 links that explanation to this departure.
+- **Withdrawn** · Removing M42 takes the cause out of the answer. The 14 minutes remain.
+- **Conflict** · O06 and M42 disagree. The reader can inspect both excerpts.
+
+[Inspect the saved trace](https://github.com/Me-AU/claim-evidence-tracer/blob/main/example/trace.json) or [run the Python project](https://github.com/Me-AU/claim-evidence-tracer). Each citation carries the source ID and exact character range.
+
+<a name="verification"></a>
+
+## My contribution
+
+I helped design how a team evidence system moves from a question to a checked answer. I worked on retrieval traces, missing citations and review of individual statements. Offline checks of the original response workflow covered incorrect references and partial answers using simulated reviews.
+
+I built the public tracer separately. Its ten tests cover deterministic rules and citation handling. Neither exercise measures live answer accuracy.
