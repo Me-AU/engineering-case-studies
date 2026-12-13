@@ -41,6 +41,7 @@ These projects show how I build systems that can explain an answer, recover inte
 | [Preserving source context for moderation and review](cases/contextual-record-review.md) | Preserve a comment’s original context and collection date. |
 | [Separating research, sends and conference replies](cases/campaign-response-ledger.md) | Separate research coverage, sends and replies. |
 | [Making screenshot batches auditable](cases/capture-run-accounting.md) | Use a per-run report to distinguish recorded successes from failures. |
+| [Model-level specification tables](cases/model-specification-tables.md) | Keep family provenance, distinct models, and sparse attributes visible. |
 
 ## Vision and annotation
 
