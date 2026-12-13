@@ -30,4 +30,4 @@ flowchart LR
 
 ## Verification
 
-The public notebook cells ran on CPU with generated features and labels, using one epoch and the non-warping loader path. The run produced a finite loss and took an optimizer step. The check also reproduced a tensor assignment error when the feature sequence deliberately exceeded the available labels. The time-warping path, real-video training results and segmentation quality remain unverified.
+The public notebook cells ran on CPU with generated features and labels, using one epoch and the non-warping loader path. The run produced a finite loss and took an optimizer step. The check also reproduced a tensor assignment error when the feature sequence deliberately exceeded the available labels. A follow-up CPU smoke test ran the public time-warping loader on generated clips. Equal-length clips produced finite features, valid labels and the expected mask. Unequal-length clips returned the expected batch tensor shapes. Real-video training results and segmentation quality remain unverified.
