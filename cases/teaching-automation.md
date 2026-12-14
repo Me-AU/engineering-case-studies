@@ -10,7 +10,7 @@ I designed the exercise so the learner could change one field at a time and pred
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 
-**Exercise** · Decode a message and preserve a missing reference without dropping the subject. The learner can practice the data transformation before connecting any account.
+**Exercise** · What should the program return when the subject is present and the reference header is missing?
 
 ```python
 from base64 import b64decode
@@ -25,4 +25,4 @@ print(row)
 
 Run with Python 3.10 or later. The result is `{'subject': 'Team update', 'ref': None}`. Try adding a reference header to the decoded message and predict which assertion should change.
 
-The learning objective is to distinguish decoding bytes, reading a header and handling a missing value.
+For a larger application of email decoding, see how my [executive inbox assistant](inbox-workflow.md) uses the message and its attachments to prepare a draft.

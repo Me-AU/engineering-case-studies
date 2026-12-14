@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-For a creative AI prototype, I connected the design session, revision history and final report. A reviewer needed to be able to open the exact draft the team had approved, even after the designer made another edit.
+A team can agree on “version B” and still approve the wrong image if the designer revises it after the meeting.
 
-I used React and TanStack to bring those decisions into the review interface. The interactive example follows one design through two revisions and a report.
+I connected the design session, revision history and final report in a creative AI prototype. Using React and TanStack, I built review views that let a designer follow a decision back to a specific draft. In the recreation, the report stores the revision ID B-2.
 
 **[Open the revision history ↗](https://me-au.github.io/engineering-case-studies/drafts.html)** · Interactive example with fictional inputs
 

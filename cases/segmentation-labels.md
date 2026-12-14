@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-For a room segmentation dataset, I traced surfaces by hand and delivered both class masks and visual overlays. The model reads numeric IDs. A reviewer sees colors.
+A room mask can look right on screen and still contain the wrong numeric labels for training.
 
-I checked the lossless mask against its overlay at individual pixels. That made it possible to verify what a training program would read behind each color.
+I traced room surfaces by hand and delivered two files for different readers. The training program needed a lossless mask of class IDs. A person checking the boundaries needed a color overlay. I compared the two at individual pixels.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

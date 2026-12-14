@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I developed two ways to apply appearance to a GeMorph mesh. One assigned colors to indexed regions. The other used Blender and UV coordinates to map materials onto the surface.
+If a color lands in the wrong region, moving a vertex can make the shape worse without fixing the texture.
 
-Holding the vertices fixed let me inspect the texture independently. If a color landed in the wrong place, I could trace the mapping without changing the shape.
+I developed two ways of assigning appearance in GeMorph. The first colored indexed regions. The second used Blender and UV coordinates to change a material while holding the shape fixed.
 
 <a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

@@ -4,15 +4,15 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a screenshot pipeline and a run report that traced each requested page through timeouts, retries and saved files. The report gave the next run a list of unresolved requests.
+A saved file, a successful request and a usable screenshot are three different things.
 
-A file count alone could hide a missing page if a retry saved the same page twice. Checking whether the image is usable takes a separate review.
+I built a screenshot pipeline and a report that matched each requested page to its timeouts, retries and saved files. The report told me which pages to queue again.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 
 ## Counting completed pages · illustrative example
 
-A report shows three successful captures. Are all requested pages covered? Repeated attempts make a count of output files unreliable.
+In this run, three attempts time out. How many pages still need another attempt?
 
 | Request | Attempt 1 | Attempt 2 |
 |---|---|---|

@@ -10,6 +10,8 @@ A client wanted to rank music equipment by units sold and dollar volume. I scree
 
 I collected transaction histories in parallel, reconciled retries and checked the final export for duplicate links. That let me separate products with no recorded sales from histories the collector still needed to retrieve.
 
+[See how I counted retries and reconciled the two research datasets](https://me-au.github.io/engineering-case-studies/story-data.html)
+
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
 <a name="my-contribution"></a>
@@ -25,7 +27,7 @@ The category screen wrote **111,541 attempt rows** for **111,415 distinct links*
 | No sales history | 260 |
 | **Total** | **6,718** |
 
-I found 6,719 rows in the product export. One link occurred twice. I used the distinct links to reconcile coverage before interpreting sales activity. That gave the client two ways to rank the same category, by units sold or by dollar volume.
+The final export held 6,719 product rows. One link occurred twice. Counting it once brought the export into agreement with the category screen. The client could then rank the same set of products by units sold or dollar volume.
 
 ## How I count retries · a small example
 

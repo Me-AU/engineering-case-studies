@@ -6,11 +6,9 @@
 
 I designed a workflow for researchers studying group discussions. Each comment kept its parent post, date and group reference so a reviewer could reconstruct the exchange.
 
-For example, two identical replies might refer to entirely different activities. The fictional forum below shows why I kept a separate record for each reply.
-
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 
-**“I’m interested.”** Read alone, the comment gives no clue what its author wants. Both lines below use that exact invented text in the same fictional museum forum.
+**“I’m interested.”** Two replies in this fictional museum forum use those same words.
 
 | Seen in UTC | Parent | Topic |
 |---|---|---|

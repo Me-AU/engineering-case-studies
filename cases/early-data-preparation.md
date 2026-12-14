@@ -6,11 +6,9 @@
 
 In my first professional role, I prepared research datasets from sources that used different names for the same fields. I built collection and parsing jobs that could resume after interruptions, then cleaned the tabular exports.
 
-When two extracts disagreed, keeping the source values made it possible to revisit a merge decision. The example shows one way to preserve that history.
-
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
-Two research snapshots agree on identity and disagree on region. A simple “keep last” operation would lose the evidence needed to correct the disagreement.
+In this illustration, two snapshots agree on identity and disagree on region. Keeping the last row would erase the earlier observation.
 
 | Source and row | Raw key | Region |
 |---|---|---|

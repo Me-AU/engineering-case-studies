@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-Our VisionRD hackathon team set out to label the action in every frame of a video. A batch could contain clips of different lengths, so the training code needed to recognize where each real clip ended.
+Our VisionRD hackathon team wanted to label actions frame by frame. When two clips in a training batch ended at different times, the padded frames could teach the model an action that never happened.
 
-I co-designed the training workflow and wrote a notebook and training loop to inspect features, targets and masks as they reached the loss calculation. The example follows the last position in the shorter clip.
+I co-designed the training workflow and wrote a notebook and training loop to inspect features, targets and masks at the loss calculation. Follow the final position in clip B below.
 
 <a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

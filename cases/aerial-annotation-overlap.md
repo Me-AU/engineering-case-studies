@@ -6,7 +6,7 @@
 
 During a computer vision internship I annotated aerial imagery. Overlapping flight tiles meant the same object could appear twice, with a different position in each image.
 
-I proposed comparing annotations in the shared strip and flagging likely matches for a person to review. The example works through one pair in image coordinates.
+I proposed limiting the comparison to the strip shared by the tiles, then asking an annotator to inspect likely duplicates. Here is the coordinate calculation behind that proposal.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 

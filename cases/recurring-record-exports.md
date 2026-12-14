@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built an interactive replay of a daily records export to show how one county’s outage affects the next delivery. The other counties continue on schedule.
+One county goes offline while the rest of the daily export completes. When it returns, the recipient should get the changes since its last successful run.
 
-Turn a county off for a day, then bring it back. The saved IDs and downloadable CSV show which changes accumulated since that county’s last successful export.
+I built a simulated three-day replay. Turn a county off for a day, then bring it back. Compare the saved IDs with the downloadable CSV to see what the next run picks up.
 
 **[Replay the exports ↗](https://me-au.github.io/engineering-case-studies/exports.html)** · Interactive example with fictional inputs
 

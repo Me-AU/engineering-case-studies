@@ -6,11 +6,11 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I developed a behavioral digital twin for a solar plant. Using SCADA data, I modeled the output a healthy plant should produce under the weather conditions measured at the time.
+How much power should a solar plant be producing under the conditions measured right now? That was the question behind the behavioral digital twin I developed from SCADA telemetry.
 
 I selected healthy operating periods, compared sensor inputs and evaluated five modeling approaches. Irradiance on the plane of the panels was the strongest input. A random forest gave the lowest mean absolute percentage error in the comparison.
 
-**[Explore the readings ↗](https://me-au.github.io/engineering-case-studies/solar.html)** · Interactive example with fictional inputs
+**[Explore the readings ↗](https://me-au.github.io/engineering-case-studies/solar.html)** · Interactive example with fictional inputs · [Why the operating model and the forecast use different inputs](https://me-au.github.io/engineering-case-studies/story-solar.html)
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
@@ -27,13 +27,13 @@ A plant can produce less power because sunlight has fallen or because its behavi
 | Compare irradiance, module temperature and other inputs | Identify which measurements carried useful information about power output. |
 | Examine the residual | Separate the measured output from the level expected under those conditions. |
 
-A residual can prompt investigation. It cannot establish the cause of a fault on its own.
+If measured output falls below the reference, the residual gives an operator a reason to investigate. It cannot identify a fault on its own.
 
 I compared polynomial regression, regularized regression, support vector regression, random forests and gradient boosting. The random forest also had competitive mean absolute error, which supported my choice for the operating model. Forecasting required a separate evaluation because the model could only use measurements available when it issued each prediction.
 
-The public experiment uses generated load and power readings so the timing rules can be checked independently. The errors below describe that simulated day only.
-
 ## A controlled comparison on generated readings
+
+The public experiment uses generated load and power readings so the timing rules can be checked independently. The errors below describe that simulated day only.
 
 At midnight the meter reads **56.251 kW**. There are two useful comparisons, depending on when the estimate was made.
 

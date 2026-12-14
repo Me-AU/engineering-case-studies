@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-For [GeMorph](https://github.com/Me-AU/GeMorph) I built a workflow that selects aligned meshes, averages corresponding vertices and measures distances between shapes.
+Averaging two 3D shapes sounds straightforward until vertex 17 refers to a different location on each surface.
 
-The arithmetic depends on a strong assumption. Vertex 17 has to represent the same point on both surfaces. The public check catches a related problem when two files list their faces in different orders.
+For [GeMorph](https://github.com/Me-AU/GeMorph) I built a workflow that selects aligned meshes, averages corresponding vertices and measures distances between shapes.
 
 **[Adjust the mesh ↗](https://me-au.github.io/engineering-case-studies/geometry.html)** · Interactive example with fictional inputs
 
@@ -26,4 +26,4 @@ Change the second triangle’s face order to (0, 2, 1). The script refuses to av
 
 <a name="my-contribution"></a>
 
-I built an experiment that averaged corresponding vertices and measured distances between shapes. The original helper reused the first mesh’s faces even when the second mesh ordered them differently. In this standalone script I added a check that rejects that mismatch.
+My original helper reused the first mesh’s faces even if the second file listed them in a different order. I added the face-order check in the separate public script. Matching face lists alone cannot establish that vertex 17 represents the same anatomical point.

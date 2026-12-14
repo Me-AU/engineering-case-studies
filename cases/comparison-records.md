@@ -4,11 +4,11 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-On [Pricegram’s founding team](https://github.com/Me-AU/pricegram), I designed product comparisons and built the crawlers that collected retailer offers. The price on a listing was only part of what a shopper needed.
+I was the data engineer on [Pricegram’s founding team](https://github.com/Me-AU/pricegram). The five of us built a shopping comparison product for Pakistan and reached the NUST FICS 2023 finals. I designed the offer comparisons and built crawlers for five retailers.
 
-Delivery can reverse the ranking. An unlisted warranty needs to stay unknown. In a separate electronics study I checked the exported terms against the original store pages.
+A missing delivery fee can make an expensive offer appear cheapest. A missing warranty tells the shopper only that the listing leaves the question open. I wanted both gaps to stay visible when someone sorted the results.
 
-**[Compare two offers ↗](https://me-au.github.io/engineering-case-studies/price.html)** · Interactive example with fictional inputs
+**[Compare two offers ↗](https://me-au.github.io/engineering-case-studies/price.html)** · Interactive example with fictional inputs · [Trace an offer from storefront to checkout](https://me-au.github.io/engineering-case-studies/story-pricegram.html)
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 
@@ -27,4 +27,6 @@ A price sort puts B first. A filter for a documented one-year warranty returns A
 
 ## Related extraction prototype
 
-In a separate browser-based experiment I explored reading stock, warranty, related items and reviews from rendered pages. The scripts show the fields attempted. The comparison above illustrates the output design independently of that prototype.
+In an independent electronics study, I checked exported shipping and warranty terms against the original store pages.
+
+I also explored reading stock, warranty, related items and reviews from rendered pages in a separate browser prototype. Its scripts show the fields I attempted. The laptop offers above are fictional.

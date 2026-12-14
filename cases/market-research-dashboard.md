@@ -6,9 +6,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a Python dashboard that let a researcher compare the same instrument across multiple timeframes. The saved histories included **7,177 dated observations across nine symbols**.
+A symbol can fall over the latest interval and still be up over a longer window. A researcher looking at a single score could miss the change in direction.
 
-I mapped futures contracts to exchanges, collected historical prices and calculated the indicators behind the sortable screen and exports. A short-term fall and a longer-term rise could then be inspected side by side.
+I built a Python dashboard for comparing instruments across timeframes. I mapped futures contracts to exchanges, fetched historical prices and calculated the indicators behind a sortable table and its exports. The saved histories included **7,177 dated observations across nine symbols**.
 
 **[Inspect the dashboard ↗](https://me-au.github.io/engineering-case-studies/market.html)** · Interactive example with fictional inputs
 
@@ -18,9 +18,13 @@ I mapped futures contracts to exchanges, collected historical prices and calcula
 
 ## Screening a list of symbols
 
-I kept the market data, indicator calculations and export separate. That let me inspect the saved history behind a result instead of fetching the market again. A futures request also needed a contract and exchange mapping before the data request could run.
+I needed to know which exchange to query for each futures contract before I could request its history. Once I had that history, I could recalculate indicators, change the sort order and check an exported value against the same observations without fetching the prices again.
 
-For a small reproducible version, I built a [three-symbol screen](../demos/market-screen.html). Download it and open it locally. It compares the most recent move with the change over four intervals. Pick a row to inspect the closes behind it, then step back one observation. Every price is invented.
+In the [interactive watchlist](https://me-au.github.io/engineering-case-studies/market.html), I paired six daily closes with invented hourly observations. Select BIRCH to see its fictional June contract, BIR-M7, mapped to Grove Exchange. On day 6 the final hour rises from 20 to 21, even as the day closes one point below the previous day.
+
+Choose **Opposite 1h and 1d moves** to isolate BIRCH. Switch between **Hourly** and **Daily** to see how the two series share their last close. **Export CSV** saves the filtered rows, including the exchange, contract and prices behind each change.
+
+The smaller [standalone three-symbol example](../demos/market-screen.html) uses only the daily series and two lookbacks. Download it and open it locally to reproduce this table.
 
 | Symbol at observation 6 | One interval | Four intervals | Interpretation |
 |---|---:|---:|---|
@@ -28,7 +32,17 @@ For a small reproducible version, I built a [three-symbol screen](../demos/marke
 | BIRCH | −1 | +3 | Short move down, longer move up |
 | COVE | −2 | −4 | Both falling |
 
-BIRCH is the reason I prefer showing the components. A combined score would hide a reversal. The original dashboard also used multiple timeframes. This example uses two lookbacks on the same series to isolate the display decision. I explored pattern detection and notifications in a separate prototype. The screen here explains indicator calculations only. These screens describe historical observations only.
+### Following BIRCH into an export
+
+Select BIRCH. Its six closes are 17, 18, 20, 19, 22 and 21. The latest close is one point below 22 and three above 18. Step back to observation 5 and both moves are positive, +3 and +5. That change of direction is why I kept the individual columns visible.
+
+These selected columns from the interactive example’s day 6 export show the two daily calculations.
+
+| Symbol | Observation | Close | Prior close | Four intervals ago | One-interval change | Four-interval change |
+|---|---:|---:|---:|---:|---:|---:|
+| BIRCH | 6 | 21 | 22 | 18 | −1 | +3 |
+
+I explored pattern detection and notifications in a separate prototype.
 
 ## Replaying a moving average
 
@@ -46,4 +60,4 @@ Start at bar 1. Each step shows only closes available through that bar. The filt
 | 5 | 11 | 10.5 | Yes |
 | 6 | 13 | 11.25 | Yes |
 
-Check the last row with `(12 + 14) / 2` and `(9 + 10 + 12 + 14) / 4`. These calculations describe a screen on six invented values.
+Check the last row with `(12 + 14) / 2` and `(9 + 10 + 12 + 14) / 4`.

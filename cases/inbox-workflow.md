@@ -6,9 +6,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a Python assistant for an executive inbox. It reads Gmail messages and attachments, files routine updates, prepares replies and checks Google Calendar for meeting times. The user decides what to send.
+An assistant can file a routine update on its own. When someone asks an executive to approve an attachment, even a two-word reply could commit them to a decision.
 
-Scheduling exposed a subtle problem. A free slot can already be in the past. The example shows what should change in the minute after a proposed start time.
+I built a Python assistant that reads Gmail messages and attachments, prepares replies and checks Google Calendar. I gave it a different stopping point for each kind of request. It can apply a label directly. The executive reviews outgoing mail and decides what to send.
 
 **[Try the assistant ↗](https://me-au.github.io/engineering-case-studies/inbox.html)** · Interactive example with fictional inputs
 
@@ -18,7 +18,7 @@ Scheduling exposed a subtle problem. A free slot can already be in the past. The
 
 ## How a message becomes an action
 
-The model sees cleaned message text, decoded headers and any text extracted from attachments. I translated its proposed actions into calls to Gmail and Calendar. I kept approval in the draft stage because a request to approve a document is easy to confuse with permission to approve it.
+I decoded the headers, cleaned the message body and included text extracted from attachments in the context available to the model. My Python code translated its proposed actions into Gmail and Calendar calls.
 
 | Inbox item | What the assistant prepares | What needs a person |
 |---|---|---|
@@ -26,16 +26,30 @@ The model sees cleaned message text, decoded headers and any text extracted from
 | Request to approve a document | Prepare a reply using the message and attachment context. | Check the document and decide whether to approve it. |
 | Meeting request | Compare candidate times with the current clock and calendar. | Choose a time and review the reply. |
 
-A free/busy lookup can tell me whether a meeting overlaps another event. It cannot tell me whether the start time has already passed. I would test both conditions again before offering the slot. The replay shows that correction with invented messages.
+### A revised agenda arrives
+
+Imagine the sender attaches a new agenda and asks, “Can we publish the revised agenda?” The assistant can use the attachment to understand what the sender wants approved. The sender’s request tells us nothing about the executive’s decision.
+
+In the fictional inbox I used this draft.
+
+> I’ll check the revisions before confirming.
+
+The executive can compare the attachment with the request, edit the draft and send it, or leave it untouched.
 
 ## Replaying the scheduling bug
 
-**At 09:31 the 09:30 option should disappear.** The calendar can be completely empty at that time and the suggested start is still in the past.
+**The original helper passed two isolated checks and still offered a start time that had elapsed.** A free/busy lookup answers only half the scheduling question. I also need to compare each proposed start with the clock at the moment I offer it.
 
 [Download the three-message inbox](../demos/inbox.html) and open the saved file in your browser.
 
 ![The meeting request has one expired option and one conflict. The other messages produce a draft and a label.](../assets/inbox.png)
 
-Switch between 09:30 and 09:31. The 10:00–11:00 appointment blocks a 10:00 start in both views. The available 11:30 option survives. A request for approval stays in drafts and a progress update receives a label.
+Move the clock forward by one minute while keeping the calendar fixed. The fictional replay shows the intended behavior for a half-hour call.
 
-The original helper passed two isolated checks but still offered an elapsed time just after the half hour. The defect remains open in the original helper.
+| Proposed start | At 09:30 | At 09:31 | Reason |
+|---|---|---|---|
+| 09:30 | Available now | Exclude | The start has passed. |
+| 10:00 | Busy | Busy | An appointment runs from 10:00 to 11:00. |
+| 11:30 | Available | Available | The interval is free and still ahead. |
+
+At 09:31 only the 11:30 suggestion should reach the draft. The scheduling defect remains open in the original helper. The replay uses fixed messages and a simulated clock.

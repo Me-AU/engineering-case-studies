@@ -61,6 +61,6 @@ function solar(){
 }
 const draw=get('slot')?solar:surface;
 window.addEventListener('resize',draw);
-document.querySelectorAll('input').forEach(el=>el.oninput=draw);
-if(get('reset'))get('reset').onclick=()=>{document.querySelector('input').value=get('slot')?0:.22;draw()};
+document.querySelectorAll('#slot, #amplitude').forEach(el=>el.oninput=draw);
+if(get('reset'))get('reset').onclick=()=>{document.querySelector('#slot, #amplitude').value=get('slot')?0:.22;draw()};
 draw();

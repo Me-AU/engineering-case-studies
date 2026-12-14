@@ -10,7 +10,7 @@ A research client needed to collect records across multiple states. My pipeline 
 
 I partitioned the inputs by state and ran requests concurrently. On restart, I read the URLs from each saved output and queued only the outstanding inputs.
 
-**[Interrupt a job ↗](https://me-au.github.io/engineering-case-studies/batch.html)** · Interactive example with fictional inputs
+**[Interrupt a job ↗](https://me-au.github.io/engineering-case-studies/batch.html)** · Interactive example with fictional inputs · [How I reconciled two research datasets](https://me-au.github.io/engineering-case-studies/story-data.html)
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
@@ -27,7 +27,7 @@ flowchart LR
  E -->|On restart| B
 ~~~
 
-The choice of a partition determined how much work a failure could interrupt. When a state job restarted, I loaded its saved URLs and queued only the outstanding inputs. A response still waiting in a memory buffer could be fetched again.
+Each state had its own output. A failure in one state left the others alone. Inside the interrupted job, the dividing line was the last save. Even a successful response could require a second request if it was still in a memory buffer.
 
 | Archived files | Input rows | Saved output rows |
 |---|---:|---:|
@@ -37,11 +37,11 @@ The choice of a partition determined how much work a failure could interrupt. Wh
 
 I counted nonempty CSV records after the header in each file. The two cohorts can overlap. The numbers describe file volume. They cannot tell us how many unique people the files cover or how many requests succeeded.
 
-The original approach depended on being able to read the saved file. If that read failed, a worker could repeat work. In the independent SQLite experiment below, I put the rows and the checkpoint in one transaction so I could test the failure precisely. That protects local writes. A request to an external service can still run twice.
+The weak point was the restart itself. If a worker could not read the saved file, it could repeat work.
 
 ## The crash test on synthetic data
 
-A collection worker disappears during batch 100. The first question on restart is which rows actually reached storage.
+I built a separate SQLite experiment that commits the rows and the checkpoint together. A worker disappears during batch 100. Which rows actually reached storage? The transaction protects local writes. An external request can still run twice.
 
 [Run Batch Recovery](https://github.com/Me-AU/batch-recovery-demo) with the six-row CSV. Stop after one batch, resume, then replay. The number of new rows falls from **3 to 3 to 0**. A record waiting in memory cannot advance a checkpoint.
 

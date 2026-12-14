@@ -6,7 +6,7 @@
 
 A blank cell in a product workbook can mean the seller omitted a specification or the collector missed the whole page. Only one of those calls for another download.
 
-I built the catalog from listing and detail pages, exported the model specifications to CSV and a workbook, and checked the links in both directions. I counted missing detail pages separately from missing fields.
+I built a catalog from listings and detail pages and exported the model specifications to CSV files and a workbook.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
@@ -23,10 +23,10 @@ Each detail page owns its specification cells. The dash means the attribute was 
 
 ## Check in both directions
 
-Every saved detail should trace back to a listing. The reverse join finds listings still waiting for details. A missing detail record deserves its own exception, separate from a missing attribute on a page we did capture.
+I matched the detail export back to the list of discovered links. Every saved detail had a parent listing. Reversing the join exposed listings for which I had no detail record.
 
 [Compare sparse warranty fields](comparison-records.md)
 
 <a name="my-contribution"></a>
 
-I checked the links in both directions. Every saved detail record traced to a listing. Some listings had no matching detail, so I counted them separately from individual missing fields.
+I counted those unmatched listings separately so I could identify which downloads to revisit.

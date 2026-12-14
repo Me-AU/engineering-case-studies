@@ -12,7 +12,7 @@ My handoff covered the collection workflow and a proposed story format. The exam
 
 ## A proposed feed contract · illustrative example
 
-Can two sources appear in one feed before building personalization? The collection module needs a small contract that survives a change in input format.
+I would ask each contributor to produce the same four fields. That gives us a way to inspect the combined timeline before adding personalization.
 
 | Field | RSS item | JSON item |
 |---|---|---|
@@ -23,4 +23,4 @@ Can two sources appear in one feed before building personalization? The collecti
 
 The JSON item appears first when sorted newest first. Both entries keep a route to the original. If a source supplies only a date, I would flag its time as unknown before merging the feeds.
 
-**First prototype** · Collect, normalize and display headlines with source links. A spoken digest and personalized ordering can wait until the feed can be checked by hand.
+For the first prototype I proposed a list of headlines ordered by time, each linked to its publisher. I left a spoken digest and personalized ordering for a later stage.

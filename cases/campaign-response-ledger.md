@@ -4,13 +4,13 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-For a conference outreach project I researched organizations, removed duplicates, prepared contact records and reviewed replies. Some organizations received multiple invitations, which made attribution difficult.
+Two invitations can reach the same organization. An organization-level response flag doesn’t tell the team which invitation prompted a reply.
 
-I found unresolved links in the original reports. The invented ledger below shows what I would need to connect a reply to one invitation and report response counts accurately.
+For a conference outreach project I researched organizations, removed duplicates, prepared contact records and reviewed replies. Some links between replies and invitations remained unresolved in the original reports.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
-A reply belongs to a particular send. Counting it against the whole research list would erase which invitation prompted it.
+In this invented ledger I use a send ID to follow one reply back to its invitation.
 
 | Research IDs | Campaign | Send IDs | Replies |
 |---|---|---|---|

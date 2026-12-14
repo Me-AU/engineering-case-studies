@@ -4,15 +4,15 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
+One missing quarter hour can invalidate several training windows. Filling it with the next reading can give a model information from the future.
+
 Before modeling solar output I built a pipeline to clean SCADA readings, check timestamps and assemble consecutive observations for training.
 
-One missing quarter hour can affect several training examples. The replay shows how filling that gap from the next reading would give a forecast access to a future measurement.
-
-**[Explore the readings ↗](https://me-au.github.io/engineering-case-studies/solar.html)** · Interactive example with fictional inputs
+**[Explore the readings ↗](https://me-au.github.io/engineering-case-studies/solar.html)** · Interactive example with fictional inputs · [How the solar models use time](https://me-au.github.io/engineering-case-studies/story-solar.html)
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 
-In the simulated data, the 04:30 reading is missing. The next one, at 04:45, is 67.405 kW. Copying it backward would give a forecast access to a future measurement.
+My simulated example omits the 04:30 reading. The next one, at 04:45, is 67.405 kW. Leaving the gap open rules out **three forecast windows** for a model that needs two prior readings and a target.
 
 [Inspect the clean grid](https://github.com/Me-AU/telemetry-baselines/blob/main/results/clean.csv) at 04:30 UTC on January 8. The timestamp exists. Its load and power cells stay blank.
 

@@ -4,13 +4,13 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a batch verification workflow that cleaned research inputs, collected candidate matches and tracked the source and lookup key behind each reply.
+A verifier’s response applies to one candidate. Attaching it to the original search row can accidentally endorse every possible match.
 
-One input could produce several candidates. I attached the result to the specific candidate the verifier checked to avoid treating every other match as verified.
+I built a batch verification workflow that cleaned research inputs, collected candidate matches and tracked the source and lookup key behind each reply.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
-Two directories return a candidate for the same input, `ROW-8`. If a verifier writes a single checkbox on that input, a successful lookup could accidentally endorse both candidates.
+In this invented batch, two directories each return a candidate for `ROW-8`.
 
 | Source | Candidate | Mock reply |
 |---|---|---|
@@ -23,7 +23,7 @@ I keep the source, candidate key and reply together. A positive response for 17 
 
 Suppose a paid lookup needs one candidate. I would defer it until a shared attribute breaks the tie. Discarding 71 on a timeout would quietly turn a service failure into an identity decision.
 
-The lookup decision comes from a separate engagement. These invented responses demonstrate the tradeoff. They cannot measure match accuracy or savings.
+That lookup decision came from a separate engagement. The invented responses illustrate the choice. They provide no estimate of savings.
 
 <a name="my-contribution"></a>
 

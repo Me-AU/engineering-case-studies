@@ -4,13 +4,13 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a parcel monitoring pipeline that compared snapshots, kept state in SQLite and prepared change reports. A partial download posed the greatest risk to the report. Every missing row could look like a property had disappeared.
+If today’s parcel download ends halfway through, comparing it with yesterday’s complete file can make properties appear to have disappeared.
 
-I separated snapshot validation from delivery retries. An incomplete import leaves the previous snapshot intact, while a failed delivery can reuse an export that already passed validation.
+I built a parcel monitoring pipeline that compared snapshots in SQLite and prepared change reports. I separated import validation from delivery retries. A partial download leaves the previous snapshot intact. A failed delivery can reuse an export that already passed validation.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
-Both parcel files have three rows. Comparing just their lengths would miss every change.
+In these fictional files, both snapshots contain three rows. Comparing just their lengths would miss every change.
 
 [Before](https://github.com/Me-AU/parcel-snapshot-diff/blob/main/before.csv) · [After](https://github.com/Me-AU/parcel-snapshot-diff/blob/main/after.csv) · [Expected CSV](https://github.com/Me-AU/parcel-snapshot-diff/blob/main/expected.csv)
 
@@ -31,4 +31,4 @@ A missing source is a different problem. [See what to preserve during an outage]
 
 I worked with ZIP and DBF inputs and a paginated public data source. One recorded run fetched three pages of 25 parcel identifiers. I checked the input before comparing it with the previous SQLite state, then prepared a change export and exercised delivery retries with a simulated recipient.
 
-A failed delivery and an incomplete download require different responses. For the first, keep the export available for retry. For the second, keep the previous snapshot intact. The public tool isolates the comparison so the expected CSV can be checked line by line.
+The public tool isolates the comparison so the expected CSV can be checked line by line.

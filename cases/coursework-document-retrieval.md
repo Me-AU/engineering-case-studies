@@ -4,13 +4,13 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-My university team built a document assistant for banking support. I worked across the upload interface, document chunking and the notebook that connected vector search to answer generation.
+A banking assistant can produce a fluent answer from the wrong passage. I wanted to inspect the exact context reaching the model.
 
-I wanted to see exactly which passage reached the model. The example fixes the search order by hand so you can inspect the handoff independently of retrieval quality.
+My university team built a document assistant for banking support. I worked across the upload interface, document chunking and the notebook that connected vector search to answer generation.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
-A student asks where to replace a card. To test the handoff between retrieval and generation, I can prescribe a result order and inspect exactly what the generator would receive.
+I fixed the search order by hand for this fictional example. A student asks where to replace a card. Which instructions reach the generator?
 
 **Document H** is split at paragraph breaks.
 
@@ -18,7 +18,7 @@ A student asks where to replace a card. To test the handoff between retrieval an
 2. `H/1` “Request a replacement card at the records desk.”
 3. `H/2` “Bring a photograph.”
 
-For a two-result query the mock index returns positions `[1, 2]` and distances `[0.08, 0.24]`. The expected passages are the replacement instruction followed by the photograph requirement. Each passage carries its chunk ID and distance. Sorting by document position or attaching the score to the wrong chunk would be easy to miss in a fluent final answer.
+For a two-result query the mock index returns positions `[1, 2]` and distances `[0.08, 0.24]`. H/1 should carry 0.08 and H/2 should carry 0.24. The generator sees the replacement instruction first, then the photograph requirement.
 
 <a name="my-contribution"></a>
 

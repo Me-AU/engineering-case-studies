@@ -1,10 +1,18 @@
 # Engineering case studies
 
-[Syed Ahsan Ullah Tanweer](https://github.com/Me-AU/) · [Interactive demos](https://me-au.github.io/engineering-case-studies/) · [Source repositories](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md) · [Run the tests](https://github.com/Me-AU/Me-AU/blob/main/WORK-SAMPLES.md)
+[Syed Ahsan Ullah Tanweer](https://github.com/Me-AU/) · [Interactive demos](https://me-au.github.io/engineering-case-studies/#demos) · [Source repositories](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md) · [Run the tests](https://github.com/Me-AU/Me-AU/blob/main/WORK-SAMPLES.md)
 
 ## Start here
 
-These 37 case studies cover my research, client projects and product work. Three good places to start are the [solar model](cases/industrial-signal-modeling.md), the [AI reviewer](cases/evidence-review.md) and the [marketplace sales study](cases/marketplace-histories.md).
+Five projects in depth, followed by 37 shorter case studies. Some cover different parts of the same system.
+
+| Project | What you can explore |
+|---|---|
+| [GeMorph](https://me-au.github.io/engineering-case-studies/story-geomorph.html) | From the NUST prototype to a startup, with a [3D reconstruction check](cases/mesh-diagnostics.md) and a reporting app. |
+| [Investigative AI](https://me-au.github.io/engineering-case-studies/story-investigation.html) | Follow a case through search and [statement review](cases/evidence-review.md). Remove a source and see what still holds. |
+| [Solar performance](https://me-au.github.io/engineering-case-studies/story-solar.html) | See how I selected an [operating model](cases/industrial-signal-modeling.md) and compare simulated forecasts across a day. |
+| [Commercial data systems](https://me-au.github.io/engineering-case-studies/story-data.html) | Reconcile two cohorts of research records and examine a [marketplace sales study](cases/marketplace-histories.md). |
+| [Pricegram](https://me-au.github.io/engineering-case-studies/story-pricegram.html) | Follow retailer offers from collection to product search. Change the shipping cost to see where the ranking reverses. |
 
 I’ve included anonymized counts from client work where I can share them. The interactive examples use fictional data.
 

@@ -6,21 +6,21 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-An investigator reading an AI answer needs to know which records support each statement. On the platform my team and I built, that meant tracing a claim through the search plan, the records it returned and the final review.
+Two reports disagree about why a departure was delayed. The log gives an exact time. How much can an investigator safely take from an AI answer that draws on all three records?
 
-I co-designed the planner, connected structured queries, graph traversal and text search, and built the citation and review logic. One change let the reviewer reject an unsupported explanation while keeping a verified finding in the answer.
+My team and I built a platform for searching case records. I co-designed the planner and connected structured queries, graph traversal and text retrieval. I also built the citation and review logic that lets an investigator trace an individual claim back to its source.
 
-**[Review a case ↗](https://me-au.github.io/engineering-case-studies/evidence.html)** · Interactive example with fictional inputs
+**[Review a case ↗](https://me-au.github.io/engineering-case-studies/evidence.html)** · Interactive example with fictional inputs · [Follow the investigation from question to answer](https://me-au.github.io/engineering-case-studies/story-investigation.html)
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
-**In this fictional example, Kestrel 17 left 14 minutes late. What caused the delay?** The departure log establishes the timing. Two linked reports disagree on the reason. I would keep the time in the answer and show the disagreement beside it.
+**A fictional case** · Kestrel 17 left 14 minutes late. One report mentions a signal inspection and another cites a crew change. A search for “signal inspection” also finds a record about a different train.
 
 <a name="my-contribution"></a>
 
 ## From question to checked answer
 
-“How many departures were delayed?” calls for a count. “Why was this one late?” requires us to read the reports linked to a particular departure. I designed the review step around the individual claims that come back from those different paths.
+I start with the scope of the question. “How many departures were delayed?” calls for a count over the case records. “Why was Kestrel 17 late?” needs a different plan. The structured query can establish the size of the delay. Following links from that departure identifies the relevant reports. The text of those reports supplies the explanations an investigator needs to compare.
 
 ~~~mermaid
 flowchart TD
@@ -36,7 +36,7 @@ flowchart TD
     G --> I[Open questions]
 ~~~
 
-This is a conceptual map of the team system. The browser example illustrates the review step using a fixed question.
+The diagram shows the team system. Here is how I would apply it to the fictional departure.
 
 | Stage | Decision | What the reviewer sees |
 |---|---|---|
@@ -48,7 +48,9 @@ This is a conceptual map of the team system. The browser example illustrates the
 
 ## A review bug worth fixing
 
-A reviewer could introduce an assertion while trying to correct another one. I restricted its judgments to statements already present in the draft. I also changed how we handled a failed citation so an unsupported explanation could be withheld while the verified timing remained visible.
+A reviewer trying to correct one assertion could introduce another. I limited the reviewer to judging statements already in the draft. I also changed what happened when a citation failed. The application could withhold the unsupported explanation and still return a verified finding.
+
+For Kestrel 17, the distinction is between **what M42 reports** and **what caused the delay**. We can quote M42 accurately even when O06 gives a competing account. The investigator should see both excerpts alongside the timing.
 
 ## What I tested
 
