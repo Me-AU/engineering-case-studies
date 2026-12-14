@@ -1,12 +1,10 @@
 # Building a reference mesh from aligned shapes
 
-[Case library](../README.md)  /  Code walkthrough  ·  Fictional example
+[Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-At [GeMorph](https://github.com/Me-AU/GeMorph), I designed and implemented a way to build a reference shape from aligned meshes.
+For [GeMorph](https://github.com/Me-AU/GeMorph) I worked from the choice of a reference shape through the code that built it and the checks we used to compare reconstructions. Averaging aligned meshes exposed an assumption I had made about how their faces were stored.
 
-<a name="example-with-invented-inputs"></a>
-
-<a name="architecture"></a>
+<a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
 Only one vertex changes between two triangles. At index 1 the inputs are (1, 0, 0) and (1, 0, 2). Their mean is **(1, 0, 1)**.
 
@@ -20,8 +18,6 @@ Change the second triangle’s face order to (0, 2, 1). The script refuses to av
 
 [Next step · assigning a material](geometry-surface-preparation.md)
 
-<a name="verification"></a>
-
-## My contribution
+<a name="my-contribution"></a>
 
 I built an experiment that averaged corresponding vertices and measured distances between shapes. The original helper reused the first mesh’s faces even when the second mesh ordered them differently. In this standalone script I added a check that rejects that mismatch.

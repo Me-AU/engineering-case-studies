@@ -1,14 +1,10 @@
 # Reconciling dates across two collection passes
 
-[Case library](../README.md)  /  Engineering note  ·  Fictional example
+[Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I organized the audit around a record of every URL that still needed a date.
+I built a two-pass audit of publication dates. The first pass paired page titles and URLs with displayed dates. I sent unresolved pages through a fallback lookup, then matched each result to the exception that triggered it.
 
-<a name="what-the-design-enables"></a>
-
-<a name="example-with-invented-inputs"></a>
-
-<a name="architecture"></a>
+<a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
 A fallback pass recovered a date for a page that still appeared in the exception list. The retry key ended in a space. Here is a miniature reconciliation using paths on one fictional site.
 
@@ -22,8 +18,6 @@ Strip only surrounding whitespace before comparing complete keys. The exception 
 
 I would flag an unexpected retry key separately. It cannot resolve a failure that never occurred.
 
-<a name="verification"></a>
+<a name="my-contribution"></a>
 
-## My contribution
-
-I paired page titles and URLs with displayed dates, then traced each successful retry back to its original exception. The outstanding keys matched the final exception list. That reconciliation checks the handling of records. It cannot establish whether each publisher displayed the right date.
+The unresolved keys matched the final exception list. That check accounts for every input, though a publisher could still have displayed an incorrect date.

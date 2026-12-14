@@ -1,14 +1,10 @@
 # Making visual draft decisions traceable
 
-[Case library](../README.md)  /  Offline walkthrough  ·  Fictional example
+[Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I designed the flow of our team’s visual review prototype from the initial session through the final report.
+I worked with my team on a visual design tool where a reviewer could try two directions, revise one and come back to the other. I designed the session flow and connected the React and TanStack views to draft history and report selection. The report had to preserve the exact revision the reviewer chose.
 
-<a name="what-the-design-enables"></a>
-
-<a name="example-with-invented-inputs"></a>
-
-<a name="architecture"></a>
+<a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
 A report says “use variant B.” Which version? The title spans both columns only after a second review.
 
@@ -21,8 +17,8 @@ A report says “use variant B.” Which version? The title spans both columns o
 3. **B-2** keeps B-1 as its parent. The venue and time now sit together under the title.
 4. **R-04** selects B-2. Revisit A-1 and return to Report. Viewing an older draft should leave the selected revision unchanged.
 
-<a name="verification"></a>
+<a name="my-contribution"></a>
 
-## My contribution
+## Reopening a report
 
-We needed a reviewer to see why one revision had survived while still being able to revisit alternatives. My work connected the React and TanStack session views with draft history and report selection. This recreation uses fixed layouts and scripted state, with no live generation or stored session.
+In this recreation the report points to a revision ID. Changing the selection in the history panel leaves that reference alone. The offline file uses scripted layouts and keeps the session in memory.

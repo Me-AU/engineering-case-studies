@@ -1,14 +1,10 @@
 # Keeping incremental exports correct during a source outage
 
-[Case library](../README.md)  /  Offline walkthrough  ·  Fictional example
+[Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a replay of a daily export to show how I handled missing sources and previously saved records.
+I built this interactive replay so a reader can follow an incremental export through a source outage. You can take a county offline, download the day’s CSV and see which record IDs are still in the saved state.
 
-<a name="what-the-design-enables"></a>
-
-<a name="example-with-invented-inputs"></a>
-
-<a name="architecture"></a>
+<a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 
 [Download the interactive replay](../demos/recurring-records.html) and open it locally. Select each day and use **Download batch CSV**. The files should contain **3, 2 and 1** change rows, excluding the header.
 
@@ -21,9 +17,3 @@ I built a replay of a daily export to show how I handled missing sources and pre
 Inspect the saved rows on day 3. Alder’s PR-1042 still says Withdrawn. The collector has no basis for treating silence as a deletion. Using the county together with the ID also keeps Cedar’s PR-1042 independent.
 
 [Compare two complete parcel snapshots](parcel-change.md)
-
-<a name="verification"></a>
-
-## My contribution
-
-I kept the source alongside each record ID and made the saved state visible next to the downloadable CSV. Each replay starts with the same fictional county records.

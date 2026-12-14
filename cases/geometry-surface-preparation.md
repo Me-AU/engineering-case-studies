@@ -1,12 +1,10 @@
 # Preparing surface regions and UV materials for a 3D mesh
 
-[Case library](../README.md)  /  Illustrated method  ·  Fictional example
+[Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I developed two ways for our GeMorph team to assign appearance to a mesh.
+I worked on both shape and appearance for GeMorph. I first colored regions by vertex index, then used Blender to apply materials through UV coordinates. That gave us a way to change the texture while holding the geometry fixed.
 
-<a name="example-with-invented-inputs"></a>
-
-<a name="architecture"></a>
+<a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
 ![Invented UV square with two sample points and the two-color material](../assets/uv-material-example.png)
 
@@ -18,8 +16,6 @@ The two triangles form a square. Give their corners UV coordinates between zero 
 
 [How I built a reference shape](mesh-reference-geometry.md)
 
-<a name="verification"></a>
+<a name="my-contribution"></a>
 
-## My contribution
-
-My first tool colored indexed mesh regions. My second used Blender to assign a material through UV coordinates, letting us change the texture while keeping the shape fixed. I drew the square and checked both sample points independently of the original mesh and texture.
+I drew this square and checked its two sample points separately from the original research assets.

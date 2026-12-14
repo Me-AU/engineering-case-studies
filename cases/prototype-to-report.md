@@ -1,14 +1,12 @@
-# A research workflow from intake to report
+# From a GeMorph submission to a report
 
-[Case library](../README.md)  /  Recreated application  ·  Fictional example
+<a name="a-research-workflow-from-intake-to-report"></a>
 
-As technical co-founder of [GeMorph](https://github.com/Me-AU/GeMorph), I co-designed our research prototype and built the application with my two teammates.
+[Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-<a name="what-the-design-enables"></a>
+My teammates and I built [GeMorph](https://github.com/Me-AU/GeMorph) at NUST. I worked across the research and application, from designing experiments to writing the Flutter screens, changing how FastAPI processed submissions and testing what happened when the client came back for a report.
 
-<a name="example-with-invented-inputs"></a>
-
-<a name="architecture"></a>
+<a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
 **A receipt is enough to leave the app.** The user can return with the same request ID and find out whether a report exists, without submitting the job twice.
 
@@ -22,8 +20,10 @@ As technical co-founder of [GeMorph](https://github.com/Me-AU/GeMorph), I co-des
 
 Keeping the receipt and report distinct lets a client display progress without treating an accepted request as a finished result.
 
-<a name="verification"></a>
+<a name="my-contribution"></a>
 
-## My contribution
+## When a user returns
 
-Our team needed a way for someone to leave the app and come back to the same request. I carried that decision through the Flutter status and report screens, FastAPI processing and tests for submission and retrieval. I recreated the walkthrough with simulated processing and an invented grid.
+A user who reopens a pending request needs a status check. Resubmitting the original input could create a second job. I separated polling from report retrieval and made the HTTP client replaceable so the Flutter tests could supply responses without a running backend. On the FastAPI side I changed request processing and wrote tests for submission and retrieval.
+
+The walkthrough uses a simulated service and a synthetic grid. [Read about the team’s research](https://github.com/Me-AU/GeMorph/blob/main/RESEARCH.md) for the work behind the app.

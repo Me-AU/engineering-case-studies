@@ -1,14 +1,10 @@
 # Separating research, sends and conference replies
 
-[Case library](../README.md)  /  Project note  ·  Fictional example
+[Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I designed the research and tracking workflow for a conference outreach effort, from selecting and deduplicating organizations to enriching records and reviewing responses.
+I worked on conference outreach from researching organizations and removing duplicates to preparing contact records and reviewing responses. When the same organization appeared twice, I needed to know which invitation a reply belonged to.
 
-<a name="what-the-design-enables"></a>
-
-<a name="example-with-invented-inputs"></a>
-
-<a name="architecture"></a>
+<a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
 A reply belongs to a particular send. Counting it against the whole research list would erase which invitation prompted it.
 
@@ -22,8 +18,6 @@ Trace record 07 from the shortlist to B3 and then to its reply. It remains one r
 
 The example has 12 researched organizations, 10 contacted and one reply attached to Beta’s six sends.
 
-<a name="verification"></a>
+<a name="my-contribution"></a>
 
-## My contribution
-
-To interpret a reply, I wanted to know which invitation prompted it. The historical reports leave some links unresolved, so I used fictional IDs here to show how a reviewer could follow the full path.
+Some links in the original reports were unresolved. These invented IDs show the evidence I would want before assigning a response to a particular invitation.

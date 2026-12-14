@@ -1,14 +1,10 @@
 # Turning image detections into reviewable regions
 
-[Case library](../README.md)  /  Offline walkthrough  ·  Fictional example
+[Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I co-designed an industrial vision workflow that turned model detections into regions a person could inspect.
+I worked on industrial vision from the segmentation notebook and inference experiments through the decision about which regions to send for review. A model could find the same object twice. Removing every overlapping detection risked losing a neighboring object.
 
-<a name="what-the-design-enables"></a>
-
-<a name="example-with-invented-inputs"></a>
-
-<a name="architecture"></a>
+<a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
 Two detections of the same class are shifted by 20 pixels. The decision to keep one depends on how much area they share.
 
@@ -20,8 +16,8 @@ Choose **Intersection** and then **Union**. Each box covers 100 × 100 pixels. T
 
 **Intersection over union** = 8,000 / 12,000 ≈ 0.67. I chose a cutoff of 0.60 for the illustration so this pair qualifies but a pair sharing only half its combined area would stay separate. Above the cutoff, retain A (0.91) over B (0.76). Two real neighboring objects could still overlap this much.
 
-<a name="verification"></a>
+<a name="my-contribution"></a>
 
-## My contribution
+## From a frame to review
 
-I examined overlap decisions in the segmentation notebook and explored inference separately. I chose the boxes, scores and threshold here to illustrate a tradeoff. A rule that catches duplicate boxes can also combine neighboring objects. The example uses fictional inputs and scores.
+The workflow starts with an image, collects proposed regions and their scores, then compares overlapping candidates before a person inspects what remains. In a thermal image, two neighboring regions can be meaningful even when the boxes overlap. I would inspect borderline pairs before choosing a threshold for new imagery. The numbers here are illustrative.

@@ -1,14 +1,10 @@
 # Capturing size-level stock across storefronts
 
-[Case library](../README.md)  /  Engineering note  ·  Fictional example
+[Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I designed the collection workflow around what a shopper could actually order.
+I built an apparel collector that followed category links, parsed each retailer’s product pages and kept stock by size. Seven saved exports contained 293 entries for 287 distinct product links. A single “in stock” flag would have thrown away the information the shopper needed.
 
-<a name="what-the-design-enables"></a>
-
-<a name="example-with-invented-inputs"></a>
-
-<a name="architecture"></a>
+<a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
 Can a shopper buy a large T-17? Both shops display a price of 24 credits and both sell at least one size. Neither observation answers the question.
 
@@ -22,8 +18,8 @@ Pine disables its large option. Oak never returns a large-size field. A Boolean 
 
 I keep one observation per storefront, model and size, with the time and source listing. Only an explicit positive qualifies for an in-stock filter.
 
-<a name="verification"></a>
+<a name="my-contribution"></a>
 
-## My contribution
+## Collection and storage
 
-I separated category discovery from product extraction and mapped each storefront’s price and stock information down to the size level. The saved exports preserve those distinctions. The run logs also record failed database writes, so I check storage separately from extraction.
+I used a worker pool for product pages, with store-specific parsing and retries. The logs included failed database writes. That meant I needed to reconcile the saved rows with the products discovered even when the parser had returned a price and size list.

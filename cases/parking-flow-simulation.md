@@ -1,14 +1,10 @@
 # Tracing vehicle arrivals through a parking simulation
 
-[Case library](../README.md)  /  Project note  ·  Fictional example
+[Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I co-designed an AnyLogic simulation for a university project, following vehicles from arrival through routing, movement and departure.
+My university team built an AnyLogic parking simulation. I worked on the model from vehicle arrival and routing through parking and departure. Once the lot filled up, the occupancy count stopped telling us how long drivers had to wait.
 
-<a name="what-the-design-enables"></a>
-
-<a name="example-with-invented-inputs"></a>
-
-<a name="architecture"></a>
+<a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
 Two parking spaces can absorb two arrivals a minute apart. The third driver waits until someone leaves.
 
@@ -21,8 +17,6 @@ Two parking spaces can absorb two arrivals a minute apart. The third driver wait
 
 With a first-in, first-out queue and instant admission, C waits **5 − 2 = 3 minutes**. Occupancy stays at two during the handover. Counting occupied spaces alone would conceal the delay.
 
-<a name="verification"></a>
+<a name="my-contribution"></a>
 
-## My contribution
-
-One question I wanted to make visible was how a full lot could conceal a queue. I calculated this example by hand to show that effect. The waiting time is illustrative and independent of any site measurement.
+I calculated the two-space example by hand. It illustrates the queue independently of the AnyLogic model.

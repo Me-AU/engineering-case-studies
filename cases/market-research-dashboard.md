@@ -1,14 +1,30 @@
-# Explaining a multi-timeframe market screen
+# Building a multi-timeframe market dashboard
 
-[Case library](../README.md)  /  Offline walkthrough  ·  Fictional example
+<a name="explaining-a-multi-timeframe-market-screen"></a>
 
-I co-designed and built a Python dashboard that turned market histories into a sortable list of results.
+[Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-<a name="what-the-design-enables"></a>
+I built a Python dashboard that fetched market histories, mapped futures contracts to exchanges, calculated indicators across timeframes and exported a sortable screen. The archived inputs contain **7,177 dated observations across nine symbols**. The design problem was how to show disagreement between timeframes without hiding it behind one score.
 
-<a name="example-with-invented-inputs"></a>
+<a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
-<a name="architecture"></a>
+<a name="my-contribution"></a>
+
+## Screening a list of symbols
+
+I kept the market data, indicator calculations and export separate. That let me inspect the saved history behind a result instead of fetching the market again. A futures request also needed a contract and exchange mapping before the data request could run.
+
+For a small reproducible version, I built a [three-symbol screen](../demos/market-screen.html). Download it and open it locally. It compares the most recent move with the change over four intervals. Pick a row to inspect the closes behind it, then step back one observation. Every price is invented.
+
+| Symbol at observation 6 | One interval | Four intervals | Interpretation |
+|---|---:|---:|---|
+| ALTO | +2 | +5 | Both rising |
+| BIRCH | −1 | +3 | Short move down, longer move up |
+| COVE | −2 | −4 | Both falling |
+
+BIRCH is the reason I prefer showing the components. A combined score would hide a reversal. The original dashboard also used multiple timeframes. This example uses two lookbacks on the same series to isolate the display decision. Pattern detection and notifications were a separate prototype. These screens describe historical observations only.
+
+## Replaying a moving average
 
 The screen admits DEMO-A on the fifth bar. Step back one observation to see why the same filter excluded it.
 
@@ -25,9 +41,3 @@ Start at bar 1. Each step shows only closes available through that bar. The filt
 | 6 | 13 | 11.25 | Yes |
 
 Check the last row with `(12 + 14) / 2` and `(9 + 10 + 12 + 14) / 4`. These calculations describe a screen on six invented values.
-
-<a name="verification"></a>
-
-## My contribution
-
-I wanted a reviewer to be able to trace an indicator back to the bars that produced it. I built this replay to expose that calculation one observation at a time. Pattern detection and notifications belonged to a separate prototype. This example makes no performance prediction.

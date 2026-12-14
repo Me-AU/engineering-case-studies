@@ -1,14 +1,10 @@
 # Building and checking pixel-level annotation masks
 
-[Case library](../README.md)  /  Pixel inspection  ·  Fictional example
+[Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I traced room surfaces by hand and designed the checks for delivering pixel labels and review overlays.
+I prepared room-surface labels for a client, from tracing boundaries to checking the exported class masks and review overlays. A mask can look convincing in a preview and still contain the wrong numeric IDs.
 
-<a name="what-the-design-enables"></a>
-
-<a name="example-with-invented-inputs"></a>
-
-<a name="architecture"></a>
+<a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
 ![A fictional room, a color key for the label image and a translucent review overlay](../assets/room-labels-preview.png)
 
@@ -29,8 +25,6 @@ Read the mask from the top left using zero-based (x, y) coordinates. Both files 
 
 The door should have zero opacity in the overlay. Reading a display color as a class value would substitute a palette choice for the label.
 
-<a name="verification"></a>
+<a name="my-contribution"></a>
 
-## My contribution
-
-The recipient needed both a machine-readable mask and a way to spot a boundary error by eye. I traced the surfaces manually and checked the lossless class and overlay exports. I drew this illustration independently to demonstrate the annotation checks. No model training was involved.
+The original delivery was a manual annotation job. I drew these public examples separately to show how I checked the mask and the overlay.

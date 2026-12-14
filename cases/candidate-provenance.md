@@ -1,14 +1,10 @@
 # Keeping candidate provenance through batch verification
 
-[Case library](../README.md)  /  Engineering note  ·  Fictional example
+[Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I designed the path from cleaning candidate records to matching them and checking a batch of possible matches.
+I built a research workflow that cleaned input records, found possible matches from several sources and sent candidates for batch verification. One input could lead to several candidates. A reply from a verifier had to follow the candidate that triggered the lookup.
 
-<a name="what-the-design-enables"></a>
-
-<a name="example-with-invented-inputs"></a>
-
-<a name="architecture"></a>
+<a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
 Two directories return a candidate for the same input, `ROW-8`. If a verifier writes a single checkbox on that input, a successful lookup could accidentally endorse both candidates.
 
@@ -25,8 +21,8 @@ Suppose a paid lookup needs one candidate. I would defer it until a shared attri
 
 The lookup decision comes from a separate engagement. These invented responses demonstrate the tradeoff. They cannot measure match accuracy or savings.
 
-<a name="verification"></a>
+<a name="my-contribution"></a>
 
-## My contribution
+## Counting the batch
 
-A key decision was how to keep a verifier’s answer attached to the candidate that prompted it, especially when one input produced several possibilities. Four offline checks passed on normalization and parsing. External identity verification falls outside those checks.
+For the example above there is one input, two candidates, two replies and zero confirmed identity matches. I kept those counts separate through cleanup and batch processing. Four offline checks covered normalization and parsing. They leave identity accuracy unmeasured.

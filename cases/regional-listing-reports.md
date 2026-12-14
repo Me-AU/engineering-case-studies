@@ -1,14 +1,10 @@
 # Generating comparable reports from regional listings
 
-[Case library](../README.md)  /  Project note  ·  Fictional example
+[Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a location-based collection workflow that carried listing data through to regional workbooks.
+I built a listings collector and turned its output into regional workbooks with a common seven-column layout. The schema made the reports easy to combine. The same listing could still appear in two regions.
 
-<a name="what-the-design-enables"></a>
-
-<a name="example-with-invented-inputs"></a>
-
-<a name="architecture"></a>
+<a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 
 North contains listings A, B, C and D. East contains D, E and F. Each regional workbook is correct, yet adding their row counts overstates the number of listings.
 
@@ -21,9 +17,3 @@ East,D,Desk,40 credits,Today,/D,08:07
 ```
 
 Keep both D observations for regional reporting. Assuming the ID is stable across regions, **4 + 3 − 1 = 6** distinct listings account for seven rows. A title match alone would be too weak to combine two sellers’ desks.
-
-<a name="verification"></a>
-
-## My contribution
-
-I checked that the saved reports shared a seven-column layout, so the same field had the same meaning across regions. I chose fictional listings for this example to illustrate why combining regional reports requires a separate decision about identity.

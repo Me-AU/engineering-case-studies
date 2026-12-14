@@ -1,14 +1,10 @@
 # Scheduled collection with replay protection
 
-[Case library](../README.md)  /  Code walkthrough  ·  Fictional example
+[Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I designed the schedule and recovery strategy for a recurring data collector.
+I built a recurring opportunity monitor that collected listings, applied filters and prepared notifications. I worked through scheduling, persistence, recovery and the tests for each. After a restart, the monitor needed to catch up without treating every listing as new.
 
-<a name="what-the-design-enables"></a>
-
-<a name="example-with-invented-inputs"></a>
-
-<a name="architecture"></a>
+<a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
 At 09:32 two slots are due. That tells the collector **when** to run. It still needs item IDs to decide **what** to save.
 
@@ -22,8 +18,10 @@ At 09:32 two slots are due. That tells the collector **when** to run. It still n
 
 Blindly marking 09:15 complete on entry could lose C if it never appeared again.
 
-<a name="verification"></a>
+<a name="my-contribution"></a>
 
-## My contribution
+## From a scheduled run to a notification
 
-Which scheduled runs are due, and which items have already been saved? I built a separate Python and SQLite example with a simulated clock to make both decisions visible. One test stops a process mid-write and checks the next due slot on restart. The transaction protects local state only.
+The monitor had to decide when to run, which listings met the filters and whether an item had already appeared. I kept the schedule and item history separate. If a notification fails, a record in the local database alone cannot establish that the recipient saw it.
+
+The public test stops a process during a write and checks the next due slot on restart. The simulated clock makes the delay repeatable without contacting a listing service.

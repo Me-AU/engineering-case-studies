@@ -1,14 +1,10 @@
 # Locating errors in a mesh fit
 
-[Case library](../README.md)  /  Code walkthrough  ·  Fictional example
+[Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-At GeMorph, I designed tools to show our team where a 3D reconstruction differed from its reference.
+While building GeMorph with my team, I worked on preparing reference shapes, comparing reconstructions and displaying the results. I wanted to see where a fit went wrong, so I measured the distance at every corresponding vertex and mapped it back onto the surface.
 
-<a name="what-the-design-enables"></a>
-
-<a name="example-with-invented-inputs"></a>
-
-<a name="architecture"></a>
+<a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
 ![A bright local peak on the displacement map beside the reference and fitted surfaces](https://raw.githubusercontent.com/Me-AU/mesh-fit-diagnostics/main/assets/mesh-fit-preview.png)
 
@@ -20,8 +16,6 @@ At GeMorph, I designed tools to show our team where a 3D reconstruction differed
 
 Now try the [reversed face](https://github.com/Me-AU/mesh-fit-diagnostics/blob/main/samples/reversed-face.obj). The coordinates are identical, yet the tool rejects the changed face order before reporting a misleading zero.
 
-<a name="verification"></a>
+<a name="my-contribution"></a>
 
-## My contribution
-
-We needed to know where the surface had moved as well as how far it had moved on average. I built this independent OBJ tool to make that decision inspectable, with known offsets and a deliberately reversed face. The measurement assumes aligned surfaces with corresponding vertices.
+I built this separate OBJ tool with known offsets and a reversed face so the expected result is easy to verify. Measurements assume aligned surfaces and corresponding vertices.

@@ -1,14 +1,10 @@
 # Turning product families into model-level specification tables
 
-[Case library](../README.md)  /  Engineering note  ·  Fictional example
+[Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I took the catalog from product discovery through cleanup, grouped CSV files and a workbook.
+I built a catalog from listing pages and product details, then grouped the cleaned specifications into CSVs and a workbook. During reconciliation I found two different gaps. Some products had no detail record at all. Others had a detail page that omitted a particular specification.
 
-<a name="what-the-design-enables"></a>
-
-<a name="example-with-invented-inputs"></a>
-
-<a name="architecture"></a>
+<a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
 A family page promises two products. A single wide row would make it look as if both products carry the same warranty.
 
@@ -25,8 +21,6 @@ Every saved detail should trace back to a listing. The reverse join finds listin
 
 [Compare sparse warranty fields](comparison-records.md)
 
-<a name="verification"></a>
+<a name="my-contribution"></a>
 
-## My contribution
-
-To check coverage I compared the listing and detail links in both directions. Every saved model traced back to a listing, but some listings lacked a detail record. I kept that gap separate from the missing attributes that varied by product group.
+I checked the links in both directions. Every saved detail record traced to a listing. Some listings had no matching detail, so I counted them separately from individual missing fields.

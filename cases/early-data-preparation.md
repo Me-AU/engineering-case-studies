@@ -1,14 +1,10 @@
 # Harmonizing records across historical extracts
 
-[Case library](../README.md)  /  Engineering note  ·  Fictional example
+[Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-In my first professional role I helped decide how a research team could combine extracts that used different names for the same fields.
+In my first professional role I worked on a research dataset from collection through cleanup. I wrote source-specific parsers, made long runs restartable and reconciled different names for the same fields before merging the extracts.
 
-<a name="what-the-design-enables"></a>
-
-<a name="example-with-invented-inputs"></a>
-
-<a name="architecture"></a>
+<a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
 Two research snapshots agree on identity and disagree on region. A simple “keep last” operation would lose the evidence needed to correct the disagreement.
 
@@ -23,8 +19,6 @@ Map both key fields to `id`. In this example they share an identifier system. Em
 
 A newer file can repeat an older observation. Choosing West would require a reliable observation time or a source priority rule.
 
-<a name="verification"></a>
+<a name="my-contribution"></a>
 
-## My contribution
-
-My work ran from source-specific collection and parsing through restartable processing and tabular cleanup. I tested duplicate removal with invented rows. The conflicting regions here extend that exercise to show how I would preserve an unresolved disagreement.
+I tested duplicate removal on invented rows. The conflicting regions above extend that test to a case where choosing a single value would lose information.

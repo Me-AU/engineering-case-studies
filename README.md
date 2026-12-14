@@ -2,17 +2,17 @@
 
 **Syed Ahsan Ullah Tanweer** · [Profile](https://github.com/Me-AU) · [Run the code](https://github.com/Me-AU/Me-AU/blob/main/WORK-SAMPLES.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I designed and built systems for research teams, products and clients. These cases pair decisions from that work with examples you can inspect. Each one separates the original project from the public demonstration.
+I build AI applications, research tools and data pipelines. These are 37 decisions I made while taking projects from an initial question through implementation and testing. Each case explains the original work and includes a small example you can inspect.
 
 ## Start here
 
-- [Which claim survives a missing citation?](cases/evidence-review.md) · Change a source and inspect the highlighted evidence in an offline viewer.
-- [What survives a batch failure?](cases/batch-recovery.md) · Follow a restart through 505,000 remaining SQLite writes.
-- [How does an app return a research result?](cases/prototype-to-report.md) · Step through the recreated GeMorph screens with one request ID.
+- [Reviewing an AI answer](cases/evidence-review.md) — How we chose a search strategy and kept the parts of an answer the records still supported.
+- [Collecting 4.2 million rows](cases/batch-recovery.md) — How I partitioned the work, tracked what reached disk and tested a different recovery strategy in SQLite.
+- [GeMorph from submission to report](cases/prototype-to-report.md) — How our Flutter client and FastAPI service let a user return to a pending research request.
 
 ## Product workflows
 
-- [A meeting time that already passed](cases/inbox-workflow.md) · Advance an inbox clock one minute.
+- [Gmail triage, drafting and scheduling](cases/inbox-workflow.md) · Follow three messages through the assistant and reproduce a calendar edge case.
 - [Which poster revision was approved?](cases/visual-review-workspace.md) · Follow a branch to its report.
 - [The cost of a warranty](cases/comparison-records.md) · Compare two offers after delivery.
 - [Stock by size](cases/size-level-inventory.md) · Read a storefront matrix with unknown values.
@@ -37,7 +37,7 @@ I designed and built systems for research teams, products and clients. These cas
 - [What changed between snapshots?](cases/parcel-change.md) · Compare two parcel files and check the expected CSV.
 - [A failed source](cases/recurring-record-exports.md) · Replay three days and download each incremental export.
 - [Conflicting identifiers](cases/directory-identity.md) · Run the directory reconciliation script.
-- [Retries in marketplace histories](cases/marketplace-histories.md) · Count histories independently of attempts.
+- [Music equipment sales research](cases/marketplace-histories.md) · Reconcile 111,415 screened links with 6,718 product histories.
 - [Capture accounting](cases/capture-run-accounting.md) · Find the unresolved request after retries.
 - [An ambiguous date](cases/event-normalization.md) · Convert two event inputs to one schema.
 - [A second pass for missing dates](cases/publication-date-audit.md) · Reconcile fallback keys.
@@ -54,9 +54,9 @@ I designed and built systems for research teams, products and clients. These cas
 
 ## Time series and simulation
 
-- [Operating baseline or forecast?](cases/industrial-signal-modeling.md) · Compare errors at the same observation time.
+- [Solar plant modeling](cases/industrial-signal-modeling.md) · Compare errors at the same observation time.
 - [A missing quarter hour](cases/industrial-telemetry.md) · Count the windows lost after cleaning.
-- [Two rolling windows](cases/market-research-dashboard.md) · Replay the chart up to a selected observation.
+- [Market research dashboard](cases/market-research-dashboard.md) · Compare symbols and inspect signals that disagree.
 - [Parking capacity](cases/parking-flow-simulation.md) · Calculate the wait at a two-space lot.
 
-All 37 cases use invented examples. Each page distinguishes my work on the original project from any new code, diagrams or walkthroughs. Download HTML examples with **Download raw file** and open them locally.
+The case studies include anonymized totals from original work. The downloadable examples use invented data. To run an HTML example, choose **Download raw file** on GitHub and open the saved file in your browser.

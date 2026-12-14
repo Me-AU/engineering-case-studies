@@ -1,14 +1,10 @@
 # Parcel changes and repeatable delivery
 
-[Case library](../README.md)  /  Code walkthrough  ·  Fictional example
+[Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I designed the workflow for comparing parcel snapshots and delivering changes to a recipient.
+I built a parcel monitoring workflow that imported successive snapshots, compared them in SQLite and prepared changes for delivery. The key design decision was when to promote a new snapshot. Replacing yesterday’s data too soon could turn a partial download into a list of apparent removals.
 
-<a name="what-the-design-enables"></a>
-
-<a name="example-with-invented-inputs"></a>
-
-<a name="architecture"></a>
+<a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
 Both parcel files have three rows. Comparing just their lengths would miss every change.
 
@@ -25,8 +21,10 @@ Both parcel files have three rows. Comparing just their lengths would miss every
 
 A missing source is a different problem. [See what to preserve during an outage](recurring-record-exports.md).
 
-<a name="verification"></a>
+<a name="my-contribution"></a>
 
-## My contribution
+## Where the snapshot changes hands
 
-The difficult decision was when a file could safely replace the previous state. I checked invalid inputs and simulated delivery retries in the original workflow. The standalone comparison here ends with the CSV so you can inspect every change.
+I worked with ZIP and DBF inputs and a paginated public data source. One recorded run fetched three pages of 25 parcel identifiers. I checked the input before comparing it with the previous SQLite state, then prepared a change export and exercised delivery retries with a simulated recipient.
+
+A failed delivery and an incomplete download require different responses. For the first, keep the export available for retry. For the second, keep the previous snapshot intact. The public tool isolates the comparison so the expected CSV can be checked line by line.

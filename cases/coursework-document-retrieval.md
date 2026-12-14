@@ -1,14 +1,10 @@
 # Retrieving support documents in a coursework assistant
 
-[Case library](../README.md)  /  Engineering note  ·  Fictional example
+[Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I co-designed our team’s coursework assistant from document upload through retrieval and answer generation.
+My team built a document assistant for a university project. I worked on the upload experience, the way we split documents and the notebook that connected vector search to answer generation. I wanted to check exactly which passages the model would receive.
 
-<a name="what-the-design-enables"></a>
-
-<a name="example-with-invented-inputs"></a>
-
-<a name="architecture"></a>
+<a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
 A student asks where to replace a card. To test the handoff between retrieval and generation, I can prescribe a result order and inspect exactly what the generator would receive.
 
@@ -20,8 +16,8 @@ A student asks where to replace a card. To test the handoff between retrieval an
 
 For a two-result query the mock index returns positions `[1, 2]` and distances `[0.08, 0.24]`. The expected passages are the replacement instruction followed by the photograph requirement. Each passage carries its chunk ID and distance. Sorting by document position or attaching the score to the wrong chunk would be easy to miss in a fluent final answer.
 
-<a name="verification"></a>
+<a name="my-contribution"></a>
 
-## My contribution
+## Testing the handoff
 
-I planned the upload interface and built a notebook prototype connecting preprocessing and vector search to generation. To check what the generator would receive, I ran the chunking and retrieval helpers with invented text, stub embeddings and a fixed ranking. That isolates the handoff and leaves model quality unmeasured.
+I ran the chunking and retrieval helpers using invented text, stub embeddings and a fixed result order. That made it possible to catch a swapped passage or score independently of how well the embedding model ranked the documents.

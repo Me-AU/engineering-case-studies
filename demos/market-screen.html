@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Market screen · Syed Ahsan Ullah Tanweer</title>
+<style>
+*{box-sizing:border-box}body{background:#eef2f4;color:#162e42;font:16px/1.55 system-ui;margin:0}main{width:min(920px,94%);margin:5vh auto}
+header{background:#123044;color:#fff;border-radius:14px 14px 0 0;padding:24px 5%}
+small{font-size:.8rem;letter-spacing:.06em}header small{color:#92e1d4}h1{font-size:clamp(1.5rem,5vw,2.5rem);line-height:1.1;margin:10px 0}
+section{background:white;padding:20px 5%;border-bottom:1px solid #d4dee2}
+nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+button{font:inherit;background:#f3f6f7;border:1px solid #bbced9;color:#163448;border-radius:6px;padding:7px 14px;cursor:pointer}
+button:disabled{opacity:.45;cursor:auto}button:enabled:hover,button[aria-pressed=true]{color:white;background:#116457}
+table{width:100%;border-collapse:collapse;margin:20px 0 4px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:10px 4px;border-bottom:1px solid #ebeeee}
+th:first-child,td:first-child{text-align:left}th{font-size:.84rem;color:#425968}
+tr.chosen{background:#eefaf7}h2,p{margin:6px 0}svg{width:100%;max-height:245px;display:block}#reason{font-weight:650}
+footer{padding:16px 0;color:#456075;font-size:.88rem}
+@media(max-width:560px){body{font-size:14px}button{padding:7px}section{padding:15px 3%}th{font-size:.76rem}th,td{padding:8px 2px}nav strong{width:100%}}
+</style></head><body>
+<main><header><small>MARKET RESEARCH &nbsp; / &nbsp; FICTIONAL DATA</small><h1>When the timeframes disagree</h1><p>Choose a symbol to inspect the closes behind each change.</p></header>
+<section><nav><strong id="time"></strong><button id="prev">← Earlier</button><button id="next">Later →</button><button id="sort">Sort by symbol</button></nav>
+<table><thead><tr><th>Symbol</th><th>Close</th><th>1 interval</th><th>4 intervals</th><th>Direction</th></tr></thead><tbody></tbody></table></section>
+<section aria-live="polite"><h2 id="label"></h2><svg role="img" id="chart" viewBox="0 0 620 200"></svg><p id="reason"></p><p id="detail"></p></section>
+<footer>Syed Ahsan Ullah Tanweer · Changes are in price units. Both windows end at the selected observation. A dash means there is too little history.</footer></main>
+<script>
+const data={ALTO:[8,9,10,12,12,14],BIRCH:[17,18,20,19,22,21],COVE:[31,32,31,29,30,28]};
+let t=5,symbol="BIRCH",ordered=true;
+const el=id=>document.getElementById(id);
+const fmt=n=>n==null?"—":n>0?"+"+n:String(n).replace("-","−");
+function values(k){
+ const v=data[k],a=v[t]-v[t-1],b=t>=4?v[t]-v[t-4]:null;
+ return {k,v,a,b,dir:b==null?"Pending":a*b<0?"Mixed":a*b===0?"Flat leg":a>0?"Rising":"Falling"};
+}
+function render(){
+ el("time").textContent="Observation "+(t+1)+" of 6";
+ el("prev").disabled=t===1;el("next").disabled=t===5;
+ el("sort").textContent=ordered?"Sort by symbol":"Sort by 1 interval";
+ const rows=Object.keys(data).map(values);
+ if(ordered)rows.sort((a,b)=>b.a-a.a);
+ const tbody=document.querySelector("tbody");tbody.replaceChildren();
+ for(const r of rows){
+ const tr=tbody.insertRow();if(r.k===symbol)tr.className="chosen";
+ const btn=document.createElement("button");btn.textContent=r.k;btn.setAttribute("aria-pressed",r.k===symbol);
+ btn.onclick=()=>{symbol=r.k;render();document.querySelector('[aria-pressed=true]').focus()};
+ tr.insertCell().appendChild(btn);
+ for(const x of [r.v[t],fmt(r.a),fmt(r.b),r.dir])tr.insertCell().textContent=x;
+ }
+ const {v,a,b,dir}=values(symbol),series=v.slice(0,t+1);
+ el("label").textContent=symbol+" · "+dir;
+ const lo=Math.min(...series)-1,hi=Math.max(...series)+1;
+ const pts=series.map((y,i)=>[32+111*i,151-116*(y-lo)/(hi-lo)]);
+ const chart=el("chart");chart.setAttribute("aria-label",symbol+" closes "+series.join(", "));
+ chart.innerHTML='<path d="M20 165 H601" stroke="#ccd8de"/><polyline fill="none" stroke="#14766a" stroke-width="4" points="'+pts.map(p=>p.join(",")).join(" ")+'"/>'+pts.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="6" fill="#173d55"/><text text-anchor="middle" x="'+x+'" y="'+(y-15)+'" font-size="22">'+series[i]+'</text><text text-anchor="middle" x="'+x+'" y="190" fill="#475e6e" font-size="18">'+(i+1)+'</text>').join("");
+ el("reason").textContent="Last move "+v[t]+" − "+v[t-1]+" = "+fmt(a)+(b==null?"":"   ·   Four intervals "+v[t]+" − "+v[t-4]+" = "+fmt(b));
+ el("detail").textContent=b==null?"The longer window needs five closes.":dir==="Mixed"?"The latest move goes against the four-interval change. A single score would hide the reversal.":dir==="Flat leg"?"One change is zero. Keep the flat reading visible.":"Both windows point in the same direction.";
+}
+el("prev").onclick=()=>{if(t>1)t--;render()};el("next").onclick=()=>{if(t<5)t++;render()};el("sort").onclick=()=>{ordered=!ordered;render()};render();
+</script></body></html>

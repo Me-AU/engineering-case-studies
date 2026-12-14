@@ -1,14 +1,10 @@
 # Reconciling a directory by stable identifiers
 
-[Case library](../README.md)  /  Offline walkthrough  ·  Fictional example
+[Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I organized the collection and cleanup of a professional directory around its registration identifiers.
+I built a directory workflow that gathered records, normalized registration IDs and checked the export for collisions. The obvious way to remove duplicates had a problem. Two records with missing IDs could quietly collapse into one.
 
-<a name="what-the-design-enables"></a>
-
-<a name="example-with-invented-inputs"></a>
-
-<a name="architecture"></a>
+<a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
 ## Run the example
 
@@ -24,8 +20,6 @@ Trimming and uppercasing joins the first two observations. Their regions still d
 
 If both regions agree the flag clears. With no input, both output lists are empty. Grouping every blank key together would invent an identity.
 
-<a name="verification"></a>
-
-## My contribution
+<a name="my-contribution"></a>
 
 I checked the export for missing keys because merging two blank identifiers could turn unrelated observations into a single record. In this independent script I used fictional inputs and a case-insensitive rule to demonstrate which records can be grouped and which still need a person’s judgment.
