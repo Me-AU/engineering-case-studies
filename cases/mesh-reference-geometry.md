@@ -1,8 +1,14 @@
-# Building a reference mesh from aligned shapes
+# Geometric correspondence
+
+<a name="building-a-reference-mesh-from-aligned-shapes"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-For [GeMorph](https://github.com/Me-AU/GeMorph) I worked from the choice of a reference shape through the code that built it and the checks we used to compare reconstructions. Averaging aligned meshes exposed an assumption I had made about how their faces were stored.
+Averaging two 3D shapes sounds straightforward until vertex 17 refers to a different location on each surface.
+
+For [GeMorph](https://github.com/Me-AU/GeMorph) I developed a reference-shape workflow, from selecting aligned inputs to averaging their vertices and checking the geometry used in reconstruction experiments.
+
+**[Adjust the mesh ↗](https://me-au.github.io/engineering-case-studies/geometry.html)** · Interactive example with fictional inputs
 
 <a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

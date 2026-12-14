@@ -1,8 +1,12 @@
-# Preparing surface regions and UV materials for a 3D mesh
+# 3D appearance and texture mapping
+
+<a name="preparing-surface-regions-and-uv-materials-for-a-3d-mesh"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I worked on both shape and appearance for GeMorph. I first colored regions by vertex index, then used Blender to apply materials through UV coordinates. That gave us a way to change the texture while holding the geometry fixed.
+If a color lands in the wrong region, moving a vertex can make the shape worse without fixing the texture.
+
+I developed two ways of assigning appearance in GeMorph. The first colored indexed regions. The second used Blender and UV coordinates to change a material while holding the shape fixed.
 
 <a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

@@ -1,10 +1,16 @@
-# Normalizing event listings from multiple sources
+# Multi-source event aggregation
+
+<a name="normalizing-event-listings-from-multiple-sources"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a calendar collector with a dispatcher that sent each source to its own parser. I worked through the date rules and storage format so the calendar could use a common timestamp while preserving what the publisher had actually written.
+A date such as 09/05/25 can put an event in the wrong month. The source’s locale matters as much as the digits.
+
+I built a dispatcher that routed each publisher to its own parser. The shared storage format preserved the original value alongside the normalized timestamp.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
+
+## Two calendar feeds · illustrative example
 
 Should two performances join the same calendar entry? Both sources say “Evening set,” but only one gives an unambiguous start time.
 

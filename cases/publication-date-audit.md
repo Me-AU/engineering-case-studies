@@ -1,8 +1,12 @@
-# Reconciling dates across two collection passes
+# Publication date reconciliation
+
+<a name="reconciling-dates-across-two-collection-passes"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a two-pass audit of publication dates. The first pass paired page titles and URLs with displayed dates. I sent unresolved pages through a fallback lookup, then matched each result to the exception that triggered it.
+Which pages still need a date after a second lookup? Counting successful requests gives the wrong answer when a page appears twice.
+
+I paired page titles and URLs with displayed dates, retried unresolved pages and reconciled each fallback result to its original exception.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

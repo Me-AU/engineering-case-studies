@@ -1,10 +1,16 @@
-# Generating comparable reports from regional listings
+# Regional business listings
+
+<a name="generating-comparable-reports-from-regional-listings"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a listings collector and turned its output into regional workbooks with a common seven-column layout. The schema made the reports easy to combine. The same listing could still appear in two regions.
+A listing that appears in two regional reports can inflate a national count even when both regional totals are correct.
+
+I built the collector and exported a common seven-column workbook for each location. Combining the reports required a separate rule for identifying the same listing across regions.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
+
+## A listing in two regions · illustrative example
 
 North contains listings A, B, C and D. East contains D, E and F. Each regional workbook is correct, yet adding their row counts overstates the number of listings.
 

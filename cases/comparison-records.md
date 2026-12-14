@@ -1,8 +1,14 @@
-# Preserving warranty and delivery terms in product comparisons
+# E-commerce price intelligence
+
+<a name="preserving-warranty-and-delivery-terms-in-product-comparisons"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-On [Pricegram’s founding team](https://github.com/Me-AU/pricegram), I worked on what a shopper needed to see and built retailer crawlers to collect it. In separate electronics collection work I checked exports against the store scripts. Price and model were easy to compare. A missing warranty was harder.
+Two retailers quote the same price. Only one includes delivery, and only the other lists a warranty. Which offer belongs at the top of the results?
+
+On [Pricegram’s founding team](https://github.com/Me-AU/pricegram), I designed product comparisons and built retailer crawlers. In separate electronics research I checked the exported terms against what each store actually published.
+
+**[Compare two offers ↗](https://me-au.github.io/engineering-case-studies/price.html)** · Interactive example with fictional inputs
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 

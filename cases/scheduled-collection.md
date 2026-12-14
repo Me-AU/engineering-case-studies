@@ -1,8 +1,12 @@
-# Scheduled collection with replay protection
+# Persistent monitoring and alerts
+
+<a name="scheduled-collection-with-replay-protection"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a recurring opportunity monitor that collected listings, applied filters and prepared notifications. I worked through scheduling, persistence, recovery and the tests for each. After a restart, the monitor needed to catch up without treating every listing as new.
+A monitor that restarts after two missed runs has two kinds of history to reconstruct. Which searches were due, and which listings had it already seen?
+
+I built a recurring opportunity monitor from scheduling and filtering through storage, notification preparation and recovery tests.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

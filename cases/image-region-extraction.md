@@ -1,8 +1,14 @@
-# Turning image detections into reviewable regions
+# Industrial computer vision
+
+<a name="turning-image-detections-into-reviewable-regions"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I worked on industrial vision from the segmentation notebook and inference experiments through the decision about which regions to send for review. A model could find the same object twice. Removing every overlapping detection risked losing a neighboring object.
+Two detections can describe the same region or adjacent pieces of material. Suppressing a duplicate is useful. Suppressing a real neighbor can hide the region an inspector needs to see.
+
+My industrial vision work spanned segmentation, inference experiments and the selection of regions for review. The overlap example below isolates one decision from that work.
+
+**[Compare regions ↗](https://me-au.github.io/engineering-case-studies/regions.html)** · Interactive example with fictional inputs
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
@@ -18,6 +24,8 @@ Choose **Intersection** and then **Union**. Each box covers 100 × 100 pixels. T
 
 <a name="my-contribution"></a>
 
-## From a frame to review
+<a name="from-a-frame-to-review"></a>
+
+## From thermal imagery to human review
 
 The workflow starts with an image, collects proposed regions and their scores, then compares overlapping candidates before a person inspects what remains. In a thermal image, two neighboring regions can be meaningful even when the boxes overlap. I would inspect borderline pairs before choosing a threshold for new imagery. The numbers here are illustrative.

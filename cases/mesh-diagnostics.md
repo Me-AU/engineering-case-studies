@@ -1,8 +1,14 @@
-# Locating errors in a mesh fit
+# 3D reconstruction error analysis
+
+<a name="locating-errors-in-a-mesh-fit"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-While building GeMorph with my team, I worked on preparing reference shapes, comparing reconstructions and displaying the results. I wanted to see where a fit went wrong, so I measured the distance at every corresponding vertex and mapped it back onto the surface.
+A single average can make a poor local fit look acceptable. For our GeMorph research I wanted to know which part of a reconstructed surface needed attention.
+
+I worked on experiment design, reference geometry and evaluation. I measured displacement at corresponding vertices and mapped those distances back onto the mesh.
+
+**[Adjust the mesh ↗](https://me-au.github.io/engineering-case-studies/geometry.html)** · Interactive example with fictional inputs
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

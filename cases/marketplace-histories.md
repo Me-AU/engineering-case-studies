@@ -1,10 +1,14 @@
-# Screening 111,415 links for a music equipment sales study
+# Marketplace sales intelligence
+
+<a name="screening-111415-links-for-a-music-equipment-sales-study"></a>
 
 <a name="cleaning-and-reconciling-transaction-histories"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a pipeline for a client who needed to compare sales activity across a category of music equipment. I screened **111,415 distinct product links**, collected histories in parallel and reconciled failed attempts before counting products with recent sales.
+A client wanted to compare sales of music equipment by units and dollar volume. Of **6,718 distinct product links** in the category, **3,225** showed a sale in the 30-day window.
+
+I screened 111,415 distinct links, collected transaction histories in parallel and reconciled the retries. That let me distinguish a listing with no sales from one whose history I hadn’t retrieved.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
@@ -12,7 +16,7 @@ I built a pipeline for a client who needed to compare sales activity across a ca
 
 ## Reconciling the archived run
 
-The category screen wrote **111,541 attempt rows** for **111,415 distinct links**. The difference was 126 retries. Of those, six links belonged in the category and 120 fell outside it. Counting the first failure as final would have dropped six products.
+The category screen wrote **111,541 attempt rows** for **111,415 distinct links**. The difference was 126 retries. Of those, six links belonged in the category and 120 fell outside it. Stopping at the first failure would have excluded six qualifying links.
 
 | History in the 30-day window ending April 10, 2025 | Distinct product links |
 |---|---:|
@@ -21,7 +25,7 @@ The category screen wrote **111,541 attempt rows** for **111,415 distinct links*
 | No sales history | 260 |
 | **Total** | **6,718** |
 
-I found 6,719 rows in the product export. One link occurred twice. I used the distinct links to reconcile coverage before interpreting sales activity. The client could then compare products by units or dollar volume without mistaking a retry for another product.
+I found 6,719 rows in the product export. One link occurred twice. I used the distinct links to reconcile coverage before interpreting sales activity. That gave the client two ways to rank the same category, by units sold or by dollar volume.
 
 ## How I count retries · a small example
 

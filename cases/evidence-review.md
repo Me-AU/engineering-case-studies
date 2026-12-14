@@ -1,10 +1,16 @@
-# How I trace an AI answer back to case records
+# Investigative AI and evidence review
+
+<a name="how-i-trace-an-ai-answer-back-to-case-records"></a>
 
 <a name="evidence-retrieval-and-answer-review"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-My team and I built an AI platform for investigators working across case records. I worked across the system, from planning a search and following links between records to checking the final answer sentence by sentence. The hardest decision was what to keep when only part of an answer held up.
+A case file can establish that an event happened while two witnesses disagree about why. An investigator needs to see both the supported finding and the unresolved question.
+
+My team and I built an AI platform for searching case records. I developed the search planner with my teammates, connected structured queries, graph traversal and text retrieval, and built the traces and review logic behind each statement in the answer.
+
+**[Review a case ↗](https://me-au.github.io/engineering-case-studies/evidence.html)** · Interactive example with fictional inputs
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
@@ -14,7 +20,23 @@ My team and I built an AI platform for investigators working across case records
 
 ## From question to checked answer
 
-Consider two questions about our fictional departure records. “How many departures were delayed?” calls for a count. “Why was this one late?” calls for an explanation. I worked on the planner, retrieval traces and the review that decides what reaches the reader. Here’s how I’d trace the second question through the design using fictional records.
+“How many departures were delayed?” calls for a count. “Why was this one late?” requires us to read the reports linked to a particular departure. I designed the review step around the individual claims that come back from those different paths.
+
+~~~mermaid
+flowchart TD
+    A[Question and case scope] --> B[Plan the search]
+    B --> C[Structured query]
+    B --> D[Related records]
+    B --> E[Text retrieval]
+    C --> F[Evidence and source references]
+    D --> F
+    E --> F
+    F --> G[Draft and check each claim]
+    G --> H[Supported findings]
+    G --> I[Open questions]
+~~~
+
+This is a conceptual map of the team system. The browser example illustrates the review step using a fixed question.
 
 | Stage | Decision | What the reviewer sees |
 |---|---|---|
@@ -24,7 +46,9 @@ Consider two questions about our fictional departure records. “How many depart
 | Review | Check that each cited passage supports the statement attached to it. | The timing stands. The reports disagree about the cause. |
 | Respond | Retain the supported portion and say what remains unresolved. | “Kestrel 17 left 14 minutes late. The reports disagree about why.” |
 
-One change I made was to limit the reviewer to statements that actually appeared in the draft. Otherwise a review could introduce a new assertion while trying to correct an old one.
+## A review bug worth fixing
+
+A reviewer could introduce an assertion while trying to correct another one. I restricted its judgments to statements already present in the draft. I also changed how we handled a failed citation so an unsupported explanation could be withheld while the verified timing remained visible.
 
 ## What I tested
 

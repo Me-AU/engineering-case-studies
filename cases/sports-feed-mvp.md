@@ -1,10 +1,16 @@
-# Turning a sports feed concept into a buildable MVP
+# Sports news aggregation
+
+<a name="turning-a-sports-feed-concept-into-a-buildable-mvp"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I planned the backend and collection workflow for a sports news feed, coordinated two contributors and prepared the prototype handoff. We needed to agree on what each source had to supply before adding more features.
+The first version of a sports feed needed a common format for stories arriving from different publishers.
+
+I planned the backend and collection workflow, coordinated two contributors and prepared the handoff for a prototype. The example shows the proposed feed contract.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
+
+## A proposed feed contract · illustrative example
 
 Can two sources appear in one feed before building personalization? The collection module needs a small contract that survives a change in input format.
 

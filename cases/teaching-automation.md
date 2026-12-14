@@ -1,8 +1,12 @@
-# Teaching Python through an automation workflow
+# Teaching Python with email APIs
+
+<a name="teaching-python-through-an-automation-workflow"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I designed and taught a Python lesson around a small task that comes up in email automation. A student starts with an API response and has to decide what the program can safely display when one field is missing.
+The first exercise in my automation lesson was to read an email before connecting to a mailbox. That gave the student a way to inspect every transformation, from encoded bytes to a missing header.
+
+I designed and taught the session, covering API responses, decoding and the decisions a program has to make when a field is absent.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 

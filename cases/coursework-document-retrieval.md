@@ -1,8 +1,12 @@
-# Retrieving support documents in a coursework assistant
+# Document retrieval for banking support
+
+<a name="retrieving-support-documents-in-a-coursework-assistant"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-My team built a document assistant for a university project. I worked on the upload experience, the way we split documents and the notebook that connected vector search to answer generation. I wanted to check exactly which passages the model would receive.
+A banking assistant can produce a fluent answer from the wrong passage. I wanted to inspect the exact context reaching the model.
+
+My university team built a document assistant. I worked on the upload interface, chunking strategy and the notebook that connected vector retrieval to answer generation.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

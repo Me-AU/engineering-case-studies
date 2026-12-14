@@ -1,10 +1,16 @@
-# Capturing size-level stock across storefronts
+# Retail inventory by size
+
+<a name="capturing-size-level-stock-across-storefronts"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built an apparel collector that followed category links, parsed each retailer’s product pages and kept stock by size. Seven saved exports contained 293 entries for 287 distinct product links. A single “in stock” flag would have thrown away the information the shopper needed.
+A shop can have a jacket in stock and still have nothing to sell a customer who needs a large.
+
+I built an apparel collector that followed category pages, parsed retailer-specific layouts and recorded availability by size. Seven exports contained 293 entries for 287 distinct product links.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
+
+## The missing size · illustrative example
 
 Can a shopper buy a large T-17? Both shops display a price of 24 credits and both sell at least one size. Neither observation answers the question.
 

@@ -1,8 +1,14 @@
-# Keeping incremental exports correct during a source outage
+# Incremental record delivery
+
+<a name="keeping-incremental-exports-correct-during-a-source-outage"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built this interactive replay so a reader can follow an incremental export through a source outage. You can take a county offline, download the day’s CSV and see which record IDs are still in the saved state.
+One county goes offline while the rest of the daily export completes. When it returns, the recipient should get the changes since its last successful run.
+
+I created an interactive replay that exposes the stored IDs and the daily CSV side by side. Switch a county off to see how its saved state affects the next export.
+
+**[Replay the exports ↗](https://me-au.github.io/engineering-case-studies/exports.html)** · Interactive example with fictional inputs
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 

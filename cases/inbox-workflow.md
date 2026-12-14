@@ -1,10 +1,16 @@
-# A Gmail assistant for triage, drafts and scheduling
+# AI assistance for executive email
+
+<a name="a-gmail-assistant-for-triage-drafts-and-scheduling"></a>
 
 <a name="email-triage-and-scheduling"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built an assistant that reads Gmail messages and attachments, sorts routine mail, prepares replies and checks the calendar before suggesting meeting times. The user reviews the draft. During testing I found the assistant could offer a slot that had already started.
+An assistant can file a routine update on its own. A request to approve an attached document needs a person. A meeting invitation needs a calendar check before anyone drafts a reply.
+
+I built a Python assistant that reads Gmail messages and attachments, interprets the request and routes it to a label, a draft or a Calendar lookup. The person using it keeps control of outgoing mail.
+
+**[Try the assistant ↗](https://me-au.github.io/engineering-case-studies/inbox.html)** · Interactive example with fictional inputs
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
@@ -12,7 +18,7 @@ I built an assistant that reads Gmail messages and attachments, sorts routine ma
 
 ## How a message becomes an action
 
-I connected Gmail and Calendar through a Python workflow. I decoded headers, cleaned message bodies and extracted attachment text before asking the model to interpret a request. Then I translated its proposed actions into label changes, saved drafts or availability checks.
+The model sees cleaned message text, decoded headers and any text extracted from attachments. I translated its proposed actions into calls to Gmail and Calendar. I kept approval in the draft stage because a request to approve a document is easy to confuse with permission to approve it.
 
 | Inbox item | What the assistant prepares | What needs a person |
 |---|---|---|

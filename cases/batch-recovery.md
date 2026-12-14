@@ -1,10 +1,16 @@
-# Collecting 4.2 million rows across two cohorts
+# Multi-million-row data acquisition
+
+<a name="collecting-42-million-rows-across-two-cohorts"></a>
 
 <a name="restartable-batch-data-collection"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a collection pipeline that saved **4,210,184 rows** across two cohorts. A single interruption could force an entire partition to run again. I split the input by state, ran requests concurrently and recorded progress in the output files themselves.
+A client needed research data collected state by state. Repeating an entire state after a crash would waste work and could duplicate records.
+
+I split the input into partitions, ran requests concurrently and used the saved URLs to resume each job. The two cohorts yielded **4,210,184 saved rows**.
+
+**[Interrupt a job ↗](https://me-au.github.io/engineering-case-studies/batch.html)** · Interactive example with fictional inputs
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
@@ -12,7 +18,16 @@ I built a collection pipeline that saved **4,210,184 rows** across two cohorts. 
 
 ## The original collection job
 
-Each state had its own input list. Workers retrieved records concurrently and buffered parsed rows for writing. When a run resumed, I read the saved URLs back from disk and used them to decide what still needed work.
+~~~mermaid
+flowchart LR
+ A[State input] --> B[Skip saved URLs]
+ B --> C[Concurrent requests]
+ C --> D[Parse and buffer]
+ D --> E[State output]
+ E -->|On restart| B
+~~~
+
+The choice of a partition determined how much work a failure could interrupt. When a state job restarted, I loaded its saved URLs and queued only the outstanding inputs. A response still waiting in a memory buffer could be fetched again.
 
 | Archived files | Input rows | Saved output rows |
 |---|---:|---:|

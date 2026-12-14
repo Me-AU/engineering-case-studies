@@ -1,8 +1,12 @@
-# Preserving source context for moderation and review
+# Context in social research
+
+<a name="preserving-source-context-for-moderation-and-review"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a workflow for reviewing public group discussions. I kept the source post, date and group reference alongside each comment so the reader could see what the author was responding to.
+An identical comment can mean two different things depending on the post it answers.
+
+I designed the collection and review workflow for group discussions, keeping the date, group reference and parent post with each comment so a researcher could reconstruct the context.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 

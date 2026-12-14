@@ -1,8 +1,12 @@
-# Harmonizing records across historical extracts
+# Research dataset preparation
+
+<a name="harmonizing-records-across-historical-extracts"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-In my first professional role I worked on a research dataset from collection through cleanup. I wrote source-specific parsers, made long runs restartable and reconciled different names for the same fields before merging the extracts.
+Two extracts can describe the same record under different field names and disagree about where it belongs.
+
+In my first professional role I worked on collection, source-specific parsing, restartable jobs and tabular cleanup for a research dataset.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

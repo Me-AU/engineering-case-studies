@@ -1,10 +1,16 @@
-# Keeping opportunity and company research aligned
+# Job market research
+
+<a name="keeping-opportunity-and-company-research-aligned"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I collected postings, combined company research and checked that every enriched row still led to the original vacancy. A partially successful lookup was particularly easy to mishandle because it returned fewer rows than the input.
+One missing company lookup can shift every result below it if a spreadsheet assumes that both lists have the same order.
+
+I gathered job postings, joined company research to each vacancy and checked that the original posting URLs survived the enrichment step in sequence.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
+
+## Keeping unmatched postings · illustrative example
 
 Only the second posting has a research match. An inner join would make the first one disappear.
 

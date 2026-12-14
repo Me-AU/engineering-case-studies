@@ -1,14 +1,20 @@
-# From a GeMorph submission to a report
+# GeMorph’s research application
+
+<a name="from-a-gemorph-submission-to-a-report"></a>
 
 <a name="a-research-workflow-from-intake-to-report"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-My teammates and I built [GeMorph](https://github.com/Me-AU/GeMorph) at NUST. I worked across the research and application, from designing experiments to writing the Flutter screens, changing how FastAPI processed submissions and testing what happened when the client came back for a report.
+A user submits a research request, closes the app and returns before the report is ready. How does the app find the same job without submitting it twice?
+
+As technical co-founder of [GeMorph](https://github.com/Me-AU/GeMorph), I worked with two teammates on the research and built the submission and reporting flow across Flutter and FastAPI.
+
+**[Step through the app ↗](https://me-au.github.io/engineering-case-studies/app.html)** · Interactive example with fictional inputs
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
-**A receipt is enough to leave the app.** The user can return with the same request ID and find out whether a report exists, without submitting the job twice.
+The receipt carries the request ID. Until the report exists, the app uses that ID to check progress.
 
 ![Recreated receipt, processing view and report for the same request](https://raw.githubusercontent.com/Me-AU/GeMorph/main/assets/app-walkthrough.png)
 

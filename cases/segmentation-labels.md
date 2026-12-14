@@ -1,8 +1,12 @@
-# Building and checking pixel-level annotation masks
+# Segmentation data delivery
+
+<a name="building-and-checking-pixel-level-annotation-masks"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I prepared room-surface labels for a client, from tracing boundaries to checking the exported class masks and review overlays. A mask can look convincing in a preview and still contain the wrong numeric IDs.
+A room mask can look right on screen and still contain the wrong numeric labels for training.
+
+I traced surfaces by hand, assigned class IDs and checked both the lossless mask and the overlay a reviewer would inspect.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

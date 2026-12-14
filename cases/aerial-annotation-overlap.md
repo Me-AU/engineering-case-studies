@@ -1,10 +1,16 @@
-# Planning how to review annotations in overlapping aerial images
+# Aerial imagery annotation
+
+<a name="planning-how-to-review-annotations-in-overlapping-aerial-images"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-During a computer vision internship I labeled aerial images and proposed a review method for objects visible in adjacent tiles. I used the shared strip between images to narrow down which annotations a reviewer needed to compare.
+When a flight captures the same object in adjacent tiles, annotators can count it twice.
+
+During a computer vision internship I labeled aerial images and proposed a way to flag possible duplicates by comparing annotations in the shared strip.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
+
+## Two overlapping tiles · illustrative example
 
 A center ten pixels from the left of tile B looks far from a center at pixel 90 in tile A. Once the two images share a coordinate system, the marks coincide.
 

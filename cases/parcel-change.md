@@ -1,8 +1,12 @@
-# Parcel changes and repeatable delivery
+# Property data engineering
+
+<a name="parcel-changes-and-repeatable-delivery"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a parcel monitoring workflow that imported successive snapshots, compared them in SQLite and prepared changes for delivery. The key design decision was when to promote a new snapshot. Replacing yesterday’s data too soon could turn a partial download into a list of apparent removals.
+If today’s parcel download ends halfway through, comparing it with yesterday’s complete file can make properties appear to have disappeared.
+
+I built a monitoring pipeline that imported parcel snapshots, tracked state in SQLite and prepared changes for delivery. I separated input validation from delivery retries so a failed import could leave the previous snapshot intact.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

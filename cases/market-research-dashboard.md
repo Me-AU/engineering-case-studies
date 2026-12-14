@@ -1,10 +1,16 @@
-# Building a multi-timeframe market dashboard
+# Financial market analytics
+
+<a name="building-a-multi-timeframe-market-dashboard"></a>
 
 <a name="explaining-a-multi-timeframe-market-screen"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a Python dashboard that fetched market histories, mapped futures contracts to exchanges, calculated indicators across timeframes and exported a sortable screen. The archived inputs contain **7,177 dated observations across nine symbols**. The design problem was how to show disagreement between timeframes without hiding it behind one score.
+A symbol can fall over the most recent interval while still rising over a longer window. A single score can hide the change in direction.
+
+I built a Python dashboard that fetched historical data, mapped futures contracts to exchanges and calculated indicators across timeframes. The sortable screen and exports drew on saved histories, including **7,177 dated observations across nine symbols**.
+
+**[Inspect the dashboard ↗](https://me-au.github.io/engineering-case-studies/market.html)** · Interactive example with fictional inputs
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
@@ -22,11 +28,11 @@ For a small reproducible version, I built a [three-symbol screen](../demos/marke
 | BIRCH | −1 | +3 | Short move down, longer move up |
 | COVE | −2 | −4 | Both falling |
 
-BIRCH is the reason I prefer showing the components. A combined score would hide a reversal. The original dashboard also used multiple timeframes. This example uses two lookbacks on the same series to isolate the display decision. Pattern detection and notifications were a separate prototype. These screens describe historical observations only.
+BIRCH is the reason I prefer showing the components. A combined score would hide a reversal. The original dashboard also used multiple timeframes. This example uses two lookbacks on the same series to isolate the display decision. I explored pattern detection and notifications in a separate prototype. The screen here explains indicator calculations only. These screens describe historical observations only.
 
 ## Replaying a moving average
 
-The screen admits DEMO-A on the fifth bar. Step back one observation to see why the same filter excluded it.
+[Open the rolling-window replay](https://me-au.github.io/engineering-case-studies/window.html). The screen admits DEMO-A on the fifth bar. Step back one observation to see why the same filter excluded it.
 
 [Download the chart replay](../demos/window-replay.html) and open the saved file in your browser.
 

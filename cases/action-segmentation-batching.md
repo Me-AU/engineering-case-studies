@@ -1,8 +1,12 @@
-# Testing the action-segmentation batch boundary
+# Temporal action segmentation
+
+<a name="testing-the-action-segmentation-batch-boundary"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-Our VisionRD hackathon team was training on clips of different lengths. I worked on the training design, wrote a notebook and training loop, and checked what actually reached the loss function when one clip ran out of frames.
+Our VisionRD hackathon team wanted to label actions frame by frame. When two clips in a training batch ended at different times, the padded frames could teach the model an action that never happened.
+
+I worked on training design and wrote a notebook and training loop to inspect the features, targets and mask at the point where the model calculated its loss.
 
 <a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
@@ -18,4 +22,4 @@ There are five labeled frames in this six-position batch. Clip B’s last target
 
 <a name="my-contribution"></a>
 
-I wrote [the notebook and training loop](https://github.com/Me-AU/VRD-AI-Hackathon24/blob/main/dataloader/test.ipynb) to put [the team’s loader](https://github.com/Me-AU/VRD-AI-Hackathon24/blob/main/dataloader/action_dataloader.py) through that path. I also prepared setup guidance and scaffolding for a separate team fork. These checks establish batch behavior and a training step. Accuracy on real videos remains unmeasured.
+I used [the notebook and training loop](https://github.com/Me-AU/VRD-AI-Hackathon24/blob/main/dataloader/test.ipynb) to put [the team’s loader](https://github.com/Me-AU/VRD-AI-Hackathon24/blob/main/dataloader/action_dataloader.py) through that path. I also prepared setup guidance and scaffolding for a separate team fork. These checks establish batch behavior and a training step. Accuracy on real videos remains unmeasured.

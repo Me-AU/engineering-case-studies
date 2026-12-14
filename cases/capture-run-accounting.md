@@ -1,10 +1,16 @@
-# Making screenshot batches auditable
+# Capture operations
+
+<a name="making-screenshot-batches-auditable"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a screenshot workflow and the reporting around it. For each request I needed to distinguish a timeout, a later successful response and a file that actually made it to storage.
+A saved file, a successful request and a usable screenshot are three different things.
+
+I built a screenshot pipeline and the reporting around it. I matched timeout and retry records to the outputs so the next run could target unresolved requests.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
+
+## Counting completed pages · illustrative example
 
 A report shows three successful captures. Are all requested pages covered? Repeated attempts make a count of output files unreliable.
 

@@ -1,8 +1,12 @@
-# Reconciling a directory by stable identifiers
+# Directory data quality
+
+<a name="reconciling-a-directory-by-stable-identifiers"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a directory workflow that gathered records, normalized registration IDs and checked the export for collisions. The obvious way to remove duplicates had a problem. Two records with missing IDs could quietly collapse into one.
+Two blank registration numbers can cause unrelated people to collapse into one directory entry.
+
+I collected records, normalized registration identifiers and checked the export for missing keys and collisions before treating any pair as a duplicate.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

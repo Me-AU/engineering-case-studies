@@ -1,10 +1,16 @@
-# Solar power modeling and short-term forecasts
+# Solar PV behavioral digital twin
+
+<a name="solar-power-modeling-and-short-term-forecasts"></a>
 
 <a name="separating-operating-baselines-from-forecasts"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I worked on solar plant telemetry from data preparation and feature selection through model comparison. I built an operating baseline to estimate what a plant should produce under the conditions we could see. Forecasting the next reading was a separate task with a stricter cutoff for the inputs.
+How much power should a solar plant be producing under the conditions measured right now? That was the question behind the behavioral digital twin I developed from SCADA telemetry.
+
+I took the model from raw sensor feeds through the choice of a healthy operating baseline. I also worked on forecasting, where the time at which a reading becomes available changes what the model can use.
+
+**[Explore the readings ↗](https://me-au.github.io/engineering-case-studies/solar.html)** · Interactive example with fictional inputs
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
@@ -12,9 +18,18 @@ I worked on solar plant telemetry from data preparation and feature selection th
 
 ## Modeling solar plant behavior
 
-For the original operating model I first decided which periods represented healthy operation. I used performance and sensor checks to exclude unsuitable readings, looked for weather measurements repeated across inverters and examined how the remaining variables related to power output.
+A plant can produce less power because sunlight has fallen or because its behavior has changed. A reference built from periods of poor performance would teach the model to expect that shortfall.
 
-I compared polynomial and regularized regression, support vector regression, random forests and gradient boosting. Plane-of-array irradiance was the strongest input. I chose a random forest after comparing absolute and percentage errors. That choice belonged to the operating model. A forecast needs its own evaluation because it cannot use measurements that arrive with the target.
+| Modeling decision | Why it mattered |
+|---|---|
+| Filter using performance and sensor checks | Fit the baseline on periods representative of healthy operation. |
+| Check weather values shared across inverters | Avoid treating copies of the same measurement as independent weather observations. |
+| Compare irradiance, module temperature and other inputs | Identify which measurements carried useful information about power output. |
+| Examine the residual | Separate the measured output from the level expected under those conditions. |
+
+A residual can prompt investigation. It cannot establish the cause of a fault on its own.
+
+I compared polynomial and regularized regression, support vector regression, random forests and gradient boosting. Plane-of-array irradiance was the strongest input. I selected a random forest because it combined competitive mean absolute error with the lowest mean absolute percentage error in the project comparison. That choice belonged to the operating model. A forecast needs its own evaluation because it cannot use measurements that arrive with the target.
 
 The public experiment uses generated load and power readings so the timing rules can be checked independently. The errors below describe that simulated day only.
 

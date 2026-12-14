@@ -1,10 +1,16 @@
-# Turning product families into model-level specification tables
+# Product catalog engineering
+
+<a name="turning-product-families-into-model-level-specification-tables"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a catalog from listing pages and product details, then grouped the cleaned specifications into CSVs and a workbook. During reconciliation I found two different gaps. Some products had no detail record at all. Others had a detail page that omitted a particular specification.
+A missing product page and an omitted specification look identical in a spreadsheet. Fixing one requires another retrieval. The other may be the most accurate answer the seller provides.
+
+I built a catalog from listings and detail pages, then grouped the cleaned specifications into CSV files and a workbook. I reconciled listing links with the detail export to separate those gaps.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
+
+## Two models in one family · illustrative example
 
 A family page promises two products. A single wide row would make it look as if both products carry the same warranty.
 

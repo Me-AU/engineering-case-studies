@@ -1,8 +1,12 @@
-# Keeping candidate provenance through batch verification
+# Candidate matching and batch verification
+
+<a name="keeping-candidate-provenance-through-batch-verification"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a research workflow that cleaned input records, found possible matches from several sources and sent candidates for batch verification. One input could lead to several candidates. A reply from a verifier had to follow the candidate that triggered the lookup.
+A verifier’s response applies to one candidate. Attaching it to the original search row can accidentally endorse every possible match.
+
+I built the workflow from cleaning research inputs and collecting candidates through batch verification, preserving the source and lookup key for each reply.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

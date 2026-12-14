@@ -1,8 +1,12 @@
-# Separating research, sends and conference replies
+# Outreach operations
+
+<a name="separating-research-sends-and-conference-replies"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I worked on conference outreach from researching organizations and removing duplicates to preparing contact records and reviewing responses. When the same organization appeared twice, I needed to know which invitation a reply belonged to.
+Two invitations can reach the same organization. An organization-level response flag doesn’t tell the team which invitation prompted a reply.
+
+I worked across conference outreach from organization research and deduplication to preparing contact records and reviewing responses.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

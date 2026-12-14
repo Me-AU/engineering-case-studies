@@ -1,8 +1,12 @@
-# Tracing vehicle arrivals through a parking simulation
+# Discrete-event simulation
+
+<a name="tracing-vehicle-arrivals-through-a-parking-simulation"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-My university team built an AnyLogic parking simulation. I worked on the model from vehicle arrival and routing through parking and departure. Once the lot filled up, the occupancy count stopped telling us how long drivers had to wait.
+A full parking lot looks the same on an occupancy chart whether one driver is waiting or twenty.
+
+My university team modeled parking in AnyLogic. I worked through vehicle arrivals, routing, movement and departures to study what happened to the queue when every space was occupied.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

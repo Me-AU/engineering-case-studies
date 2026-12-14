@@ -1,8 +1,12 @@
-# Porting a face-reconstruction renderer to Python 3
+# 3D rendering compatibility
+
+<a name="porting-a-face-reconstruction-renderer-to-python-3"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-While adapting a face reconstruction project to my Python 3 environment, I traced a failure to the renderer’s batch loop. I could test the fix in isolation before loading the native rendering library.
+A legacy renderer stopped before processing its first mesh under Python 3.
+
+While adapting a face reconstruction project I traced the error to its batch loop and isolated the change so I could check it without loading the native rendering library.
 
 <a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

@@ -1,8 +1,14 @@
-# Preparing industrial telemetry for analysis
+# SCADA time-series engineering
+
+<a name="preparing-industrial-telemetry-for-analysis"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a preparation pipeline for solar plant readings. I checked timestamps, cleaned sensor inputs and assembled the windows used for modeling. If one observation goes missing, several consecutive windows can be unusable.
+One missing quarter hour can invalidate several training windows. Filling it with the next reading can give a model information from the future.
+
+For the solar plant analysis I built a pipeline that cleaned sensor data, checked timestamps and assembled windows for modeling.
+
+**[Explore the readings ↗](https://me-au.github.io/engineering-case-studies/solar.html)** · Interactive example with fictional inputs
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 

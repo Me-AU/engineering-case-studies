@@ -1,12 +1,18 @@
-# Making visual draft decisions traceable
+# Creative AI and design review
+
+<a name="making-visual-draft-decisions-traceable"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I worked with my team on a visual design tool where a reviewer could try two directions, revise one and come back to the other. I designed the session flow and connected the React and TanStack views to draft history and report selection. The report had to preserve the exact revision the reviewer chose.
+A team can agree on “version B” and still approve the wrong image if the designer revises it after the meeting.
+
+For a creative AI prototype, I worked on the design workflow from the first session to the final report. I connected React and TanStack views to revision history so a reviewer could follow a decision back to the exact draft.
+
+**[Open the revision history ↗](https://me-au.github.io/engineering-case-studies/drafts.html)** · Interactive example with fictional inputs
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
-A report says “use variant B.” Which version? The title spans both columns only after a second review.
+In this recreated session the reviewer asks for a full-width title on the second pass. Only one version includes that change.
 
 [Download the draft history](../demos/draft-history.html) and open the saved file in your browser.
 
