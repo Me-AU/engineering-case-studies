@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-If today’s parcel download ends halfway through, comparing it with yesterday’s complete file can make properties appear to have disappeared.
+I built a parcel monitoring pipeline that compared snapshots, kept state in SQLite and prepared change reports. A partial download posed the greatest risk to the report. Every missing row could look like a property had disappeared.
 
-I built a monitoring pipeline that imported parcel snapshots, tracked state in SQLite and prepared changes for delivery. I separated input validation from delivery retries so a failed import could leave the previous snapshot intact.
+I separated snapshot validation from delivery retries. An incomplete import leaves the previous snapshot intact, while a failed delivery can reuse an export that already passed validation.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

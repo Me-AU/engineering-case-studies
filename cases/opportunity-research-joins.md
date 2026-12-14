@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-One missing company lookup can shift every result below it if a spreadsheet assumes that both lists have the same order.
+I collected job postings and joined company research to each vacancy. I kept the original posting URLs in sequence and used them to check the enriched file.
 
-I gathered job postings, joined company research to each vacancy and checked that the original posting URLs survived the enrichment step in sequence.
+When a lookup failed, the vacancy still needed its own row. Otherwise every company below that gap could end up beside the wrong job.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 

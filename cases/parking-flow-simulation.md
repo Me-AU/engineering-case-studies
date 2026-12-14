@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A full parking lot looks the same on an occupancy chart whether one driver is waiting or twenty.
+My university team modeled a parking facility in AnyLogic. I worked on the full path from vehicle arrivals and routing through parking and departure.
 
-My university team modeled parking in AnyLogic. I worked through vehicle arrivals, routing, movement and departures to study what happened to the queue when every space was occupied.
+Once the last space fills, an occupancy chart looks the same whether one driver is waiting or twenty. To study the delay we also had to follow the queue outside.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

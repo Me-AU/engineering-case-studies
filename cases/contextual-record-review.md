@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-An identical comment can mean two different things depending on the post it answers.
+I designed a workflow for researchers studying group discussions. Each comment kept its parent post, date and group reference so a reviewer could reconstruct the exchange.
 
-I designed the collection and review workflow for group discussions, keeping the date, group reference and parent post with each comment so a researcher could reconstruct the context.
+For example, two identical replies might refer to entirely different activities. The fictional forum below shows why I kept a separate record for each reply.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 

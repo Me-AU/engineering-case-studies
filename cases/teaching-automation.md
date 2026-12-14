@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-The first exercise in my automation lesson was to read an email before connecting to a mailbox. That gave the student a way to inspect every transformation, from encoded bytes to a missing header.
+I taught a Python automation session using a single encoded email. The student could inspect the API payload, decode the message and see what happened when a header was absent, all before connecting a mailbox.
 
-I designed and taught the session, covering API responses, decoding and the decisions a program has to make when a field is absent.
+I designed the exercise so the learner could change one field at a time and predict the resulting record.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 

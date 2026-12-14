@@ -6,9 +6,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A case file can establish that an event happened while two witnesses disagree about why. An investigator needs to see both the supported finding and the unresolved question.
+An investigator reading an AI answer needs to know which records support each statement. On the platform my team and I built, that meant tracing a claim through the search plan, the records it returned and the final review.
 
-My team and I built an AI platform for searching case records. I developed the search planner with my teammates, connected structured queries, graph traversal and text retrieval, and built the traces and review logic behind each statement in the answer.
+I co-designed the planner, connected structured queries, graph traversal and text search, and built the citation and review logic. One change let the reviewer reject an unsupported explanation while keeping a verified finding in the answer.
 
 **[Review a case ↗](https://me-au.github.io/engineering-case-studies/evidence.html)** · Interactive example with fictional inputs
 

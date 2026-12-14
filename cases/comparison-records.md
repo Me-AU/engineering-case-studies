@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-Two retailers quote the same price. Only one includes delivery, and only the other lists a warranty. Which offer belongs at the top of the results?
+On [Pricegram’s founding team](https://github.com/Me-AU/pricegram), I designed product comparisons and built the crawlers that collected retailer offers. The price on a listing was only part of what a shopper needed.
 
-On [Pricegram’s founding team](https://github.com/Me-AU/pricegram), I designed product comparisons and built retailer crawlers. In separate electronics research I checked the exported terms against what each store actually published.
+Delivery can reverse the ranking. An unlisted warranty needs to stay unknown. In a separate electronics study I checked the exported terms against the original store pages.
 
 **[Compare two offers ↗](https://me-au.github.io/engineering-case-studies/price.html)** · Interactive example with fictional inputs
 

@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A banking assistant can produce a fluent answer from the wrong passage. I wanted to inspect the exact context reaching the model.
+My university team built a document assistant for banking support. I worked across the upload interface, document chunking and the notebook that connected vector search to answer generation.
 
-My university team built a document assistant. I worked on the upload interface, chunking strategy and the notebook that connected vector retrieval to answer generation.
+I wanted to see exactly which passage reached the model. The example fixes the search order by hand so you can inspect the handoff independently of retrieval quality.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

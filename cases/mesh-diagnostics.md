@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A single average can make a poor local fit look acceptable. For our GeMorph research I wanted to know which part of a reconstructed surface needed attention.
+In our GeMorph experiments I needed to locate errors in a facial reconstruction. A mean distance describes the whole mesh, but it cannot tell us where to look.
 
-I worked on experiment design, reference geometry and evaluation. I measured displacement at corresponding vertices and mapped those distances back onto the mesh.
+I co-designed the experiments, prepared reference geometry and measured displacement between corresponding vertices. Mapping those distances back onto the surface made it possible to inspect a local error alongside the average.
 
 **[Adjust the mesh ↗](https://me-au.github.io/engineering-case-studies/geometry.html)** · Interactive example with fictional inputs
 

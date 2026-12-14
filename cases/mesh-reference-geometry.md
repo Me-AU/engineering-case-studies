@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-Averaging two 3D shapes sounds straightforward until vertex 17 refers to a different location on each surface.
+For [GeMorph](https://github.com/Me-AU/GeMorph) I built a workflow that selects aligned meshes, averages corresponding vertices and measures distances between shapes.
 
-For [GeMorph](https://github.com/Me-AU/GeMorph) I developed a reference-shape workflow, from selecting aligned inputs to averaging their vertices and checking the geometry used in reconstruction experiments.
+The arithmetic depends on a strong assumption. Vertex 17 has to represent the same point on both surfaces. The public check catches a related problem when two files list their faces in different orders.
 
 **[Adjust the mesh ↗](https://me-au.github.io/engineering-case-studies/geometry.html)** · Interactive example with fictional inputs
 

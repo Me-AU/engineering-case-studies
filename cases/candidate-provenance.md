@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A verifier’s response applies to one candidate. Attaching it to the original search row can accidentally endorse every possible match.
+I built a batch verification workflow that cleaned research inputs, collected candidate matches and tracked the source and lookup key behind each reply.
 
-I built the workflow from cleaning research inputs and collecting candidates through batch verification, preserving the source and lookup key for each reply.
+One input could produce several candidates. I attached the result to the specific candidate the verifier checked to avoid treating every other match as verified.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

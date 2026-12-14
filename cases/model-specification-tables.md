@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A missing product page and an omitted specification look identical in a spreadsheet. Fixing one requires another retrieval. The other may be the most accurate answer the seller provides.
+A blank cell in a product workbook can mean the seller omitted a specification or the collector missed the whole page. Only one of those calls for another download.
 
-I built a catalog from listings and detail pages, then grouped the cleaned specifications into CSV files and a workbook. I reconciled listing links with the detail export to separate those gaps.
+I built the catalog from listing and detail pages, exported the model specifications to CSV and a workbook, and checked the links in both directions. I counted missing detail pages separately from missing fields.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

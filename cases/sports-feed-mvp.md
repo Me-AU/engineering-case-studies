@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-The first version of a sports feed needed a common format for stories arriving from different publishers.
+I coordinated two contributors and planned the backend for a sports news prototype. Before the team could combine stories from multiple publishers, we needed to agree on what each collector would pass to the feed.
 
-I planned the backend and collection workflow, coordinated two contributors and prepared the handoff for a prototype. The example shows the proposed feed contract.
+My handoff covered the collection workflow and a proposed story format. The example below shows how an RSS item and a JSON item could share a timeline.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 

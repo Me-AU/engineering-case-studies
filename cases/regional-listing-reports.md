@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A listing that appears in two regional reports can inflate a national count even when both regional totals are correct.
+I built a business listing collector and delivered a seven-column workbook for each location. Researchers could open any regional export and find the same fields in the same order.
 
-I built the collector and exported a common seven-column workbook for each location. Combining the reports required a separate rule for identifying the same listing across regions.
+A national count needed a different check. One business could appear in two regional reports, so adding up the rows would overstate coverage.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 

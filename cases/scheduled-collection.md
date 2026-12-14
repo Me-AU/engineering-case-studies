@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A monitor that restarts after two missed runs has two kinds of history to reconstruct. Which searches were due, and which listings had it already seen?
+I built an opportunity monitor that scheduled searches, filtered listings, stored the results and prepared notifications. An outage could leave several searches overdue, each returning some of the same listings.
 
-I built a recurring opportunity monitor from scheduling and filtering through storage, notification preparation and recovery tests.
+I tested recovery by tracking which time slots still needed to run and which items the collector had already saved. The replay shows why those records have to survive independently.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

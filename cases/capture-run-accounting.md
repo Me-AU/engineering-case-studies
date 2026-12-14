@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A saved file, a successful request and a usable screenshot are three different things.
+I built a screenshot pipeline and a run report that traced each requested page through timeouts, retries and saved files. The report gave the next run a list of unresolved requests.
 
-I built a screenshot pipeline and the reporting around it. I matched timeout and retry records to the outputs so the next run could target unresolved requests.
+A file count alone could hide a missing page if a retry saved the same page twice. Checking whether the image is usable takes a separate review.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 

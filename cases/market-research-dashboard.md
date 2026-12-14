@@ -6,9 +6,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A symbol can fall over the most recent interval while still rising over a longer window. A single score can hide the change in direction.
+I built a Python dashboard that let a researcher compare the same instrument across multiple timeframes. The saved histories included **7,177 dated observations across nine symbols**.
 
-I built a Python dashboard that fetched historical data, mapped futures contracts to exchanges and calculated indicators across timeframes. The sortable screen and exports drew on saved histories, including **7,177 dated observations across nine symbols**.
+I mapped futures contracts to exchanges, collected historical prices and calculated the indicators behind the sortable screen and exports. A short-term fall and a longer-term rise could then be inspected side by side.
 
 **[Inspect the dashboard ↗](https://me-au.github.io/engineering-case-studies/market.html)** · Interactive example with fictional inputs
 

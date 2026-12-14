@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-Which pages still need a date after a second lookup? Counting successful requests gives the wrong answer when a page appears twice.
+I matched page titles and URLs to their displayed publication dates, then ran a second lookup for pages that still lacked a date.
 
-I paired page titles and URLs with displayed dates, retried unresolved pages and reconciled each fallback result to its original exception.
+I checked each retry against the original exception list. A count of successful requests could overstate coverage when a page appeared more than once.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

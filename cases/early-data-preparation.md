@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-Two extracts can describe the same record under different field names and disagree about where it belongs.
+In my first professional role, I prepared research datasets from sources that used different names for the same fields. I built collection and parsing jobs that could resume after interruptions, then cleaned the tabular exports.
 
-In my first professional role I worked on collection, source-specific parsing, restartable jobs and tabular cleanup for a research dataset.
+When two extracts disagreed, keeping the source values made it possible to revisit a merge decision. The example shows one way to preserve that history.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

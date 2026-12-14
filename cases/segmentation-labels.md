@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A room mask can look right on screen and still contain the wrong numeric labels for training.
+For a room segmentation dataset, I traced surfaces by hand and delivered both class masks and visual overlays. The model reads numeric IDs. A reviewer sees colors.
 
-I traced surfaces by hand, assigned class IDs and checked both the lossless mask and the overlay a reviewer would inspect.
+I checked the lossless mask against its overlay at individual pixels. That made it possible to verify what a training program would read behind each color.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

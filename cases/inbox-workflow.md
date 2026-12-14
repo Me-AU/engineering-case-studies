@@ -6,9 +6,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-An assistant can file a routine update on its own. A request to approve an attached document needs a person. A meeting invitation needs a calendar check before anyone drafts a reply.
+I built a Python assistant for an executive inbox. It reads Gmail messages and attachments, files routine updates, prepares replies and checks Google Calendar for meeting times. The user decides what to send.
 
-I built a Python assistant that reads Gmail messages and attachments, interprets the request and routes it to a label, a draft or a Calendar lookup. The person using it keeps control of outgoing mail.
+Scheduling exposed a subtle problem. A free slot can already be in the past. The example shows what should change in the minute after a proposed start time.
 
 **[Try the assistant ↗](https://me-au.github.io/engineering-case-studies/inbox.html)** · Interactive example with fictional inputs
 

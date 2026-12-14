@@ -6,9 +6,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A user submits a research request, closes the app and returns before the report is ready. How does the app find the same job without submitting it twice?
+In [GeMorph](https://github.com/Me-AU/GeMorph), a report can take longer to prepare than a user spends in the app. Someone who closes the app should be able to come back to the same request.
 
-As technical co-founder of [GeMorph](https://github.com/Me-AU/GeMorph), I worked with two teammates on the research and built the submission and reporting flow across Flutter and FastAPI.
+As technical co-founder, I co-designed the research with two teammates and built the reporting workflow across Flutter and FastAPI. I used the request identifier to connect submission, status checks and retrieval.
 
 **[Step through the app ↗](https://me-au.github.io/engineering-case-studies/app.html)** · Interactive example with fictional inputs
 

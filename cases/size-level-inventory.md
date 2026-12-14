@@ -6,7 +6,7 @@
 
 A shop can have a jacket in stock and still have nothing to sell a customer who needs a large.
 
-I built an apparel collector that followed category pages, parsed retailer-specific layouts and recorded availability by size. Seven exports contained 293 entries for 287 distinct product links.
+I built a collector that followed apparel categories and read size options from each store’s product pages. Across seven exports I found **293 entries for 287 distinct product links**. To check availability I had to go one level deeper, to each size at each shop.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

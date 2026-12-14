@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-One missing quarter hour can invalidate several training windows. Filling it with the next reading can give a model information from the future.
+Before modeling solar output I built a pipeline to clean SCADA readings, check timestamps and assemble consecutive observations for training.
 
-For the solar plant analysis I built a pipeline that cleaned sensor data, checked timestamps and assembled windows for modeling.
+One missing quarter hour can affect several training examples. The replay shows how filling that gap from the next reading would give a forecast access to a future measurement.
 
 **[Explore the readings ↗](https://me-au.github.io/engineering-case-studies/solar.html)** · Interactive example with fictional inputs
 

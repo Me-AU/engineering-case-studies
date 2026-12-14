@@ -4,13 +4,13 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A legacy renderer stopped before processing its first mesh under Python 3.
+While adapting a face reconstruction project to Python 3, I traced a startup failure to the renderer’s batch loop. It stopped before it reached the first mesh.
 
-While adapting a face reconstruction project I traced the error to its batch loop and isolated the change so I could check it without loading the native rendering library.
+I isolated the loop so I could check the compatibility change without loading the native renderer. That gave me a small test for both empty and nonempty batches.
 
 <a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
-A small Python 2 compatibility problem stopped a batch loop before it could visit the first mesh. Under Python 3 the extracted header raised `NameError` on `xrange`. Changing the loop to `for i in range(batch_size):` gives a narrow, testable result.
+Under Python 3 the extracted header raised `NameError` on `xrange`. Changing the loop to `for i in range(batch_size):` gives a narrow, testable result.
 
 | Batch size | Visited indices |
 |---|---|

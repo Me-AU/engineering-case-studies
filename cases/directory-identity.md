@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-Two blank registration numbers can cause unrelated people to collapse into one directory entry.
+In a directory project I collected entries, standardized registration numbers and checked for collisions. The hardest records to join were the ones with no identifier at all.
 
-I collected records, normalized registration identifiers and checked the export for missing keys and collisions before treating any pair as a duplicate.
+If two people have blank registration numbers, a simple equality check can merge them. The example sends a missing key to review and keeps conflicting information visible.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

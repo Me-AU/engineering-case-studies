@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-When a flight captures the same object in adjacent tiles, annotators can count it twice.
+During a computer vision internship I annotated aerial imagery. Overlapping flight tiles meant the same object could appear twice, with a different position in each image.
 
-During a computer vision internship I labeled aerial images and proposed a way to flag possible duplicates by comparing annotations in the shared strip.
+I proposed comparing annotations in the shared strip and flagging likely matches for a person to review. The example works through one pair in image coordinates.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 

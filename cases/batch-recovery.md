@@ -6,9 +6,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A client needed research data collected state by state. Repeating an entire state after a crash would waste work and could duplicate records.
+A research client needed to collect records across multiple states. My pipeline saved **4,210,184 rows** across two cohorts. When a worker stopped, the useful question was how much of that state we could keep.
 
-I split the input into partitions, ran requests concurrently and used the saved URLs to resume each job. The two cohorts yielded **4,210,184 saved rows**.
+I partitioned the inputs by state and ran requests concurrently. On restart, I read the URLs from each saved output and queued only the outstanding inputs.
 
 **[Interrupt a job ↗](https://me-au.github.io/engineering-case-studies/batch.html)** · Interactive example with fictional inputs
 

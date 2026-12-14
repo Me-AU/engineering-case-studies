@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-Two detections can describe the same region or adjacent pieces of material. Suppressing a duplicate is useful. Suppressing a real neighbor can hide the region an inspector needs to see.
+In my industrial vision work I ran segmentation and inference experiments and selected regions for inspection. On thermal images, two neighboring pieces of material can produce overlapping detections.
 
-My industrial vision work spanned segmentation, inference experiments and the selection of regions for review. The overlap example below isolates one decision from that work.
+Removing one box might clear a duplicate or hide a region that needs review. I built the example below to show how that decision changes with the overlap threshold.
 
 **[Compare regions ↗](https://me-au.github.io/engineering-case-studies/regions.html)** · Interactive example with fictional inputs
 

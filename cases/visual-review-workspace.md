@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A team can agree on “version B” and still approve the wrong image if the designer revises it after the meeting.
+For a creative AI prototype, I connected the design session, revision history and final report. A reviewer needed to be able to open the exact draft the team had approved, even after the designer made another edit.
 
-For a creative AI prototype, I worked on the design workflow from the first session to the final report. I connected React and TanStack views to revision history so a reviewer could follow a decision back to the exact draft.
+I used React and TanStack to bring those decisions into the review interface. The interactive example follows one design through two revisions and a report.
 
 **[Open the revision history ↗](https://me-au.github.io/engineering-case-studies/drafts.html)** · Interactive example with fictional inputs
 

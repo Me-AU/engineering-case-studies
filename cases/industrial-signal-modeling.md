@@ -6,9 +6,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-How much power should a solar plant be producing under the conditions measured right now? That was the question behind the behavioral digital twin I developed from SCADA telemetry.
+I developed a behavioral digital twin for a solar plant. Using SCADA data, I modeled the output a healthy plant should produce under the weather conditions measured at the time.
 
-I took the model from raw sensor feeds through the choice of a healthy operating baseline. I also worked on forecasting, where the time at which a reading becomes available changes what the model can use.
+I selected healthy operating periods, compared sensor inputs and evaluated five modeling approaches. Irradiance on the plane of the panels was the strongest input. A random forest gave the lowest mean absolute percentage error in the comparison.
 
 **[Explore the readings ↗](https://me-au.github.io/engineering-case-studies/solar.html)** · Interactive example with fictional inputs
 
@@ -29,7 +29,7 @@ A plant can produce less power because sunlight has fallen or because its behavi
 
 A residual can prompt investigation. It cannot establish the cause of a fault on its own.
 
-I compared polynomial and regularized regression, support vector regression, random forests and gradient boosting. Plane-of-array irradiance was the strongest input. I selected a random forest because it combined competitive mean absolute error with the lowest mean absolute percentage error in the project comparison. That choice belonged to the operating model. A forecast needs its own evaluation because it cannot use measurements that arrive with the target.
+I compared polynomial regression, regularized regression, support vector regression, random forests and gradient boosting. The random forest also had competitive mean absolute error, which supported my choice for the operating model. Forecasting required a separate evaluation because the model could only use measurements available when it issued each prediction.
 
 The public experiment uses generated load and power readings so the timing rules can be checked independently. The errors below describe that simulated day only.
 

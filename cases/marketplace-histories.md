@@ -6,9 +6,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A client wanted to compare sales of music equipment by units and dollar volume. Of **6,718 distinct product links** in the category, **3,225** showed a sale in the 30-day window.
+A client wanted to rank music equipment by units sold and dollar volume. I screened **111,415 distinct marketplace links** and identified **6,718 distinct product links** in the category. Of those, **3,225** showed a sale in the 30-day window.
 
-I screened 111,415 distinct links, collected transaction histories in parallel and reconciled the retries. That let me distinguish a listing with no sales from one whose history I hadn’t retrieved.
+I collected transaction histories in parallel, reconciled retries and checked the final export for duplicate links. That let me separate products with no recorded sales from histories the collector still needed to retrieve.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
