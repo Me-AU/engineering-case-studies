@@ -1,12 +1,14 @@
-# Industrial computer vision
+# Industrial computer vision for thermal inspection
+
+<a name="industrial-computer-vision"></a>
 
 <a name="turning-image-detections-into-reviewable-regions"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-In industrial thermal imagery, two detections can describe the same piece of material or a pair of neighbors. Suppress the second box too readily and the inspector may never see the adjacent region.
+I ran segmentation and inference experiments on industrial thermal images and selected regions for inspection. The hard choice came when two detections overlapped. Did the model find the same piece twice or two pieces side by side?
 
-I ran segmentation and inference experiments and selected regions for inspection. The decision I wanted to make visible was what happens between the model returning candidates and a person seeing the review list.
+Keeping the higher score alone risks hiding the only view of a neighboring object. In the example below, the strip on the right of the second box is where I would look first.
 
 **[Compare regions ↗](https://me-au.github.io/engineering-case-studies/regions.html)** · Interactive example with fictional inputs
 

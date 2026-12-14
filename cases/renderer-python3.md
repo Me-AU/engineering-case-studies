@@ -6,7 +6,7 @@
 
 While adapting a face reconstruction project to Python 3, I traced a startup failure to the renderer’s batch loop. It stopped before it reached the first mesh.
 
-I pulled the loop into a small test without the native renderer. I wanted to know which indices it would visit for an empty batch, a single mesh and a larger batch.
+I isolated the loop without the native renderer. Even a batch of one failed before visiting index 0. I added an empty batch and a larger one to check the boundaries.
 
 <a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

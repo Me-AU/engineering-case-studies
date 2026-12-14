@@ -4,11 +4,11 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I designed a workflow for researchers studying group discussions. Each comment kept its parent post, date and group reference so a reviewer could reconstruct the exchange.
+**“I’m interested.”** In a fictional museum forum, that reply signals interest in volunteering under one announcement and joining a reading group under another.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 
-**“I’m interested.”** Two replies in this fictional museum forum use those same words.
+For researchers studying group discussions, I designed a workflow that kept the parent post, date and group reference with each comment. Here are the two observations.
 
 | Seen in UTC | Parent | Topic |
 |---|---|---|
@@ -18,3 +18,5 @@ I designed a workflow for researchers studying group discussions. Each comment k
 To review the second observation, open the museum forum’s P-8 announcement as captured at 10:09. The comment makes sense as a response to a reading group. Collapsing the records by text alone would lose one of those contexts.
 
 The capture time records when the collector observed the comment. It says nothing about when the author posted it.
+
+A later edit adds another ambiguity. Suppose the book club post changes its meeting date after 10:09. The earlier capture preserves the version visible at 10:09.

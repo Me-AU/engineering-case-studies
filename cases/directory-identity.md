@@ -4,7 +4,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-Two blank registration numbers can cause unrelated people to collapse into one directory entry.
+In the fictional directory below, three observations become one group and one exception. The exception matters just as much as the match. Grouping everyone with a blank registration number would give unrelated people the same identity.
 
 I collected directory entries, standardized registration numbers and checked the export for missing keys and collisions. Even when two numbers matched after cleanup, the records could disagree about the region.
 
@@ -27,3 +27,5 @@ If both regions agree the flag clears. With no input, both output lists are empt
 <a name="my-contribution"></a>
 
 I wrote this standalone script with fictional records. Its case-insensitive rule assumes that capitalization has no meaning in the registration system.
+
+Where a source offers multiple possible matches, I also keep [each verification reply attached to its own candidate](candidate-provenance.md).

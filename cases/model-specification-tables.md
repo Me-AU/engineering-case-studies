@@ -4,9 +4,12 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A blank cell in a product workbook can mean the seller omitted a specification or the collector missed the whole page. Only one of those calls for another download.
+I built a catalog from listings and detail pages and exported model specifications to CSV and a workbook. For each missing value I needed to know whether we had actually reached the model’s page.
 
-I built a catalog from listings and detail pages and exported the model specifications to CSV files and a workbook.
+| What happened | Next step |
+|---|---|
+| Page saved, specification absent | Leave the attribute blank. |
+| Listing found, detail page missing | Revisit that URL. |
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
@@ -30,3 +33,5 @@ I matched the detail export back to the list of discovered links. Every saved de
 <a name="my-contribution"></a>
 
 I counted those unmatched listings separately so I could identify which downloads to revisit.
+
+The same distinction matters when a retailer [omits one size from an inventory listing](size-level-inventory.md).

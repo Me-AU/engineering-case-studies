@@ -1,4 +1,6 @@
-# Financial market analytics
+# Financial market research across timeframes
+
+<a name="financial-market-analytics"></a>
 
 <a name="building-a-multi-timeframe-market-dashboard"></a>
 
@@ -6,9 +8,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A symbol can fall over the latest interval and still be up over a longer window. A researcher looking at a single score could miss the change in direction.
+To screen futures across timeframes, I built a Python dashboard that mapped contracts to exchanges, retrieved prices and calculated indicators for a sortable watchlist and its exports.
 
-I built a Python dashboard for comparing instruments across timeframes. I mapped futures contracts to exchanges, fetched historical prices and calculated the indicators behind a sortable table and its exports. The saved histories included **7,177 dated observations across nine symbols**.
+The saved histories held **7,177 dated observations across nine symbols**. I kept changes over different intervals in separate columns so a researcher could spot an instrument moving in opposite directions over the two periods.
 
 **[Inspect the dashboard ↗](https://me-au.github.io/engineering-case-studies/market.html)** · Interactive example with fictional inputs
 
@@ -44,6 +46,9 @@ These selected columns from the interactive example’s day 6 export show the tw
 
 I explored pattern detection and notifications in a separate prototype.
 
+<details>
+<summary>Technical note · How the moving-average filter works</summary>
+
 ## Replaying a moving average
 
 [Open the rolling-window replay](https://me-au.github.io/engineering-case-studies/window.html). The screen admits DEMO-A on the fifth bar. Step back one observation to see why the same filter excluded it.
@@ -61,3 +66,5 @@ Start at bar 1. Each step shows only closes available through that bar. The filt
 | 6 | 13 | 11.25 | Yes |
 
 Check the last row with `(12 + 14) / 2` and `(9 + 10 + 12 + 14) / 4`.
+
+</details>

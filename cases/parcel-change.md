@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-If today’s parcel download ends halfway through, comparing it with yesterday’s complete file can make properties appear to have disappeared.
+I kept the previous parcel snapshot intact whenever a new download was incomplete. Otherwise, the change report would list every parcel in the missing portion as a removal.
 
-I built a parcel monitoring pipeline that compared snapshots in SQLite and prepared change reports. I separated import validation from delivery retries. A partial download leaves the previous snapshot intact. A failed delivery can reuse an export that already passed validation.
+My monitoring pipeline compared snapshots in SQLite and produced change reports. I separated import validation from delivery retries so a failed delivery could reuse an export that had already passed validation.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

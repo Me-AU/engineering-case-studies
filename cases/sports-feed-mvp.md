@@ -4,15 +4,15 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I coordinated two contributors and planned the backend for a sports news prototype. Before the team could combine stories from multiple publishers, we needed to agree on what each collector would pass to the feed.
+I coordinated two contributors and planned the backend for a sports news prototype. I handed off a collection workflow and proposed a common story format so that feeds from different publishers would fit on one timeline.
 
-My handoff covered the collection workflow and a proposed story format. The example below shows how an RSS item and a JSON item could share a timeline.
+The first interface decision concerned four fields. Each story needed its publisher, headline, publication time and a route back to the source.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 
 ## A proposed feed contract · illustrative example
 
-I would ask each contributor to produce the same four fields. That gives us a way to inspect the combined timeline before adding personalization.
+Here is how I would check the proposed format against one RSS item and one JSON item.
 
 | Field | RSS item | JSON item |
 |---|---|---|

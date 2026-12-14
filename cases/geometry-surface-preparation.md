@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-If a color lands in the wrong region, moving a vertex can make the shape worse without fixing the texture.
+In GeMorph I wanted to inspect changes in appearance separately from changes in facial shape. The simplest comparison held every vertex still.
 
-I developed two ways of assigning appearance in GeMorph. The first colored indexed regions. The second used Blender and UV coordinates to change a material while holding the shape fixed.
+I first assigned colors to indexed regions. Then I used Blender and UV coordinates to map a material onto the same geometry.
 
 <a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
@@ -23,3 +23,5 @@ The two triangles form a square. Give their corners UV coordinates between zero 
 <a name="my-contribution"></a>
 
 I drew this square and checked its two sample points separately from the original research assets.
+
+Compare the two texture samples with the [displacement map](mesh-diagnostics.md). Here the positions stay fixed and the color changes. In the reconstruction check the color encodes how far each point moved.

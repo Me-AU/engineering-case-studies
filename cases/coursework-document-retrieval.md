@@ -4,7 +4,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A banking assistant can produce a fluent answer from the wrong passage. I wanted to inspect the exact context reaching the model.
+“Request a replacement card at the records desk.” For a banking support assistant, that sentence belongs in the model’s context when someone asks where to replace a card. I used a fictional document to follow the passage through retrieval.
 
 My university team built a document assistant for banking support. I worked across the upload interface, document chunking and the notebook that connected vector search to answer generation.
 

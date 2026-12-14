@@ -4,7 +4,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A listing that appears in two regional reports can inflate a national count even when both regional totals are correct.
+How many listings belong in a national total if the same seller appears in two regional reports? The answer depends on whether the reports describe the same listing.
 
 I built a business listing collector and delivered a seven-column workbook for each location. Researchers could open any regional export and find the same fields in the same order.
 
@@ -21,3 +21,5 @@ East,D,Desk,40 credits,Today,/D,08:07
 ```
 
 Keep both D observations for regional reporting. Assuming the ID is stable across regions, **4 + 3 − 1 = 6** distinct listings account for seven rows. A title match alone would be too weak to combine two sellers’ desks.
+
+Before combining records I would also check for [missing or conflicting identifiers](directory-identity.md).

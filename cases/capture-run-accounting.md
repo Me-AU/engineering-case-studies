@@ -1,4 +1,6 @@
-# Capture operations
+# Screenshot collection and retry accounting
+
+<a name="capture-operations"></a>
 
 <a name="making-screenshot-batches-auditable"></a>
 
@@ -24,3 +26,5 @@ In this run, three attempts time out. How many pages still need another attempt?
 **Run 06** has four requests, six attempts, two retries and three saved pages. Three attempts timed out, yet only C remains unresolved.
 
 I would retain the individual attempt rows with timestamps and file references, then queue only C. A separate visual check would still be needed to detect a page that saved successfully but rendered blank.
+
+**Next batch** · Request C only. In a [publication date audit](publication-date-audit.md) I applied the same check to pages still missing a date after a second lookup.

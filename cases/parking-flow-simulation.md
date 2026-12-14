@@ -12,12 +12,12 @@ My university team modeled a parking facility in AnyLogic. I worked on the full 
 
 **A hand calculation with two spaces** · The first two arrivals park immediately. The third driver waits until someone leaves.
 
-| Minute | Event | Parked | Queue |
-|---|---|---|---|
-| 0 | A arrives | A | — |
-| 1 | B arrives | A, B | — |
-| 2 | C arrives | A, B | C |
-| 5 | A leaves | B, C | — |
+| Minute | Event | Parked | Occupied | Waiting |
+|---|---|---|---:|---:|
+| 0 | A arrives | A | 1 | 0 |
+| 1 | B arrives | A, B | 2 | 0 |
+| 2 | C arrives | A, B | 2 | 1 |
+| 5 | A leaves | B, C | 2 | 0 |
 
 With a first-in, first-out queue and instant admission, C waits **5 − 2 = 3 minutes**. Occupancy stays at two during the handover. Counting occupied spaces alone would conceal the delay.
 

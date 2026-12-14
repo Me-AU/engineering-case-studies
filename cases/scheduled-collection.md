@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-After an outage, a monitor can miss a short-lived opportunity or keep telling someone about a listing they already saw. I built a recurring monitor that scheduled searches, filtered the results, saved matching opportunities and prepared notifications.
+I built an opportunity monitor that ran scheduled searches, filtered listings, saved matches and prepared alerts. Recovery depended on two histories. The schedule told me which searches were due. The item history told me which listings were new.
 
-Recovery depends on two separate histories. Which searches were due? Which listings had the monitor already saved?
+In the separate public scheduler I save the results and advance the schedule in the same SQLite transaction. If a write fails, the search stays due. If two searches turn up the same opportunity, its saved ID keeps the second run from adding it again.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

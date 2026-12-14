@@ -4,15 +4,19 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A room mask can look right on screen and still contain the wrong numeric labels for training.
+For a manual room annotation job I delivered two versions of each label map. The training program needed exact class IDs. The person reviewing boundaries needed a color overlay.
 
-I traced room surfaces by hand and delivered two files for different readers. The training program needed a lossless mask of class IDs. A person checking the boundaries needed a color overlay. I compared the two at individual pixels.
+I traced the surfaces by hand and compared the two files at individual pixels. In the fictional room below, the door is the most useful place to check.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
 ![A fictional room, a color key for the label image and a translucent review overlay](../assets/room-labels-preview.png)
 
 *The door stays visible because its class is other. The color view makes the boundary easy to inspect. The saved mask contains integers.*
+
+| Training file · class IDs | Review file · transparent overlay |
+|---|---|
+| ![Grayscale class IDs](../assets/room-class-ids.png) | ![Color overlay](../assets/room-overlay.png) |
 
 [Download the grayscale mask](../assets/room-class-ids.png) · [Download the transparent overlay](../assets/room-overlay.png)
 

@@ -1,12 +1,14 @@
-# Aerial imagery annotation
+# Aerial annotation · A proposal for reviewing overlapping flight tiles
+
+<a name="aerial-imagery-annotation"></a>
 
 <a name="planning-how-to-review-annotations-in-overlapping-aerial-images"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-During a computer vision internship I annotated aerial imagery. Overlapping flight tiles meant the same object could appear twice, with a different position in each image.
+During a computer vision internship I annotated aerial imagery. Overlapping flight tiles gave annotators two views of the same strip of ground.
 
-I proposed limiting the comparison to the strip shared by the tiles, then asking an annotator to inspect likely duplicates. Here is the coordinate calculation behind that proposal.
+I proposed comparing only the shared strip and sending likely duplicates to an annotator. The two stars below mark a single position in that strip.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 

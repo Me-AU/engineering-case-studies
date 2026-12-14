@@ -6,9 +6,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-How much power should a solar plant be producing under the conditions measured right now? That was the question behind the behavioral digital twin I developed from SCADA telemetry.
+Training on a struggling solar plant for long enough would teach a model to expect its poor output. To build a behavioral digital twin, I first had to decide which periods represented healthy operation.
 
-I selected healthy operating periods, compared sensor inputs and evaluated five modeling approaches. Irradiance on the plane of the panels was the strongest input. A random forest gave the lowest mean absolute percentage error in the comparison.
+I screened SCADA telemetry, compared sensor inputs and tested five approaches for estimating normal power under observed conditions. Irradiance on the plane of the panels was the strongest input. A random forest gave the lowest mean absolute percentage error.
 
 **[Explore the readings ↗](https://me-au.github.io/engineering-case-studies/solar.html)** · Interactive example with fictional inputs · [Why the operating model and the forecast use different inputs](https://me-au.github.io/engineering-case-studies/story-solar.html)
 
@@ -18,7 +18,7 @@ I selected healthy operating periods, compared sensor inputs and evaluated five 
 
 ## Modeling solar plant behavior
 
-A plant can produce less power because sunlight has fallen or because its behavior has changed. A reference built from periods of poor performance would teach the model to expect that shortfall.
+I wanted an operator looking at a power drop to see how much of it the weather explained. That depended on the quality of the readings going into the reference model.
 
 | Modeling decision | Why it mattered |
 |---|---|

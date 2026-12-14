@@ -4,13 +4,18 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-Our VisionRD hackathon team wanted to label actions frame by frame. When two clips in a training batch ended at different times, the padded frames could teach the model an action that never happened.
+Our VisionRD hackathon team set out to label every frame of an action sequence. Batching clips of different lengths left a problem at the end of each short clip. How should the loss treat a frame that never existed?
 
-I co-designed the training workflow and wrote a notebook and training loop to inspect features, targets and masks at the loss calculation. Follow the final position in clip B below.
+I co-designed the training workflow and wrote the notebook and training loop I used to inspect each batch. In this synthetic example, clip B ends one frame before clip A.
 
 <a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
 ![Clip A has three labeled frames. Clip B ends after two and has one padded position.](../assets/action-segmentation-batch.png)
+
+| Clip B | First frame | Second frame | Padding |
+|---|---:|---:|---:|
+| Target | 0 | 1 | −100 |
+| Mask for each class | 1 | 1 | 0 |
 
 There are five labeled frames in this six-position batch. Clip B’s last target is **−100**, which the loss ignores. Treating it as zero would teach the model an extra example of class 0.
 

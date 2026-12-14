@@ -4,7 +4,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-In my first professional role, I prepared research datasets from sources that used different names for the same fields. I built collection and parsing jobs that could resume after interruptions, then cleaned the tabular exports.
+In my first professional role I prepared research datasets from sources that used different names for the same fields. I built restartable collection and parsing jobs and cleaned the resulting tables.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
@@ -24,3 +24,5 @@ A newer file can repeat an older observation. Choosing West would require a reli
 <a name="my-contribution"></a>
 
 I tested duplicate removal on invented rows. The conflicting regions above extend that test to a case where choosing a single value would lose information.
+
+I returned to both problems in later projects. One involved [restarting collection across multiple states](batch-recovery.md). The other involved [reconciling product links with sales histories](marketplace-histories.md).

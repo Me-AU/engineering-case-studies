@@ -25,3 +25,5 @@ I would flag an unexpected retry key separately. It cannot resolve a failure tha
 <a name="my-contribution"></a>
 
 On the original job I reconciled the unresolved keys with the final exception list. That accounted for every input. It could still leave a date that the publisher displayed incorrectly.
+
+**Remaining queue in the example** · One unique page, `/c`. The [screenshot collection report](capture-run-accounting.md) uses the same approach to distinguish timed-out attempts from missing files.

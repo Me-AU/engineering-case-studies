@@ -4,7 +4,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-Averaging two 3D shapes sounds straightforward until vertex 17 refers to a different location on each surface.
+Two meshes with identical vertex positions gave me a useful test. Swap two corners of a triangle in just one mesh. The distance between every pair of matching vertices is still zero, yet the triangle faces the other way.
 
 For [GeMorph](https://github.com/Me-AU/GeMorph) I built a workflow that selects aligned meshes, averages corresponding vertices and measures distances between shapes.
 
@@ -12,7 +12,7 @@ For [GeMorph](https://github.com/Me-AU/GeMorph) I built a workflow that selects 
 
 <a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
-Only one vertex changes between two triangles. At index 1 the inputs are (1, 0, 0) and (1, 0, 2). Their mean is **(1, 0, 1)**.
+First, keep the corner order fixed and move just one vertex between two triangles. At index 1 the inputs are (1, 0, 0) and (1, 0, 2). Their mean is **(1, 0, 1)**.
 
 ![Two input triangles and the resulting mean shape](../assets/mesh-reference-mean.png)
 

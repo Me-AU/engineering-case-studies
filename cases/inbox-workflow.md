@@ -6,9 +6,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-An assistant can file a routine update on its own. When someone asks an executive to approve an attachment, even a two-word reply could commit them to a decision.
+I let my executive inbox assistant file routine updates automatically. For a request to approve an attachment, I stopped at a draft. Sending even a two-word answer would make a decision on the executive’s behalf.
 
-I built a Python assistant that reads Gmail messages and attachments, prepares replies and checks Google Calendar. I gave it a different stopping point for each kind of request. It can apply a label directly. The executive reviews outgoing mail and decides what to send.
+The Python assistant reads Gmail messages and attachments, prepares replies and checks Google Calendar. The executive decides which replies to edit and send.
 
 **[Try the assistant ↗](https://me-au.github.io/engineering-case-studies/inbox.html)** · Interactive example with fictional inputs
 
@@ -24,7 +24,7 @@ I decoded the headers, cleaned the message body and included text extracted from
 |---|---|---|
 | Routine progress update | File it under the relevant label. | Read it when convenient. |
 | Request to approve a document | Prepare a reply using the message and attachment context. | Check the document and decide whether to approve it. |
-| Meeting request | Compare candidate times with the current clock and calendar. | Choose a time and review the reply. |
+| Meeting request | Check calendar availability. The replay also excludes elapsed times. | Choose a time and review the reply. |
 
 ### A revised agenda arrives
 

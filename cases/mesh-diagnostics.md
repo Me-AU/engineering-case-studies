@@ -4,7 +4,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A small mean error can hide a poor fit around a single feature. In our GeMorph research I wanted to see exactly where a reconstructed facial surface diverged from its reference.
+In GeMorph I wanted to see exactly where a reconstructed facial surface diverged from its reference. A single average gave me no way to locate the worst fit.
 
 I co-designed the experiments, prepared reference geometry and measured displacement between corresponding vertices. Mapping those distances back onto the surface made it possible to inspect a local error alongside the average.
 
@@ -14,7 +14,9 @@ I co-designed the experiments, prepared reference geometry and measured displace
 
 ![A bright local peak on the displacement map beside the reference and fitted surfaces](https://raw.githubusercontent.com/Me-AU/mesh-fit-diagnostics/main/assets/mesh-fit-preview.png)
 
-**Peak 0.22, mean 0.013.** The bright patch identifies the largest displacement. Most of the 1,089 vertices in this synthetic surface barely moved.
+**Peak 0.22, mean 0.013.** I deliberately introduced a bump in this synthetic surface. Most of the 1,089 vertices barely moved. The bright patch shows where the change occurred. These values describe the injected error.
+
+In a [separate reconstruction experiment](https://github.com/Me-AU/mesh-fit-diagnostics/tree/main/experiment), I compared a fitted model with a baseline on held-out synthetic surfaces. Neither exercise measures genomic prediction.
 
 <details>
 <summary>Inspect the smaller example and the face-order check</summary>

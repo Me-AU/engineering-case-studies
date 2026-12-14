@@ -6,7 +6,7 @@
 
 A shop can have a jacket in stock and still have nothing to sell a customer who needs a large.
 
-I built a collector that followed apparel categories and read the size options on each store’s product pages. Seven exports contained **293 entries for 287 distinct product links**. That left six entries beyond the first occurrence of each link. For the shopper, even a unique link still needed a stock check for the right size.
+My seven exports contained **293 entries for 287 distinct product links**. I followed apparel categories and read the sizes offered on each store’s product pages. Even after accounting for the six extra entries, I still needed to check availability for the size the shopper wanted.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
@@ -29,3 +29,5 @@ I keep one observation per storefront, model and size, with the time and source 
 ## Collection and storage
 
 I used a worker pool for product pages, with store-specific parsing and retries. The logs included failed database writes. That meant I needed to reconcile the saved rows with the products discovered even when the parser had returned a price and size list.
+
+For a related catalog problem, see how I [distinguished a missing specification from a missing detail page](model-specification-tables.md).

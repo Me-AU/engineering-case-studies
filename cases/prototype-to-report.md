@@ -1,4 +1,6 @@
-# GeMorph’s research application
+# GeMorph research reports in Flutter and FastAPI
+
+<a name="gemorphs-research-application"></a>
 
 <a name="from-a-gemorph-submission-to-a-report"></a>
 
@@ -6,9 +8,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-In [GeMorph](https://github.com/Me-AU/GeMorph), a report can take longer to prepare than a user spends in the app. Someone who closes the app should be able to come back to the same request.
+For [GeMorph](https://github.com/Me-AU/GeMorph), I designed the reporting workflow around a user who closes the app while a request is still processing. On return, the app checks the existing request ID. Once the report is ready, the user opens it without submitting the same job again.
 
-I co-designed the university research with two teammates and built the reporting workflow across Flutter and FastAPI. I’m now GeMorph’s technical co-founder.
+I co-designed the university research with two teammates and built the Flutter client and FastAPI reporting workflow. Today I’m GeMorph’s technical co-founder.
 
 **[Step through the app ↗](https://me-au.github.io/engineering-case-studies/app.html)** · Interactive example with fictional inputs · [Explore the research behind the prototype](https://me-au.github.io/engineering-case-studies/story-geomorph.html)
 

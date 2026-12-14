@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A team can agree on “version B” and still approve the wrong image if the designer revises it after the meeting.
+In this recreated design review, the team approves draft B-2. Reopen an older version and the final report still points to B-2. A later edit to branch B should leave that approval intact too.
 
-I connected the design session, revision history and final report in a creative AI prototype. Using React and TanStack, I built review views that let a designer follow a decision back to a specific draft. In the recreation, the report stores the revision ID B-2.
+I built the review views for a creative AI prototype in React and TanStack. I connected the design session, revision history and final report so a designer could trace each decision back to the exact draft.
 
 **[Open the revision history ↗](https://me-au.github.io/engineering-case-studies/drafts.html)** · Interactive example with fictional inputs
 

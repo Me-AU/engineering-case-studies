@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-One county goes offline while the rest of the daily export completes. When it returns, the recipient should get the changes since its last successful run.
+If a county goes offline for a day, what belongs in the next export? The recipient still needs changes from the other counties, and the missing county should keep its last known records.
 
-I built a simulated three-day replay. Turn a county off for a day, then bring it back. Compare the saved IDs with the downloadable CSV to see what the next run picks up.
+To illustrate incremental delivery, I built a separate three-day simulation using fictional counties. Turn one feed off, then bring it back. Compare the saved IDs with the exported CSV to see what the collector picks up.
 
 **[Replay the exports ↗](https://me-au.github.io/engineering-case-studies/exports.html)** · Interactive example with fictional inputs
 

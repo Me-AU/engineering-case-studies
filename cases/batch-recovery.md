@@ -6,9 +6,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A research client needed to collect records across multiple states. My pipeline saved **4,210,184 rows** across two cohorts. When a worker stopped, the useful question was how much of that state we could keep.
+My collection pipeline saved **4,210,184 rows** across two research cohorts for a client. I split the workload by state so that a worker stopping in one state left the other jobs running.
 
-I partitioned the inputs by state and ran requests concurrently. On restart, I read the URLs from each saved output and queued only the outstanding inputs.
+Within each state I ran requests concurrently. On restart the worker read the URLs already in that state’s output and queued only the remaining inputs.
 
 **[Interrupt a job ↗](https://me-au.github.io/engineering-case-studies/batch.html)** · Interactive example with fictional inputs · [How I reconciled two research datasets](https://me-au.github.io/engineering-case-studies/story-data.html)
 
@@ -27,7 +27,7 @@ flowchart LR
  E -->|On restart| B
 ~~~
 
-Each state had its own output. A failure in one state left the others alone. Inside the interrupted job, the dividing line was the last save. Even a successful response could require a second request if it was still in a memory buffer.
+The dividing line was the last save. Even a successful response could require a second request if it was still in a memory buffer.
 
 | Archived files | Input rows | Saved output rows |
 |---|---:|---:|

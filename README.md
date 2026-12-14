@@ -4,7 +4,7 @@
 
 ## Start here
 
-Five projects in depth, followed by 37 shorter case studies. Some cover different parts of the same system.
+For an engineering review, start with [source code and experiments](https://github.com/Me-AU/Me-AU/blob/main/WORK-SAMPLES.md). For an example of what I deliver to a client, see [market research and data systems](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md#client-work). The five stories below introduce the systems behind these 37 shorter studies.
 
 | Project | What you can explore |
 |---|---|
@@ -22,7 +22,7 @@ I’ve included anonymized counts from client work where I can share them. The i
 
 ## AI agents and intelligent systems
 
-In my investigation work, every claim needs a source. In an inbox, the question is which decisions a person should still make before a message goes out.
+The investigation platform handles uncertainty in records. The inbox assistant handles a different kind of uncertainty, deciding when a draft needs the executive’s approval.
 
 - [Investigative AI and evidence review](cases/evidence-review.md) · Keep the supported part of an answer when two documents disagree.
 - [AI assistance for executive email](cases/inbox-workflow.md) · Route an attachment, a draft and a meeting request through Gmail and Calendar.
@@ -34,7 +34,7 @@ In my investigation work, every claim needs a source. In an inbox, the question 
 
 ## Machine learning research and 3D vision
 
-Our NUST research on genomic data and 3D facial shape led to work on geometric learning, reconstruction error and a reporting application.
+In my [controlled reconstruction experiment](https://github.com/Me-AU/mesh-fit-diagnostics/tree/main/experiment), a model that fit smooth shapes well lost most of a localized feature. The research and application notes trace the decisions behind mesh preparation, evaluation and reporting.
 
 - [GeMorph’s research application](cases/prototype-to-report.md) · Follow a request from the Flutter app through processing to the final report.
 - [3D reconstruction error analysis](cases/mesh-diagnostics.md) · Find the error a single average conceals on a 3D surface.
@@ -46,7 +46,7 @@ Our NUST research on genomic data and 3D facial shape led to work on geometric l
 
 ## Industrial AI and computer vision
 
-A missing sensor reading, an extra video frame or an overlapping detection can change the result a model gives an operator. These examples show how I checked the inputs.
+These projects cover solar PV performance, thermal inspection and video understanding. In each, the preparation of a training example affects what the model learns.
 
 - [Solar PV behavioral digital twin](cases/industrial-signal-modeling.md) · Estimate expected output from solar plant telemetry.
 - [SCADA time-series engineering](cases/industrial-telemetry.md) · Find the training windows a missing quarter hour invalidates.
@@ -59,7 +59,7 @@ A missing sensor reading, an extra video frame or an overlapping detection can c
 
 ## Data engineering and intelligence
 
-For a research team, a dataset needs to come with an account of what arrived, what changed and which sources still need a retry.
+I built systems for acquiring research records, measuring product demand and tracking changes over time. The cases below show the data checks behind the reports.
 
 - [Multi-million-row data acquisition](cases/batch-recovery.md) · Resume a state-by-state collection that saved 4,210,184 rows.
 - [Marketplace sales intelligence](cases/marketplace-histories.md) · See how reconciling retries recovered six qualifying links in a screen of 111,415.
@@ -82,7 +82,7 @@ For a research team, a dataset needs to come with an account of what arrived, wh
 
 ## Product and software engineering
 
-For Pricegram, I had to decide which details a retailer had to provide before we could show a meaningful comparison to a shopper.
+At Pricegram, our team brought offers from five stores into one product search. Other projects here cover service design, simulation and collaborative software.
 
 - [E-commerce price intelligence](cases/comparison-records.md) · Compare prices when shipping, condition and warranty terms differ.
 - [Sports news aggregation](cases/sports-feed-mvp.md) · Bring two publishers into one feed with a shared story format.
@@ -92,7 +92,7 @@ For Pricegram, I had to decide which details a retailer had to provide before we
 
 ## Financial analytics and automation
 
-A market researcher can look back across several timeframes. A collector restarting after an outage needs to know exactly where it left off.
+The financial dashboard gives researchers a watchlist they can export. The opportunity monitor handles recurring work and recovery after an interruption.
 
-- [Financial market analytics](cases/market-research-dashboard.md) · Inspect conflicting signals across timeframes.
-- [Persistent monitoring and alerts](cases/scheduled-collection.md) · Catch up on missed runs without saving duplicate listings.
+- [Financial market analytics](cases/market-research-dashboard.md) · Map futures contracts, compare hourly and daily indicators and export a filtered watchlist.
+- [Persistent monitoring and alerts](cases/scheduled-collection.md) · [Recover due jobs and saved listings together in SQLite](https://github.com/Me-AU/persistent-job-scheduler).

@@ -6,9 +6,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-Two reports disagree about why a departure was delayed. The log gives an exact time. How much can an investigator safely take from an AI answer that draws on all three records?
+While correcting an AI answer, our reviewer sometimes introduced a fresh claim. I restricted it to judging statements already in the draft. I also changed how the system handled failed citations so an investigator would still get the verified timeline if the explanation fell apart.
 
-My team and I built a platform for searching case records. I co-designed the planner and connected structured queries, graph traversal and text retrieval. I also built the citation and review logic that lets an investigator trace an individual claim back to its source.
+At GeMorph, my team and I built software for investigating case records. I co-designed the search planner, connected structured queries, graph traversal and text retrieval, and built the review and citation logic that lets an investigator open the passage behind each claim.
 
 **[Review a case ↗](https://me-au.github.io/engineering-case-studies/evidence.html)** · Interactive example with fictional inputs · [Follow the investigation from question to answer](https://me-au.github.io/engineering-case-studies/story-investigation.html)
 
@@ -48,7 +48,7 @@ The diagram shows the team system. Here is how I would apply it to the fictional
 
 ## A review bug worth fixing
 
-A reviewer trying to correct one assertion could introduce another. I limited the reviewer to judging statements already in the draft. I also changed what happened when a citation failed. The application could withhold the unsupported explanation and still return a verified finding.
+I treat a proposed correction as a decision about a draft statement. If the reviewer supplies a new explanation of its own, that explanation has never been through the original search and citation checks.
 
 For Kestrel 17, the distinction is between **what M42 reports** and **what caused the delay**. We can quote M42 accurately even when O06 gives a competing account. The investigator should see both excerpts alongside the timing.
 
@@ -57,6 +57,8 @@ For Kestrel 17, the distinction is between **what M42 reports** and **what cause
 In a local run of the team system, **38 response composition tests passed**, including missing references, rejected claims and partial answers. Those tests used simulated reviews. They measure how the application handles the reviewer’s decision. Assessing the quality of live answers requires a separate evaluation.
 
 I built the public viewer from scratch around four records and one fixed question. Its ten tests cover citation behavior. You can inspect every decision without a model or a connection to the original platform.
+
+The [separate public evaluation](https://github.com/Me-AU/claim-evidence-tracer/tree/main/evaluation) compares expected and observed results on fictional cases. It runs independently of GeMorph’s platform.
 
 ## Try the evidence trace
 

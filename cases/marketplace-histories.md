@@ -8,7 +8,7 @@
 
 A client wanted to rank music equipment by units sold and dollar volume. I screened **111,415 distinct marketplace links** and identified **6,718 distinct product links** in the category. Of those, **3,225** showed a sale in the 30-day window.
 
-I collected transaction histories in parallel, reconciled retries and checked the final export for duplicate links. That let me separate products with no recorded sales from histories the collector still needed to retrieve.
+I collected transaction histories in parallel and reconciled retries against the input links. **Six qualifying links** turned up on retry. Checking coverage let me distinguish products with no recorded sales from histories the collector still needed to retrieve.
 
 [See how I counted retries and reconciled the two research datasets](https://me-au.github.io/engineering-case-studies/story-data.html)
 
@@ -18,7 +18,7 @@ I collected transaction histories in parallel, reconciled retries and checked th
 
 ## Reconciling the archived run
 
-The category screen wrote **111,541 attempt rows** for **111,415 distinct links**. The difference was 126 retries. Of those, six links belonged in the category and 120 fell outside it. Stopping at the first failure would have excluded six qualifying links.
+The category screen wrote **111,541 attempt rows** for **111,415 distinct links**. The difference was 126 retries. Six were in the category and 120 fell outside it.
 
 | History in the 30-day window ending April 10, 2025 | Distinct product links |
 |---|---:|

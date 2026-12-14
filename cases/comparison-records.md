@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I was the data engineer on [Pricegram’s founding team](https://github.com/Me-AU/pricegram). The five of us built a shopping comparison product for Pakistan and reached the NUST FICS 2023 finals. I designed the offer comparisons and built crawlers for five retailers.
+Our [Pricegram search example](https://github.com/Me-AU/pricegram) starts with a laptop shopper looking for a Core i5, 16 GB of RAM and a 512 GB SSD. Our team ranked candidates against combinations of those requirements, then checked the individual fields. A missing specification mattered before the shopper ever saw a price.
 
-A missing delivery fee can make an expensive offer appear cheapest. A missing warranty tells the shopper only that the listing leaves the question open. I wanted both gaps to stay visible when someone sorted the results.
+As the data engineer on the five-person founding team, I helped design the product and built crawlers for five Pakistani retailers. I designed the offer comparison to keep missing delivery fees and warranty terms visible. Pricegram reached the NUST FICS 2023 finals.
 
 **[Compare two offers ↗](https://me-au.github.io/engineering-case-studies/price.html)** · Interactive example with fictional inputs · [Trace an offer from storefront to checkout](https://me-au.github.io/engineering-case-studies/story-pricegram.html)
 

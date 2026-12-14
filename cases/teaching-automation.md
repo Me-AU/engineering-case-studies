@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I taught a Python automation session using a single encoded email. The student could inspect the API payload, decode the message and see what happened when a header was absent, all before connecting a mailbox.
+In a Python automation lesson I asked a student to predict what an API client would save when an email arrived without a reference header.
 
-I designed the exercise so the learner could change one field at a time and predict the resulting record.
+We used one encoded message and changed one field at a time. The student could trace each change from the raw bytes to a Python dictionary without connecting a mailbox.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 

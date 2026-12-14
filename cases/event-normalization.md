@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A date such as 09/05/25 can put an event in the wrong month. The source’s locale matters as much as the digits.
+Is 09/05/25 May 9 or September 5? I kept the publisher’s original date alongside the normalized timestamp so I could revisit an ambiguous event without fetching the page again.
 
-I built a dispatcher that sent each event publisher’s feed to a dedicated parser. The parsers wrote to a common format and kept the source text alongside the normalized timestamp.
+My dispatcher routed each publisher’s feed to a dedicated parser. Each parser wrote the same fields, including the original text.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
@@ -32,4 +32,4 @@ In the example, I would keep B out of the timed calendar until the publisher sup
 
 <a name="my-contribution"></a>
 
-The original parsers preserved the raw value so I could revisit a date without fetching the event again. The review queue shown here is a proposed extension.
+The review queue shown here is a proposed extension to the original parsers.
