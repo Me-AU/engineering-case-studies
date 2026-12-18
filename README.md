@@ -4,14 +4,16 @@
 
 ## Start here
 
+**How do you check an AI answer when two sources disagree?** [Open the fictional investigation](https://me-au.github.io/engineering-case-studies/story-investigation.html#dispute) and remove the two explanations. The departure log still establishes the delay.
+
 **[Inspect the code](https://github.com/Me-AU/Me-AU/blob/main/WORK-SAMPLES.md)** for experiments and recovery tests. **[See client work](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md#client-work)** for research datasets, sales analysis and executive email automation. These five project stories introduce the 37 cases below.
 
 | Project | What you can explore |
 |---|---|
-| [GeMorph](https://me-au.github.io/engineering-case-studies/story-geomorph.html) | From the NUST prototype to a startup, with a [3D reconstruction check](cases/mesh-diagnostics.md) and a reporting app. |
 | [Investigative AI](https://me-au.github.io/engineering-case-studies/story-investigation.html) | Follow a case through search and [statement review](cases/evidence-review.md). Remove a source and see what still holds. |
+| [GeMorph](https://me-au.github.io/engineering-case-studies/story-geomorph.html) | From the NUST prototype to a startup, with a [3D reconstruction check](cases/mesh-diagnostics.md) and a reporting app. |
+| [Real estate and e-commerce](https://me-au.github.io/engineering-case-studies/story-data.html) | [Filter a fictional state file](https://me-au.github.io/engineering-case-studies/story-data.html#state-file) and examine a [marketplace sales study](cases/marketplace-histories.md). |
 | [Solar performance](https://me-au.github.io/engineering-case-studies/story-solar.html) | See how I selected an [operating model](cases/industrial-signal-modeling.md) and compare simulated forecasts across a day. |
-| [Real estate and e-commerce](https://me-au.github.io/engineering-case-studies/story-data.html) | Reconcile two cohorts of research records and examine a [marketplace sales study](cases/marketplace-histories.md). |
 | [Pricegram](https://me-au.github.io/engineering-case-studies/story-pricegram.html) | Follow retailer offers from collection to product search. Change the shipping cost to see where the ranking reverses. |
 
 I’ve included anonymized counts from client work where I can share them. The interactive examples use fictional data.

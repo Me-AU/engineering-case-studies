@@ -6,7 +6,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-One missing solar plant reading can invalidate several training examples. Filling the gap with the next measurement would let a forecasting model see a value that had yet to arrive.
+A solar forecast has a strict deadline for its inputs. Filling a missing sensor reading with the next available measurement can leak future information into training. Leaving the gap unmarked can shift the time horizon of the forecast.
 
 I built a SCADA pipeline to clean readings, check timestamps and assemble windows for solar power forecasting. In the original forecasting notebook I used values from one and two rows back and set the power target three rows ahead. The elapsed time between those rows depends on the timestamps.
 

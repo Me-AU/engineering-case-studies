@@ -4,7 +4,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A county feed goes offline on the day another county releases an update. The recipient needs that update, and the collector needs to remember what the unavailable county last reported.
+If a county feed goes offline, its records can disappear from the day’s download. Treating every absence as a deletion would send false changes downstream. A second county’s updates still need to reach the recipient.
 
 I built a three-day simulation with fictional counties to show how to handle both. The daily CSV contains changes only. The saved state still includes records from the county that missed a day.
 

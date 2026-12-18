@@ -6,7 +6,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A lender needed a directory of mortgage loan officers that would count each license once. I collected the directory entries, standardized licensing IDs and checked for missing or conflicting identifiers.
+I compiled a mortgage loan officer directory for a lender that needed to count each license once. I standardized the licensing IDs and checked where a missing or conflicting ID could distort that count.
 
 The cleaned export contained **615 rows**. I found 614 distinct populated license IDs and one blank. That final record needed a separate identity check before anyone could count it as another officer.
 

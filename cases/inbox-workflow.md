@@ -8,7 +8,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-An executive wanted help keeping up with email while retaining control over what went out in her name. I built a Python assistant that reads Gmail threads and attachments, files routine updates, checks Google Calendar and prepares replies in the original conversation.
+I built a Python assistant for an executive who wanted to delegate inbox triage while keeping approval decisions in her hands. The assistant reads Gmail threads and attachments, files routine updates, checks Google Calendar and drafts replies in the original thread.
 
 A request for approval stops at a draft. The assistant can read a revised document and prepare a response, but the executive decides whether to approve it.
 

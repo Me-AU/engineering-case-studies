@@ -6,7 +6,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-An investigator can establish when an event happened and still have two credible accounts of why. At GeMorph, our team built an investigative AI platform that lets the investigator follow each claim back to the case records and compare the accounts side by side.
+At GeMorph, I build software that lets investigators trace each claim in an AI answer to the underlying case records. When two reports disagree about why an event happened, investigators can compare the accounts and keep the facts they can verify independently.
 
 I co-designed the search planner and connected three ways of finding evidence within a case. SQL queries establish facts such as times and counts. Graph traversal follows the links between records. Text search finds the passages that explain what happened.
 

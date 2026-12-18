@@ -4,7 +4,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-For the VisionRD hackathon, our team worked on temporal action segmentation, assigning an action label to every frame of a video. When short clips share a batch with longer ones, the training loop needs a way to tell where the footage ends.
+For the VisionRD hackathon, our team tackled temporal action segmentation. The goal was to label each video frame with an action. When we batched clips of different lengths, the training loop had to distinguish the last frame from the padding that followed it.
 
 I co-designed the training workflow and wrote the notebook and training loop to inspect how our loader handled those boundaries. In this synthetic batch, clip B ends one frame before clip A.
 

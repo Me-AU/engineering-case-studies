@@ -6,7 +6,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-An executive tracking job openings wanted to know who might be responsible for each vacancy. I joined job postings to company research and checked that the posting URLs stayed in their original order, including vacancies with no match.
+An executive needed potential hiring contacts alongside each vacancy. I joined job listings to company research and used the original posting URLs to check that each result stayed beside the right vacancy, even when a search turned up no contact.
 
 In a saved run of **100 postings**, all 100 URLs stayed aligned. The output included candidate names on 95 rows and profile links on 76. These were leads for further research. A name alone could not establish who owned the hiring decision.
 

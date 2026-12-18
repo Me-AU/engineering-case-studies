@@ -8,9 +8,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A user submits a request, closes the app and comes back an hour later. Has the analysis finished? Where is the report? Sending the same material again could start a second job.
+I built the Flutter app and FastAPI reporting workflow for our [GeMorph research prototype](https://github.com/Me-AU/GeMorph). Users could submit a request, close the app while the analysis ran and come back to retrieve the finished report.
 
-For our [GeMorph research prototype](https://github.com/Me-AU/GeMorph), I built the Flutter and FastAPI workflow around a receipt. It gives the user a way to return to a request before there is a result to show.
+A persistent request ID connects the submission, status checks and report. It lets the app ask about a pending job without submitting the same material twice.
 
 **[Step through the app ↗](https://me-au.github.io/engineering-case-studies/app.html)** · Interactive example with fictional inputs · [Explore the research behind the prototype](https://me-au.github.io/engineering-case-studies/story-geomorph.html)
 

@@ -4,7 +4,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A patch of color appears in the wrong place on a 3D face. Did the surface move, or did the renderer sample a different part of the texture?
+A patch of color shifts on a reconstructed face. Before changing the 3D model, I wanted to isolate two possible causes. Had the surface moved, or had the renderer sampled the wrong part of the texture?
 
 In [GeMorph](https://github.com/Me-AU/GeMorph/blob/main/RESEARCH.md#trait-and-pigmentation-research), I built two ways to assign color. I could color a region directly by vertex index or use Blender’s UV coordinates to select part of an image. Holding the shape fixed let me isolate the effect of texture placement.
 

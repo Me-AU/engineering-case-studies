@@ -4,7 +4,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A shop can have a jacket in stock and still have nothing to sell a customer who needs a large.
+A retailer may list a jacket as available even when a shopper’s size has sold out. To compare availability across stores, I had to check inventory at the level of each size.
 
 I collected apparel prices and size availability across three stores. Seven exports contained **293 entries for 287 distinct product links**. The crucial detail was whether a store marked the selected size as sold out or simply omitted it from the listing.
 

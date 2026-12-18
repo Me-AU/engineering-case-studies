@@ -4,7 +4,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A blank warranty field in a product catalog can mean the manufacturer left it out or the collector never reached the product page. Only one of those cases calls for another download.
+A missing warranty term can mean the manufacturer left it out. It can also mean the collector missed the entire specification page. I needed a way to tell which blanks in a catalog justified another download.
 
 I built a catalog from product listings and model pages, then exported the specifications to CSV and a workbook. Matching each listing to its detail record gave me a list of pages to revisit.
 

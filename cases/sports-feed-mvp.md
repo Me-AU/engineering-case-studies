@@ -4,7 +4,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A client building a sports app wanted to bring news from official team channels into a single timeline. I planned the backend, coordinated two contributors and handed off the collection workflow.
+I planned the backend for a client’s sports news app, coordinated two contributors and handed off the collection workflow. The goal was to bring reports from official team channels into a single feed while keeping each story tied to its publisher.
 
 I proposed a common format for each story. The publisher and original link let a reader verify the report. The headline and publication time let the app place it on the timeline.
 

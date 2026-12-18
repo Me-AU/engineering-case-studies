@@ -8,7 +8,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-Two overlapping detections in a thermal image can represent the same component twice or two neighboring components. Suppress the lower score automatically and an inspector may never see the second component.
+In industrial thermal inspection, a filter that removes overlapping detections can hide a component from the inspector. I wanted to understand when two boxes marked a single component twice and when they identified neighbors.
 
 I ran segmentation and inference experiments on industrial thermal images and selected regions for inspection. The illustration follows the decision from the image through the mask to the candidate regions.
 

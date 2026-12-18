@@ -6,7 +6,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-For a conference outreach project, I researched target organizations, deduplicated contact records and tracked replies so the client could follow up. A reply could tell us that an organization was interested while leaving open which invitation prompted it.
+A conference outreach team needed to know which organizations to follow up with and which invitations drew a response. I researched the organizations, removed duplicate contacts and tracked replies. Those two questions required different evidence.
 
 Some replies in the reports lacked a clear link to a single invitation. Crediting both campaigns for the same response would inflate their results.
 

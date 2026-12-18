@@ -4,7 +4,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-Alongside a client automation project, I taught Python through exercises drawn from the client’s work. One lesson followed an email from an encoded API response to a dictionary ready for export.
+I turned parts of a client’s email automation project into Python exercises. In one lesson, the student followed a message from an encoded API response to a Python dictionary ready for export.
 
 We changed one field at a time so the student could predict which values the program would save. The exercise runs offline with a single encoded message.
 

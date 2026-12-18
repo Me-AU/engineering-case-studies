@@ -6,7 +6,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a public-records demo to test whether running the same collection twice would produce duplicate changes. The first pass over a live county feed returned **75 distinct parcel IDs**. A second pass over the same three pages returned the same IDs and **zero changes**. I simulated the delivery recipient.
+I tested a property monitoring workflow against a live county feed. The first pass collected **75 distinct parcel IDs** across three pages. I ran it again and got the same IDs with **zero changes**. This demonstration used a simulated recipient for delivery.
 
 I kept the previous SQLite snapshot intact whenever a download was incomplete. Otherwise the report could flag every missing parcel as a removal. I also separated import validation from delivery retries so a retry could reuse an export that had already passed validation.
 

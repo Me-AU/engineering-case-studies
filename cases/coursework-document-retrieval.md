@@ -4,7 +4,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-For a university banking support project, my team built a document assistant that could retrieve passages from an uploaded file and use them to answer a question. I worked on the Gradio upload interface, document chunking and the notebook connecting vector search to answer generation.
+In a university banking project, our team built a retrieval-augmented assistant for uploaded documents. I worked on the Gradio upload interface, split documents into passages and connected vector search to answer generation in a notebook.
 
 Even when the search finds the right instruction, a mix-up between the passage IDs and scores could put the wrong text in front of the generator. I isolated that handoff with a fictional card replacement policy.
 

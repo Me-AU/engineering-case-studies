@@ -4,7 +4,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-**Every point matches. One triangle faces the wrong way.** A distance check gives a perfect zero in this example, even though reversing two corners has flipped a surface normal.
+**Every vertex matches. One triangle faces the wrong way.** Swap two corners of a triangle and its surface normal reverses. A check based on vertex distances alone reports zero error.
 
 I encountered this risk while building a reference shape for [GeMorph](https://github.com/Me-AU/GeMorph). I averaged corresponding vertices across aligned meshes. The original helper kept the first mesh’s triangles, which could hide a difference in how the other files connected the same points.
 

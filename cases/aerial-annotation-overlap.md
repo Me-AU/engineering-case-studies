@@ -6,7 +6,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A drone photographing adjacent strips of land can capture the same object twice. During a computer vision internship I annotated aerial images and documented how an annotator could check for duplicate marks across overlapping views.
+During a computer vision internship, I annotated drone imagery and proposed a way to spot duplicate labels. An object near the edge of a flight strip could appear again in the next pass, at a different position in the image.
 
 I proposed comparing only the shared strip, aligning the two sets of coordinates and sending likely matches to a person for review. The two stars below mark the same ground position.
 

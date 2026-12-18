@@ -6,7 +6,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A lender researching rental-property financing wanted to review relevant discussions in public groups. I prepared a comment file and a shortlist that linked back to the original posts. Keeping the date, group and parent post with each comment let a reviewer see what someone was responding to.
+A short reply in a public lending discussion can be ambiguous without the post it answers. For a lender researching rental-property financing, I prepared a comment file and a shortlist that let reviewers open the original posts and check the group and date.
 
 Consider **“I’m interested.”** In a fictional museum forum, the same words could refer to volunteering or joining a reading group.
 

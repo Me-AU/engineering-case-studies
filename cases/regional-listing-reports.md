@@ -4,7 +4,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A business-for-sale listing can appear in more than one regional search. I built a collector that organized asking prices, business types and locations into seven-column workbooks so researchers could compare markets without reopening every page.
+I built a collector that turned regional business listings into seven-column workbooks. Researchers could compare asking prices by location and business type without reopening each listing. A business advertised in two regions presented a separate counting problem.
 
 Four reports contained **1,234 regional entries**. The exports lacked a stable listing ID, so a national count of unique businesses would need further matching. The example below shows how a shared identifier would change the calculation.
 

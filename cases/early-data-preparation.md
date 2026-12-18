@@ -6,7 +6,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-In my first professional role, I prepared marketplace profile data for a team researching credit scoring for freelancers. I built restartable collection and parsing jobs, reconciled field names across sources and cleaned the tables for analysis. My work covered dataset preparation. The team could then investigate which fields were suitable for analysis. I make no claim about credit decisions or scoring accuracy.
+In my first professional role, I built collection and parsing jobs that could resume after an interruption. A research team studying credit scoring for freelancers needed to compare marketplace profiles from different sources. I reconciled field names and prepared the tables for analysis. The team handled the credit research.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

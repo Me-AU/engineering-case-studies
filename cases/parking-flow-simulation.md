@@ -6,7 +6,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A full parking lot looks the same on an occupancy chart whether one driver is waiting or twenty. To understand the delay, we needed to follow each vehicle through the queue.
+Two parking facilities can both be full while one has a single driver waiting and the other has twenty. To measure the delay, we needed to follow individual vehicles through the queue.
 
 My university team built a discrete-event model of a parking facility in AnyLogic. I worked on the vehicle flow from arrival and routing through parking and departure. In the example below, the key event is the moment a waiting driver can enter.
 

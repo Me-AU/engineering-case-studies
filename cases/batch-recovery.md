@@ -1,4 +1,6 @@
-# Real estate research across 4.2 million records
+# Real estate research across 4.2 million rows
+
+<a name="real-estate-research-across-42-million-records"></a>
 
 <a name="multi-million-row-data-acquisition"></a>
 
@@ -8,7 +10,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A lender researching property investors needed to compare markets before opening individual profiles. I built a pipeline that organized property and mortgage information into state files the team could filter. Across two research cohorts, the pipeline saved **4,210,184 rows**.
+I built a pipeline that saved **4,210,184 rows** of property and mortgage data across two cohorts. A lender could filter the files for each state to compare markets before opening individual profiles.
 
 I ran each state as an independent job with concurrent requests. If a worker stopped, the others could keep collecting. On restart the worker read the URLs in its state file and queued only the outstanding inputs.
 

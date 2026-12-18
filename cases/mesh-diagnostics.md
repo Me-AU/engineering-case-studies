@@ -4,7 +4,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-Where did the model lose the shape? In our [GeMorph research](https://github.com/Me-AU/GeMorph/blob/main/RESEARCH.md), a single reconstruction score gave us no way to locate a poor fit on a facial surface.
+A model can reconstruct most of a face accurately and still lose a distinctive feature. In our [GeMorph research](https://github.com/Me-AU/GeMorph/blob/main/RESEARCH.md), I wanted to see exactly where a model lost detail.
 
 I co-designed the experiments and prepared reference geometry. To see which regions needed attention, I measured the distance between corresponding vertices and colored the surface by that distance. The bright patch below is the part I would inspect first.
 

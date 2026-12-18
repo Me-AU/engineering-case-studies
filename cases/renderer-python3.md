@@ -4,7 +4,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A legacy 3D face renderer stopped before it drew its first mesh. During a Python 3 port I wanted to know whether the failure even reached the native rendering code.
+During a Python 3 port, a legacy face renderer failed before drawing its first 3D mesh. I needed to know whether the failure occurred in the Python code or the native rendering library.
 
 I extracted the Python loop that hands a batch of meshes to the renderer. A one-item batch failed before visiting index 0. That gave me a way to reproduce the error without installing the native library or running a reconstruction model.
 

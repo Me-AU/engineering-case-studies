@@ -4,7 +4,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A ticketing site lists a show on 09/05/25. A calendar lists the same title on May 9. Before combining them, an event aggregator has to account for the possibility that the first publisher means September 5.
+Two publishers announce the same show. One writes May 9. The other writes 09/05/25, which could put the show four months later. A calendar that merges the listings too early risks losing a performance.
 
 I built a Python dispatcher that routed each feed to a parser for that publisher. I kept the original date text alongside the normalized fields so I could investigate an ambiguous listing without fetching it again.
 

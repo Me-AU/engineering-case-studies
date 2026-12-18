@@ -6,7 +6,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-At the end of a screenshot collection run, the next job needs a list of pages still missing from the archive. Counting timeouts would send the collector back to pages that had already succeeded on retry.
+A page that timed out on the first attempt may already be in the screenshot archive. For the next run, I needed to know which pages were still missing after retries.
 
 I built the capture pipeline and a report that matched each requested URL to its attempts and saved files. The report let me queue only the pages still missing a file.
 

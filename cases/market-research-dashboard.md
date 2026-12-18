@@ -10,7 +10,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-An independent trader wanted to see when a market was rising over one interval and falling over another. I built a Python research dashboard around Interactive Brokers data, with a sortable watchlist, indicator explanations and CSV exports.
+I built a Python dashboard using Interactive Brokers data to help an independent trader screen futures across timeframes. A contract could be rising over one interval and falling over another. The trader could compare both moves in a sortable watchlist, inspect each indicator and export the results to CSV.
 
 I mapped futures contracts to exchanges and kept changes over different timeframes in separate columns. The saved price histories contained **7,177 dated observations across nine symbols**. Keeping the price histories made it possible to check an exported signal against the observations behind it.
 

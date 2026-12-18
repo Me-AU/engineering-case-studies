@@ -4,7 +4,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A shopper looking for a Core i5 laptop with 16 GB of RAM and a 512 GB SSD can miss an offer entirely if one store buries the memory size in a specification table.
+A shopper looking for a Core i5 laptop with 16 GB of RAM can overlook an exact match. One store might put the processor in the title and the memory in a specifications table. Searching only the title would miss the offer.
 
 As the data engineer on [Pricegram’s founding team](https://github.com/Me-AU/pricegram), I co-designed the shopping experience and built the crawlers for five Pakistani retailers. Our search engine ranked candidates against combinations of the shopper’s requirements and checked each field. Our five-person team reached the NUST FICS 2023 finals.
 

@@ -90,3 +90,41 @@ blockquote{margin:0;font:normal clamp(21px,2.2vw,28px)/1.32 Georgia,serif}
 
 @media(max-width:580px){nav span{width:100%;justify-content:space-between;gap:6px}nav span a,nav span a:first-child{font-size:13px}}
 @media(max-width:365px){nav span{display:grid;grid-template-columns:repeat(3,1fr);row-gap:8px}}
+
+/* Shared portfolio and story refinements */
+.hero{padding-bottom:32px}
+@media(min-width:1000px){.hero h1{font-size:clamp(47px,4.75vw,62px);text-wrap:pretty}}
+@media(min-width:1200px){.hero{padding-top:42px}}
+.recognition{font-size:16px;margin-bottom:28px;max-width:80ch;border-left:3px solid var(--green);padding-left:16px}
+.chapter .actions span{color:var(--muted);font-size:15px}
+#dispute,#state-file{scroll-margin-top:24px}
+#filters fieldset{display:flex;column-gap:16px;flex-wrap:wrap;border:0;margin:0;padding:0;min-width:0}
+#filters legend{padding:0;font-weight:650}
+#filters label{display:flex;align-items:center;gap:7px;min-height:42px;font-size:15px;cursor:pointer}
+#filters input{margin:0;width:17px;height:17px;accent-color:var(--green)}
+#filters button{color:var(--green);border-color:var(--green);font-weight:600}
+#filters button:hover{background:var(--green);color:white}
+#state-file td,#state-file th{padding-inline:3px}
+#state-file tr:nth-child(2n) td,#state-file tr:nth-child(2n) th{background:#f5f8f5}
+#state-file tbody th{font-weight:500}
+#state-file thead{color:var(--green)}
+#state-file .note{margin-top:8px}
+@media(max-width:900px){
+ nav{gap:10px}
+ nav span{width:100%;justify-content:flex-start;gap:10px 16px}
+}
+@media(max-width:580px){
+ nav span{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:5px 8px}
+ .recognition{font-size:15px;padding-left:12px}
+ .hero{padding-bottom:18px}
+ .hero .actions{gap:10px 15px}
+ .hero .actions a:first-child{flex-basis:100%;text-align:center}
+ #filters fieldset{display:grid}
+ #filters label{min-height:38px}
+ #state-file .stage{padding:12px}
+}
+@media(max-width:365px){
+ nav span{grid-template-columns:repeat(3,auto)}
+ #state-file td,#state-file th{padding-inline:1px;font-size:12px}
+ .actions{gap:10px}
+}

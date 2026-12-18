@@ -6,7 +6,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-For an interior segmentation proposal, I annotated two rooms by hand. I prepared a grayscale mask for software to read and a transparent color overlay for a person to review against the photograph.
+For an interior segmentation proposal, I hand-labeled two rooms and prepared two views of each annotation. A grayscale mask encodes the class at each pixel. A transparent color overlay lets a reviewer inspect the boundaries against the photograph.
 
 A door is a useful boundary check. If the wall label crosses the frame, the overlay makes the mistake visible. Inspecting a pixel in the mask tells me which class the software will actually read.
 

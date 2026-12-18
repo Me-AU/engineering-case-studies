@@ -8,7 +8,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-Which effects pedals sold the most units, and which generated the most sales revenue? A client wanted both rankings. I started from the marketplace’s product directory so the research could include models with sales history even if no one was currently offering them.
+An effects pedal can lead the market in units sold and still trail a more expensive model in revenue. A client needed both rankings over 30 days. I started with the product directory so the analysis could include pedals that sold during the month but had no active listing when I collected the data.
 
 I screened **111,415 distinct marketplace links** and collected transaction histories in parallel. Of the **6,718 distinct product links** in scope, **3,225** showed at least one sale over 30 days. The client could sort the report by units sold or dollar volume.
 

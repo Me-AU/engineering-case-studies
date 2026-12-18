@@ -6,7 +6,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a local monitor to find freelance opportunities, filter listings and prepare alerts. After an interruption it had to answer two questions independently. Which searches were overdue? Which listings had I already seen?
+A freelance opportunity monitor that misses two scheduled searches has to catch up without flagging the same listing twice. I built a local monitor that filtered opportunities and prepared alerts. It kept two histories, one for scheduled searches and another for listings it had seen.
 
 In a separate public replay, I used a SQLite transaction to save new listing IDs and advance the schedule together. A failed write leaves the search due. When two searches return the same listing, only the first successful write adds it.
 
