@@ -10,9 +10,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a pipeline that saved **4,210,184 rows** of property and mortgage data across two cohorts. A lender could filter the files for each state to compare markets before opening individual profiles.
+A lender comparing real estate markets wanted to narrow the search by property and mortgage details before opening individual investor profiles. I delivered filterable state files containing **4,210,184 rows** across two potentially overlapping cohorts.
 
-I ran each state as an independent job with concurrent requests. If a worker stopped, the others could keep collecting. On restart the worker read the URLs in its state file and queued only the outstanding inputs.
+I made each state an independent collection job. Its output file doubled as a record of progress. If a worker stopped, the other states kept running. On restart, the worker read the URLs already on disk and issued concurrent requests for the remainder.
 
 **[Interrupt a job ↗](https://me-au.github.io/engineering-case-studies/batch.html)** · Interactive example with fictional inputs · [How I reconciled two research datasets](https://me-au.github.io/engineering-case-studies/story-data.html)
 

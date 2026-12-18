@@ -128,3 +128,21 @@ blockquote{margin:0;font:normal clamp(21px,2.2vw,28px)/1.32 Georgia,serif}
  #state-file td,#state-file th{padding-inline:1px;font-size:12px}
  .actions{gap:10px}
 }
+
+/* Follow the search from a text match to the departure's linked reports. */
+#search,#automation,#publications,#marketplace,#client-work,#demos { scroll-margin-top:24px }
+.trace button { color:var(--green); border-color:#729695; font-weight:600; min-height:42px }
+.trace button[aria-pressed=true] { color:white; background:var(--green); border-color:var(--green) }
+.trace button:hover { border-color:var(--ink); box-shadow:0 0 0 1px var(--ink) }
+.trace .strip b { font-size:15px; color:var(--green) }
+.trace [data-result] { padding-top:3px }
+#automation .stage h3 { margin:5px 0 8px }
+#automation .stage > div+div { border-top:1px solid var(--hair); padding-top:18px; margin-top:18px }
+#automation .stage p { font-size:16px }
+#automation small,#client-work small,#search small,#marketplace small,#publications small { margin-bottom:6px }
+.hero .actions { gap:12px 18px }
+@media (max-width:580px) {
+  .hero .actions { justify-content:space-between; gap:10px 9px }
+  .trace button { flex:1 1 115px; padding:6px 8px }
+  .trace button:last-child { flex-basis:100% }
+}

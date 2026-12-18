@@ -6,9 +6,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A conference outreach team needed to know which organizations to follow up with and which invitations drew a response. I researched the organizations, removed duplicate contacts and tracked replies. Those two questions required different evidence.
+A reply can tell an outreach team to stop following up with an organization while leaving a campaign manager unsure which invitation worked. I researched organizations for a conference, removed duplicate contacts and tracked replies.
 
-Some replies in the reports lacked a clear link to a single invitation. Crediting both campaigns for the same response would inflate their results.
+Some replies in the reports lacked a clear link to a single invitation. Counting one reply toward two campaigns would overstate the response.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

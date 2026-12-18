@@ -6,9 +6,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A page that timed out on the first attempt may already be in the screenshot archive. For the next run, I needed to know which pages were still missing after retries.
+I built a screenshot collection pipeline that tracked a job through to the saved file. A timeout on the first attempt told me little about whether the page was still missing after retries.
 
-I built the capture pipeline and a report that matched each requested URL to its attempts and saved files. The report let me queue only the pages still missing a file.
+My report matched each URL to its attempts and archived files. If a later attempt succeeded, I could leave that URL out of the next batch even though its earlier failure still appeared in the log.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 

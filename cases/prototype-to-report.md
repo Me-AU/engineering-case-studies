@@ -8,9 +8,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built the Flutter app and FastAPI reporting workflow for our [GeMorph research prototype](https://github.com/Me-AU/GeMorph). Users could submit a request, close the app while the analysis ran and come back to retrieve the finished report.
+A user could submit a request to our [GeMorph research prototype](https://github.com/Me-AU/GeMorph), close the app during analysis and return later for the finished report. The first thing the app needed to save was the receipt.
 
-A persistent request ID connects the submission, status checks and report. It lets the app ask about a pending job without submitting the same material twice.
+I built the Flutter app and FastAPI reporting workflow around a persistent request ID. Flutter could use the ID to check progress and retrieve the result without resubmitting the material. I tested submission, status handling and report retrieval separately. An accepted request could still fail during processing.
 
 **[Step through the app ↗](https://me-au.github.io/engineering-case-studies/app.html)** · Interactive example with fictional inputs · [Explore the research behind the prototype](https://me-au.github.io/engineering-case-studies/story-geomorph.html)
 

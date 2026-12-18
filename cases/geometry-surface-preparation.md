@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A patch of color shifts on a reconstructed face. Before changing the 3D model, I wanted to isolate two possible causes. Had the surface moved, or had the renderer sampled the wrong part of the texture?
+When a patch of color shifts on a reconstructed face, changing the shape model may leave the problem untouched. A renderer can put the wrong color on a perfectly stationary point.
 
-In [GeMorph](https://github.com/Me-AU/GeMorph/blob/main/RESEARCH.md#trait-and-pigmentation-research), I built two ways to assign color. I could color a region directly by vertex index or use Blender’s UV coordinates to select part of an image. Holding the shape fixed let me isolate the effect of texture placement.
+For [GeMorph](https://github.com/Me-AU/GeMorph/blob/main/RESEARCH.md#trait-and-pigmentation-research), I built two ways to color a surface. One assigns colors directly to indexed regions. The other uses Blender’s UV coordinates to sample an image. Keeping the vertices fixed let me isolate the effect of texture placement.
 
 <a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

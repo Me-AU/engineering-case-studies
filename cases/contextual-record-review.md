@@ -6,7 +6,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A short reply in a public lending discussion can be ambiguous without the post it answers. For a lender researching rental-property financing, I prepared a comment file and a shortlist that let reviewers open the original posts and check the group and date.
+For a lender studying rental-property financing, I prepared a file of public comments and a shortlist for review. I kept the group, date and link to the original post with each discussion so the lender could see what prompted a reply before interpreting it.
 
 Consider **“I’m interested.”** In a fictional museum forum, the same words could refer to volunteering or joining a reading group.
 
@@ -24,3 +24,5 @@ To review the second observation, open the museum forum’s P-8 announcement as 
 The capture time records when the collector observed the comment. It says nothing about when the author posted it.
 
 A later edit adds another ambiguity. Suppose the book club post changes its meeting date after 10:09. The earlier capture preserves the version visible at 10:09.
+
+[Compare a similar attribution problem in conference outreach](campaign-response-ledger.md). A reply can identify an organization and still leave the original invitation unclear.

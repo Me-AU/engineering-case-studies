@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A model can reconstruct most of a face accurately and still lose a distinctive feature. In our [GeMorph research](https://github.com/Me-AU/GeMorph/blob/main/RESEARCH.md), I wanted to see exactly where a model lost detail.
+A low average reconstruction error can hide the loss of a distinctive facial feature. In our [GeMorph research](https://github.com/Me-AU/GeMorph/blob/main/RESEARCH.md), I needed a way to locate the areas that warranted a closer look.
 
-I co-designed the experiments and prepared reference geometry. To see which regions needed attention, I measured the distance between corresponding vertices and colored the surface by that distance. The bright patch below is the part I would inspect first.
+I co-designed the experiments and prepared the reference geometry. I measured distances between corresponding vertices and mapped those distances back onto the surface. That let me inspect the shape a model could reconstruct when it already had the mesh as input. Predicting a shape from genomic data requires a separate evaluation.
 
 **[Adjust the mesh ↗](https://me-au.github.io/engineering-case-studies/geometry.html)** · Interactive example with fictional inputs
 

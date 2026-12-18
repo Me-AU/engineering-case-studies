@@ -6,9 +6,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A cloudy day and an underperforming solar plant can produce similar power curves. I built a behavioral digital twin from SCADA telemetry to estimate how much power a healthy plant would generate in the same weather. Operators could then check for a persistent gap between expected and measured output.
+A solar plant that underperforms for weeks can teach a model to expect too little power. That makes the shortfall harder to see precisely when an operator has reason to investigate.
 
-A model trained on weeks of poor performance can learn to expect the shortfall. I selected healthy operating periods, compared sensor inputs and evaluated five models. Irradiance on the plane of the panels was the strongest input. A random forest gave the lowest mean absolute percentage error.
+I selected healthy operating periods from plant SCADA data and trained a behavioral digital twin to estimate expected output under the observed weather. I compared sensor inputs and evaluated five models. Irradiance on the plane of the panels was the strongest input. A random forest had the lowest mean absolute percentage error.
 
 **[Explore the readings ↗](https://me-au.github.io/engineering-case-studies/solar.html)** · Interactive example with fictional inputs · [Why the operating model and the forecast use different inputs](https://me-au.github.io/engineering-case-studies/story-solar.html)
 

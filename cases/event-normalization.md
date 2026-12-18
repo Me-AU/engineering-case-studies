@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-Two publishers announce the same show. One writes May 9. The other writes 09/05/25, which could put the show four months later. A calendar that merges the listings too early risks losing a performance.
+An event aggregator can accidentally put a May performance on the September calendar. The date `09/05/25` supports both readings, and two publishers may use different conventions even when they list the same show.
 
-I built a Python dispatcher that routed each feed to a parser for that publisher. I kept the original date text alongside the normalized fields so I could investigate an ambiguous listing without fetching it again.
+I built a Python dispatcher that selected a parser for each publisher. Alongside the fields shared by all feeds, I kept the original date text so I could revisit an ambiguous listing without fetching it again.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
@@ -33,3 +33,5 @@ In the example, I would keep B out of the timed calendar until the publisher sup
 <a name="my-contribution"></a>
 
 The review queue shown here is a proposed extension to the original parsers.
+
+For another example of preserving uncertain dates, see [how I handled missing dates in a content audit](publication-date-audit.md).

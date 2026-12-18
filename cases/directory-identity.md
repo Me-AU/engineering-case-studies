@@ -6,9 +6,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I compiled a mortgage loan officer directory for a lender that needed to count each license once. I standardized the licensing IDs and checked where a missing or conflicting ID could distort that count.
+**615 rows, 614 distinct license IDs and one open question.** Was the row with a blank ID another officer or a repeat of someone already listed?
 
-The cleaned export contained **615 rows**. I found 614 distinct populated license IDs and one blank. That final record needed a separate identity check before anyone could count it as another officer.
+I compiled a mortgage loan officer directory for a lender and standardized the licensing IDs. The cleaned export supported a count of distinct populated licenses. Resolving the remaining record required a separate identity check.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

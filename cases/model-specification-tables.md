@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A missing warranty term can mean the manufacturer left it out. It can also mean the collector missed the entire specification page. I needed a way to tell which blanks in a catalog justified another download.
+A blank warranty cell in a product catalog calls for a decision. Did the manufacturer omit the term, or did the collector miss the entire page?
 
-I built a catalog from product listings and model pages, then exported the specifications to CSV and a workbook. Matching each listing to its detail record gave me a list of pages to revisit.
+I built a catalog from product listings and model pages, then exported the specifications to CSV and a workbook. By matching each listing to a saved detail record, I could identify which pages to fetch again and which blanks reflected the source.
 
 | What happened | Next step |
 |---|---|

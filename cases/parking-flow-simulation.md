@@ -6,9 +6,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-Two parking facilities can both be full while one has a single driver waiting and the other has twenty. To measure the delay, we needed to follow individual vehicles through the queue.
+A full car park with one waiting driver has the same occupancy as one with twenty waiting drivers. Estimating delay requires knowing when each driver arrived and when a space opened up.
 
-My university team built a discrete-event model of a parking facility in AnyLogic. I worked on the vehicle flow from arrival and routing through parking and departure. In the example below, the key event is the moment a waiting driver can enter.
+My university team built a discrete-event simulation in AnyLogic. I worked on vehicle routing from arrival through parking and departure. The hand calculation below follows a waiting driver until a departing vehicle frees a space.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
@@ -26,3 +26,5 @@ With a first-in, first-out queue and instant admission, C waits **5 − 2 = 3 mi
 <a name="my-contribution"></a>
 
 The figures above illustrate queue behavior independently of the AnyLogic model.
+
+[Follow another queue through a delay](scheduled-collection.md). In a separate scheduling example, a worker has to catch up on two searches after a restart.

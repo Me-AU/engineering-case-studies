@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a collector that turned regional business listings into seven-column workbooks. Researchers could compare asking prices by location and business type without reopening each listing. A business advertised in two regions presented a separate counting problem.
+To compare asking prices for businesses for sale, researchers needed location and business type alongside the price. I built a collector that organized regional listings into seven-column workbooks so they could compare offers without reopening each page.
 
-Four reports contained **1,234 regional entries**. The exports lacked a stable listing ID, so a national count of unique businesses would need further matching. The example below shows how a shared identifier would change the calculation.
+Four reports contained **1,234 regional entries**. Counting unique businesses across the country raised a different question. How could I recognize the same business advertised in two regions when the exports lacked a stable listing ID?
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 

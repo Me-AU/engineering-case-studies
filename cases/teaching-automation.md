@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I turned parts of a client’s email automation project into Python exercises. In one lesson, the student followed a message from an encoded API response to a Python dictionary ready for export.
+I turned a client’s email automation workflow into a series of Python lessons. In one exercise the student followed an encoded API response through decoding, header extraction and export to a dictionary.
 
-We changed one field at a time so the student could predict which values the program would save. The exercise runs offline with a single encoded message.
+We changed one header at a time and predicted the output before running the code. The version below uses a single offline message with a missing reference header.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 

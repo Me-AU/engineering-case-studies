@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-In a university banking project, our team built a retrieval-augmented assistant for uploaded documents. I worked on the Gradio upload interface, split documents into passages and connected vector search to answer generation in a notebook.
+When a banking assistant answers a policy question, which paragraphs from the uploaded document actually reach the model? In a university team project I worked on the Gradio upload interface, split documents into passages and connected vector search to answer generation in a notebook.
 
-Even when the search finds the right instruction, a mix-up between the passage IDs and scores could put the wrong text in front of the generator. I isolated that handoff with a fictional card replacement policy.
+A search can rank the right paragraph first and still send the wrong text to the model if the passage IDs and scores fall out of step. I tested that handoff separately using a fictional card replacement policy.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
@@ -25,3 +25,5 @@ For a two-result query the mock index returns positions `[1, 2]` and distances `
 ## Testing the handoff
 
 I ran the chunking and retrieval helpers using invented text, stub embeddings and a fixed result order. That made it possible to catch a swapped passage or score independently of how well the embedding model ranked the documents.
+
+In [my later work on investigative AI](evidence-review.md), I also needed to check whether a retrieved passage supported the specific claim attached to it.

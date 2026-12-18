@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A retailer may list a jacket as available even when a shopper’s size has sold out. To compare availability across stores, I had to check inventory at the level of each size.
+A store can advertise a jacket as in stock even when the shopper’s size has sold out. I collected apparel prices and availability by size across three stores so each offer could be checked against a specific purchase.
 
-I collected apparel prices and size availability across three stores. Seven exports contained **293 entries for 287 distinct product links**. The crucial detail was whether a store marked the selected size as sold out or simply omitted it from the listing.
+Seven exports contained **293 entries for 287 distinct product links**. A missing size needed its own treatment. If a store omitted size L, I could not tell whether a shopper could buy it. An explicit sold-out label settled the question.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

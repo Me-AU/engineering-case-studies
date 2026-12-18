@@ -6,9 +6,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-During a computer vision internship, I annotated drone imagery and proposed a way to spot duplicate labels. An object near the edge of a flight strip could appear again in the next pass, at a different position in the image.
+On adjacent drone passes, the same object can appear on the far right of one image and the far left of the next. During a computer vision internship I annotated aerial imagery and proposed a way to spot possible duplicates.
 
-I proposed comparing only the shared strip, aligning the two sets of coordinates and sending likely matches to a person for review. The two stars below mark the same ground position.
+My proposal was to align the coordinates in the strip where the images overlap and send likely matches to a person for review. The two stars below mark the same ground position.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 

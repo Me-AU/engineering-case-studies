@@ -6,7 +6,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-An executive needed potential hiring contacts alongside each vacancy. I joined job listings to company research and used the original posting URLs to check that each result stayed beside the right vacancy, even when a search turned up no contact.
+An executive wanted potential hiring contacts beside each vacancy. One unsuccessful search could shift every later contact onto the wrong job if I lined up the two lists by position. I joined postings to company research and checked the output against the original sequence of posting URLs.
 
 In a saved run of **100 postings**, all 100 URLs stayed aligned. The output included candidate names on 95 rows and profile links on 76. These were leads for further research. A name alone could not establish who owned the hiring decision.
 

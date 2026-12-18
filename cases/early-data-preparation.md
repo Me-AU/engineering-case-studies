@@ -6,7 +6,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-In my first professional role, I built collection and parsing jobs that could resume after an interruption. A research team studying credit scoring for freelancers needed to compare marketplace profiles from different sources. I reconciled field names and prepared the tables for analysis. The team handled the credit research.
+In my first professional role, I prepared marketplace profile data for a team studying access to credit for freelancers. The team needed to compare records across sources that used different names for the same fields. I built collection and parsing jobs that could resume after interruptions, reconciled the fields and prepared the tables for the team’s credit scoring research.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

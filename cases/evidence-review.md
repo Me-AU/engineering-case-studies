@@ -6,11 +6,11 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-At GeMorph, I build software that lets investigators trace each claim in an AI answer to the underlying case records. When two reports disagree about why an event happened, investigators can compare the accounts and keep the facts they can verify independently.
+An investigator can establish when an event happened long before the reports agree on why. At GeMorph I build software that lets investigators follow an AI answer back to the case records, compare conflicting accounts and keep the findings that hold up.
 
-I co-designed the search planner and connected three ways of finding evidence within a case. SQL queries establish facts such as times and counts. Graph traversal follows the links between records. Text search finds the passages that explain what happened.
+I co-designed the search planner and connected SQL, graph traversal and text retrieval. A result from one search can change the next question. Once the system locates an event, it can narrow the text search to reports linked to that event within the investigator’s case.
 
-I also built the citation and review logic. When our AI reviewer introduced new claims while correcting an answer, I restricted it to evaluating statements already in the draft. That let us keep a supported timeline even when the explanation failed review.
+I also built the citation and review logic. A reviewer that could rewrite an answer sometimes introduced claims the search had never established. I restricted it to judging statements already in the draft.
 
 **[Review a case ↗](https://me-au.github.io/engineering-case-studies/evidence.html)** · Interactive example with fictional inputs · [Follow the investigation from question to answer](https://me-au.github.io/engineering-case-studies/story-investigation.html)
 
@@ -22,7 +22,7 @@ I also built the citation and review logic. When our AI reviewer introduced new 
 
 ## From question to checked answer
 
-I start with the scope of the question. “How many departures were delayed?” calls for a count over the case records. “Why was Kestrel 17 late?” needs a different plan. The structured query can establish the size of the delay. Following links from that departure identifies the relevant reports. The text of those reports supplies the explanations an investigator needs to compare.
+“How many departures were delayed?” calls for a count. “Why was Kestrel 17 late?” requires a sequence of decisions. The planner can use the records returned by one step to choose what to examine next. Each piece of evidence keeps a reference to its source.
 
 ~~~mermaid
 flowchart TD
@@ -38,19 +38,18 @@ flowchart TD
     G --> I[Open questions]
 ~~~
 
-The diagram shows the team system. Here is how I would apply it to the fictional departure.
+Here is how I would apply the team’s design to the fictional departure. The decisions below illustrate the process. The separate interactive viewer uses four fixed records.
 
-| Stage | Decision | What the reviewer sees |
+| Step | What the search turns up | What I would do next |
 |---|---|---|
-| Define scope | Restrict the search to the records available in this case. | A record about another departure cannot supply the reason. |
-| Choose a path | Use structured data for times, follow record links for related reports and search text for explanations. | A departure time and two separate accounts of its cause. |
-| Draft | Split the timing and the explanation into separate statements. | Each statement has its own source. |
-| Review | Check that each cited passage supports the statement attached to it. | The timing stands. The reports disagree about the cause. |
-| Respond | Retain the supported portion and say what remains unresolved. | “Kestrel 17 left 14 minutes late. The reports disagree about why.” |
+| Look up Kestrel 17 | D17 gives a scheduled departure of 08:20 and an actual departure of 08:34. | Keep the 14-minute delay. Follow the links from this departure to find explanations. |
+| Check the linked reports | M42 and O06 refer to this departure. D77 mentions a signal inspection on Kestrel 71. | Restrict the next search to M42 and O06. A keyword match on a different departure cannot explain this one. |
+| Compare the passages | Maintenance cites a signal inspection. Operations cites a crew change. | Attribute each explanation to its source and leave the cause unresolved. |
+| Review the answer | The timing depends on D17. Each explanation depends on a separate report. | If both reports disappear, retain the timing and withdraw the explanations. |
 
 ## A review bug worth fixing
 
-Our reviewer could introduce an explanation that had never been through the original search. I changed its role so that it can judge existing draft statements only. I also changed how the system handles a failed citation. When the evidence supports a time but leaves the cause unresolved, the investigator still sees the time and the competing accounts.
+Suppose the draft says, “Kestrel 17 left 14 minutes late because of a signal inspection.” A single verdict on that sentence would risk discarding the delay along with the disputed cause. I changed how the system handles a failed citation so the supported part can survive review.
 
 For Kestrel 17, the distinction is between **what M42 reports** and **what caused the delay**. We can quote M42 accurately even when O06 gives a competing account. The investigator should see both excerpts alongside the timing.
 

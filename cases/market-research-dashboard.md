@@ -10,9 +10,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a Python dashboard using Interactive Brokers data to help an independent trader screen futures across timeframes. A contract could be rising over one interval and falling over another. The trader could compare both moves in a sortable watchlist, inspect each indicator and export the results to CSV.
+A futures contract can climb in the last hour and still close below yesterday’s price. I built a Python dashboard with Interactive Brokers data so an independent trader could spot these reversals across a watchlist, inspect the indicators and export a shortlist to CSV.
 
-I mapped futures contracts to exchanges and kept changes over different timeframes in separate columns. The saved price histories contained **7,177 dated observations across nine symbols**. Keeping the price histories made it possible to check an exported signal against the observations behind it.
+I mapped contracts to exchanges and displayed each timeframe in its own column. The saved price histories contain **7,177 dated observations across nine symbols**. They let me trace an exported figure back to the prices behind it.
 
 **[Inspect the dashboard ↗](https://me-au.github.io/engineering-case-studies/market.html)** · Interactive example with fictional inputs
 

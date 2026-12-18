@@ -8,11 +8,11 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a Python assistant for an executive who wanted to delegate inbox triage while keeping approval decisions in her hands. The assistant reads Gmail threads and attachments, files routine updates, checks Google Calendar and drafts replies in the original thread.
+An executive wanted to delegate the work of reading routine updates, filing attachments and preparing replies while keeping control of approvals. I built a Python assistant that reads Gmail threads and attachments, files routine updates, checks Google Calendar and prepares a draft in the original thread.
 
-A request for approval stops at a draft. The assistant can read a revised document and prepare a response, but the executive decides whether to approve it.
+Client feedback changed the way I handled the conversation. I revised reply length and formatting and addressed cases where the assistant drafted a reply to the executive herself. For approval requests, the executive reviews the draft and decides what to send.
 
-Project notes record a manual review of **100 recent emails**. After client feedback I adjusted reply length and formatting and addressed cases where the assistant drafted a reply to the executive herself. The notes give a sample size but no acceptance rate.
+The project notes record a manual review of **100 recent emails**. They give the sample size without an acceptance rate. The [scheduling replay](#replaying-the-scheduling-bug) illustrates the intended behavior for a defect that remains open in the original helper.
 
 **[Try the assistant ↗](https://me-au.github.io/engineering-case-studies/inbox.html)** · Interactive example with fictional inputs
 

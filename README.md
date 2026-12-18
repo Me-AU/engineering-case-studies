@@ -4,9 +4,12 @@
 
 ## Start here
 
-**How do you check an AI answer when two sources disagree?** [Open the fictional investigation](https://me-au.github.io/engineering-case-studies/story-investigation.html#dispute) and remove the two explanations. The departure log still establishes the delay.
+I’m Syed Ahsan Ullah Tanweer, technical co-founder of GeMorph. These 37 cases trace decisions I made in research, product development and client work.
 
-**[Inspect the code](https://github.com/Me-AU/Me-AU/blob/main/WORK-SAMPLES.md)** for experiments and recovery tests. **[See client work](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md#client-work)** for research datasets, sales analysis and executive email automation. These five project stories introduce the 37 cases below.
+- **Investigative AI** · [Follow the search](https://me-au.github.io/engineering-case-studies/story-investigation.html#search) from a misleading match to the reports tied to the right event. Then [withdraw the reports](https://me-au.github.io/engineering-case-studies/story-investigation.html#dispute) and check which claims survive.
+- **Research** · [Compare a reconstruction with a prediction](https://github.com/Me-AU/GeMorph/blob/main/RESEARCH.md). The difference matters when the only input available is genomic data.
+- **Client work** · [Explore the deliverables](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md#client-work) or try an [executive inbox and futures watchlist](https://me-au.github.io/engineering-case-studies/#automation) with fictional inputs.
+- **Software engineering** · [Inspect original code and run independent tests](https://github.com/Me-AU/Me-AU/blob/main/WORK-SAMPLES.md).
 
 | Project | What you can explore |
 |---|---|
@@ -24,7 +27,7 @@ I’ve included anonymized counts from client work where I can share them. The i
 
 ## AI agents and intelligent systems
 
-The investigation platform handles uncertainty in records. The inbox assistant handles a different kind of uncertainty, deciding when a draft needs the executive’s approval.
+In an investigation, a report can support a claim about what someone said while leaving the cause of an event unresolved. In an inbox, an attachment gives the assistant context for a draft while the executive retains authority to approve it.
 
 - [Investigative AI and evidence review](cases/evidence-review.md) · Keep the supported part of an answer when two documents disagree.
 - [AI assistance for executive email](cases/inbox-workflow.md) · See which messages an assistant can file and which decisions an executive must approve.

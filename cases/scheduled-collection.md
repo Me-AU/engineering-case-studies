@@ -6,9 +6,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A freelance opportunity monitor that misses two scheduled searches has to catch up without flagging the same listing twice. I built a local monitor that filtered opportunities and prepared alerts. It kept two histories, one for scheduled searches and another for listings it had seen.
+After a restart, a freelance opportunity monitor needs to answer two questions. Which searches are overdue? Which listings has the monitor already collected?
 
-In a separate public replay, I used a SQLite transaction to save new listing IDs and advance the schedule together. A failed write leaves the search due. When two searches return the same listing, only the first successful write adds it.
+I built a local monitor that filtered opportunities and prepared alerts. I kept separate histories for scheduled searches and previously collected listings. In a separate public replay I used one SQLite transaction to save new listing IDs and advance the schedule. A failed write leaves the search due, and overlapping searches can save a listing only once.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

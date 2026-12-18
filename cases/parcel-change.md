@@ -6,9 +6,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I tested a property monitoring workflow against a live county feed. The first pass collected **75 distinct parcel IDs** across three pages. I ran it again and got the same IDs with **zero changes**. This demonstration used a simulated recipient for delivery.
+A county feed that stops halfway through a download can make entire groups of parcels look as though they disappeared. I kept the previous SQLite snapshot intact until the new import passed validation. A delivery retry could reuse that checked export.
 
-I kept the previous SQLite snapshot intact whenever a download was incomplete. Otherwise the report could flag every missing parcel as a removal. I also separated import validation from delivery retries so a retry could reuse an export that had already passed validation.
+I tested the monitoring workflow against a live county feed. The first pass collected **75 distinct parcel IDs** across three pages. A repeat returned the same IDs and **zero changes**. I tested delivery separately with a simulated recipient.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

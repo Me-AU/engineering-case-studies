@@ -8,9 +8,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-In industrial thermal inspection, a filter that removes overlapping detections can hide a component from the inspector. I wanted to understand when two boxes marked a single component twice and when they identified neighbors.
+An inspector reviewing a thermal image sees only the regions that survive filtering. When two neighboring components overlap in the image, removing a supposed duplicate can hide the second component entirely.
 
-I ran segmentation and inference experiments on industrial thermal images and selected regions for inspection. The illustration follows the decision from the image through the mask to the candidate regions.
+I ran segmentation and inference experiments on industrial thermal images and selected regions for inspection. To show where a component can drop out, I traced two candidate regions from the mask through the overlap filter in the example below.
 
 ![Illustrative thermal image, segmentation mask and overlapping regions for inspection](../assets/thermal-review.svg)
 

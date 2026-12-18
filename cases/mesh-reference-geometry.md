@@ -6,7 +6,7 @@
 
 **Every vertex matches. One triangle faces the wrong way.** Swap two corners of a triangle and its surface normal reverses. A check based on vertex distances alone reports zero error.
 
-I encountered this risk while building a reference shape for [GeMorph](https://github.com/Me-AU/GeMorph). I averaged corresponding vertices across aligned meshes. The original helper kept the first mesh’s triangles, which could hide a difference in how the other files connected the same points.
+I built a reference shape for [GeMorph](https://github.com/Me-AU/GeMorph) by averaging corresponding vertices across aligned meshes. The original helper reused the first mesh’s triangle list, so the output could look consistent even if an input listed its corners in the opposite order. I isolated that failure in a two-mesh example.
 
 **[Adjust the mesh ↗](https://me-au.github.io/engineering-case-studies/geometry.html)** · Interactive example with fictional inputs
 

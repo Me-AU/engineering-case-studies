@@ -6,9 +6,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A solar forecast has a strict deadline for its inputs. Filling a missing sensor reading with the next available measurement can leak future information into training. Leaving the gap unmarked can shift the time horizon of the forecast.
+A forecast target three rows ahead moves farther into the future when a sensor skips a reading. Filling the gap with the next measurement creates a different problem. It can give the model information that was unavailable when the forecast was issued.
 
-I built a SCADA pipeline to clean readings, check timestamps and assemble windows for solar power forecasting. In the original forecasting notebook I used values from one and two rows back and set the power target three rows ahead. The elapsed time between those rows depends on the timestamps.
+I built a SCADA pipeline to clean solar plant readings, check timestamps and prepare forecasting windows. In the original notebook I used values from one and two rows back to predict power three rows ahead. Checking the timestamps was how I could tell what time interval those rows actually covered.
 
 The public example uses a separate, simpler rule. On a simulated quarter-hour grid, each target requires its two immediately preceding readings.
 

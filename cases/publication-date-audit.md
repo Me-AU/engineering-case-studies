@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-For a client’s content audit, I compiled **332 rows** of page titles, links and dates shown in search results. I kept URLs without a date in a separate file so the reviewer could see which pages still needed investigation.
+For a client auditing published content, I compiled **332 rows** of titles, URLs and dates visible in search results. Each date recorded what the search engine showed. Establishing when a publisher first released a page would require separate evidence.
 
-I ran a second lookup on the exceptions and matched the results back to the original URLs. A successful retry only cleared an exception if it belonged to the right page.
+I kept undated URLs in an exception file for the reviewer. After a second lookup I checked each recovered date against the original URL before clearing the exception.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
