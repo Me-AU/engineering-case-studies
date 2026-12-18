@@ -1,10 +1,12 @@
-# Research dataset preparation
+# Preparing marketplace data for credit research
+
+<a name="research-dataset-preparation"></a>
 
 <a name="harmonizing-records-across-historical-extracts"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-In my first professional role I prepared research datasets from sources that used different names for the same fields. I built restartable collection and parsing jobs and cleaned the resulting tables.
+In my first professional role, I prepared marketplace profile data for a team researching credit scoring for freelancers. I built restartable collection and parsing jobs, reconciled field names across sources and cleaned the tables for analysis. My work covered dataset preparation. The team could then investigate which fields were suitable for analysis. I make no claim about credit decisions or scoring accuracy.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

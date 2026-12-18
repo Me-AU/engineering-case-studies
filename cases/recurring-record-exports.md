@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-If a county goes offline for a day, what belongs in the next export? The recipient still needs changes from the other counties, and the missing county should keep its last known records.
+A county feed goes offline on the day another county releases an update. The recipient needs that update, and the collector needs to remember what the unavailable county last reported.
 
-To illustrate incremental delivery, I built a separate three-day simulation using fictional counties. Turn one feed off, then bring it back. Compare the saved IDs with the exported CSV to see what the collector picks up.
+I built a three-day simulation with fictional counties to show how to handle both. The daily CSV contains changes only. The saved state still includes records from the county that missed a day.
 
 **[Replay the exports ↗](https://me-au.github.io/engineering-case-studies/exports.html)** · Interactive example with fictional inputs
 

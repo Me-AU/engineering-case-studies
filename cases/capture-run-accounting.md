@@ -6,9 +6,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A saved file, a successful request and a usable screenshot are three different things.
+At the end of a screenshot collection run, the next job needs a list of pages still missing from the archive. Counting timeouts would send the collector back to pages that had already succeeded on retry.
 
-I built a screenshot pipeline and a report that matched each requested page to its timeouts, retries and saved files. The report told me which pages to queue again.
+I built the capture pipeline and a report that matched each requested URL to its attempts and saved files. The report let me queue only the pages still missing a file.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 

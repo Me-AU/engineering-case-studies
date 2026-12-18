@@ -4,9 +4,11 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-Our [Pricegram search example](https://github.com/Me-AU/pricegram) starts with a laptop shopper looking for a Core i5, 16 GB of RAM and a 512 GB SSD. Our team ranked candidates against combinations of those requirements, then checked the individual fields. A missing specification mattered before the shopper ever saw a price.
+A shopper looking for a Core i5 laptop with 16 GB of RAM and a 512 GB SSD can miss an offer entirely if one store buries the memory size in a specification table.
 
-As the data engineer on the five-person founding team, I helped design the product and built crawlers for five Pakistani retailers. I designed the offer comparison to keep missing delivery fees and warranty terms visible. Pricegram reached the NUST FICS 2023 finals.
+As the data engineer on [Pricegram’s founding team](https://github.com/Me-AU/pricegram), I co-designed the shopping experience and built the crawlers for five Pakistani retailers. Our search engine ranked candidates against combinations of the shopper’s requirements and checked each field. Our five-person team reached the NUST FICS 2023 finals.
+
+Once the configuration matches, buyers still need to compare delivery and warranty terms. I designed this separate example to show when those details change the decision.
 
 **[Compare two offers ↗](https://me-au.github.io/engineering-case-studies/price.html)** · Interactive example with fictional inputs · [Trace an offer from storefront to checkout](https://me-au.github.io/engineering-case-studies/story-pricegram.html)
 
@@ -27,6 +29,6 @@ A price sort puts B first. A filter for a documented one-year warranty returns A
 
 ## Related extraction prototype
 
-In an independent electronics study, I checked exported shipping and warranty terms against the original store pages.
+In an independent electronics study, I checked exported shipping and warranty terms against the original store pages. A saved JSON sample contains 14 laptop records. It shows the fields available for comparison without establishing coverage across stores.
 
 I also explored reading stock, warranty, related items and reviews from rendered pages in a separate browser prototype. Its scripts show the fields I attempted. The laptop offers above are fictional.

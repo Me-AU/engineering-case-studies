@@ -8,9 +8,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-For [GeMorph](https://github.com/Me-AU/GeMorph), I designed the reporting workflow around a user who closes the app while a request is still processing. On return, the app checks the existing request ID. Once the report is ready, the user opens it without submitting the same job again.
+A user submits a request, closes the app and comes back an hour later. Has the analysis finished? Where is the report? Sending the same material again could start a second job.
 
-I co-designed the university research with two teammates and built the Flutter client and FastAPI reporting workflow. Today I’m GeMorph’s technical co-founder.
+For our [GeMorph research prototype](https://github.com/Me-AU/GeMorph), I built the Flutter and FastAPI workflow around a receipt. It gives the user a way to return to a request before there is a result to show.
 
 **[Step through the app ↗](https://me-au.github.io/engineering-case-studies/app.html)** · Interactive example with fictional inputs · [Explore the research behind the prototype](https://me-au.github.io/engineering-case-studies/story-geomorph.html)
 
@@ -30,6 +30,14 @@ In the recreated screens, follow **DEMO-104** from the receipt to the status vie
 
 ## When a user returns
 
-A user who reopens a pending request needs a status check. Resubmitting the original input could create a second job. I separated polling from report retrieval and made the HTTP client replaceable so the Flutter tests could supply responses without a running backend. On the FastAPI side I changed request processing and wrote tests for submission and retrieval.
+I separated three operations that can fail independently. The service can accept a request and later fail to process it. Processing can finish and the report can still be unavailable for download.
+
+| User action | What I checked in the original test code |
+|---|---|
+| Submit a request | The Flutter service reads the ID from an acceptance response and rejects an unexpected response. |
+| Check the status | The client stops polling when processing succeeds or reports a failure. |
+| Open the result | The API tests cover retrieving a report and requesting one that does not exist. |
+
+I made the Flutter HTTP client replaceable so the tests could supply those responses without a live service. On the FastAPI side I changed request processing and wrote submission and retrieval tests. The receipt lets a user check an existing job. It does not guarantee that the server will detect duplicate submissions.
 
 The walkthrough uses a simulated service and a synthetic grid. [Read about the team’s research](https://github.com/Me-AU/GeMorph/blob/main/RESEARCH.md) for the work behind the app.

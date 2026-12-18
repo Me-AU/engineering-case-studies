@@ -1,12 +1,14 @@
-# Directory data quality
+# Reconciling mortgage loan officer directories
+
+<a name="directory-data-quality"></a>
 
 <a name="reconciling-a-directory-by-stable-identifiers"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-In the fictional directory below, three observations become one group and one exception. The exception matters just as much as the match. Grouping everyone with a blank registration number would give unrelated people the same identity.
+A lender needed a directory of mortgage loan officers that would count each license once. I collected the directory entries, standardized licensing IDs and checked for missing or conflicting identifiers.
 
-I collected directory entries, standardized registration numbers and checked the export for missing keys and collisions. Even when two numbers matched after cleanup, the records could disagree about the region.
+The cleaned export contained **615 rows**. I found 614 distinct populated license IDs and one blank. That final record needed a separate identity check before anyone could count it as another officer.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

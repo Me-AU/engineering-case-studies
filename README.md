@@ -4,14 +4,14 @@
 
 ## Start here
 
-For an engineering review, start with [source code and experiments](https://github.com/Me-AU/Me-AU/blob/main/WORK-SAMPLES.md). For an example of what I deliver to a client, see [market research and data systems](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md#client-work). The five stories below introduce the systems behind these 37 shorter studies.
+**[Inspect the code](https://github.com/Me-AU/Me-AU/blob/main/WORK-SAMPLES.md)** for experiments and recovery tests. **[See client work](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md#client-work)** for research datasets, sales analysis and executive email automation. These five project stories introduce the 37 cases below.
 
 | Project | What you can explore |
 |---|---|
 | [GeMorph](https://me-au.github.io/engineering-case-studies/story-geomorph.html) | From the NUST prototype to a startup, with a [3D reconstruction check](cases/mesh-diagnostics.md) and a reporting app. |
 | [Investigative AI](https://me-au.github.io/engineering-case-studies/story-investigation.html) | Follow a case through search and [statement review](cases/evidence-review.md). Remove a source and see what still holds. |
 | [Solar performance](https://me-au.github.io/engineering-case-studies/story-solar.html) | See how I selected an [operating model](cases/industrial-signal-modeling.md) and compare simulated forecasts across a day. |
-| [Commercial data systems](https://me-au.github.io/engineering-case-studies/story-data.html) | Reconcile two cohorts of research records and examine a [marketplace sales study](cases/marketplace-histories.md). |
+| [Real estate and e-commerce](https://me-au.github.io/engineering-case-studies/story-data.html) | Reconcile two cohorts of research records and examine a [marketplace sales study](cases/marketplace-histories.md). |
 | [Pricegram](https://me-au.github.io/engineering-case-studies/story-pricegram.html) | Follow retailer offers from collection to product search. Change the shipping cost to see where the ranking reverses. |
 
 I’ve included anonymized counts from client work where I can share them. The interactive examples use fictional data.
@@ -25,7 +25,7 @@ I’ve included anonymized counts from client work where I can share them. The i
 The investigation platform handles uncertainty in records. The inbox assistant handles a different kind of uncertainty, deciding when a draft needs the executive’s approval.
 
 - [Investigative AI and evidence review](cases/evidence-review.md) · Keep the supported part of an answer when two documents disagree.
-- [AI assistance for executive email](cases/inbox-workflow.md) · Route an attachment, a draft and a meeting request through Gmail and Calendar.
+- [AI assistance for executive email](cases/inbox-workflow.md) · See which messages an assistant can file and which decisions an executive must approve.
 - [Creative AI and design review](cases/visual-review-workspace.md) · Keep the approved revision attached to its report as a design evolves.
 - [Document retrieval for banking support](cases/coursework-document-retrieval.md) · Inspect the handoff to a banking assistant using a fixed search order.
 - [Teaching Python with email APIs](cases/teaching-automation.md) · Decode an email and handle a missing header using the standard library.
@@ -50,10 +50,10 @@ These projects cover solar PV performance, thermal inspection and video understa
 
 - [Solar PV behavioral digital twin](cases/industrial-signal-modeling.md) · Estimate expected output from solar plant telemetry.
 - [SCADA time-series engineering](cases/industrial-telemetry.md) · Find the training windows a missing quarter hour invalidates.
-- [Industrial computer vision](cases/image-region-extraction.md) · Inspect competing regions before discarding an overlapping detection.
+- [Industrial thermal inspection](cases/image-region-extraction.md) · Follow two neighboring components from a synthetic thermal image to a mask and overlapping detections.
 - [Temporal action segmentation](cases/action-segmentation-batching.md) · Exclude padded frames from a training batch.
-- [Segmentation data delivery](cases/segmentation-labels.md) · Verify the numeric class behind each pixel in a room mask.
-- [Aerial imagery annotation](cases/aerial-annotation-overlap.md) · Flag a possible duplicate in the strip shared by two aerial images.
+- [Interior segmentation samples](cases/segmentation-labels.md) · Inspect hand-labeled masks and review overlays created for a proposal.
+- [Drone imagery annotation](cases/aerial-annotation-overlap.md) · An internship annotation task and a proposed check for the same object in neighboring images.
 
 <a name="data-pipelines-and-reliability"></a>
 
@@ -61,22 +61,22 @@ These projects cover solar PV performance, thermal inspection and video understa
 
 I built systems for acquiring research records, measuring product demand and tracking changes over time. The cases below show the data checks behind the reports.
 
-- [Multi-million-row data acquisition](cases/batch-recovery.md) · Resume a state-by-state collection that saved 4,210,184 rows.
-- [Marketplace sales intelligence](cases/marketplace-histories.md) · See how reconciling retries recovered six qualifying links in a screen of 111,415.
-- [Property data engineering](cases/parcel-change.md) · Find additions, removals and edits in two equal-length snapshots.
-- [Incremental record delivery](cases/recurring-record-exports.md) · Preserve a county’s last successful export through an outage.
-- [Candidate matching and batch verification](cases/candidate-provenance.md) · Keep each lookup result attached to the candidate it verified.
+- [Real estate data acquisition](cases/batch-recovery.md) · Filter property records by state across 4,210,184 saved rows in two cohorts.
+- [Marketplace sales intelligence](cases/marketplace-histories.md) · Compare demand by units and revenue. Of 6,718 distinct effects pedal links, 3,225 showed a sale in 30 days.
+- [Property data engineering](cases/parcel-change.md) · A public-feed demo returned 75 IDs and zero changes on repeat. A separate fixture shows edits and removals.
+- [Incremental data delivery](cases/recurring-record-exports.md) · Simulate a county feed outage without losing the last complete export.
+- [Investor research and email verification](cases/candidate-provenance.md) · Of 3,878 records, 1,666 had a candidate address. I kept each verification result tied to its source.
 - [Retail inventory by size](cases/size-level-inventory.md) · Distinguish a sold-out size from one a shop never listed.
 - [Product catalog engineering](cases/model-specification-tables.md) · Tell a missing listing apart from an omitted specification.
-- [Directory data quality](cases/directory-identity.md) · Handle missing registration IDs before merging records.
-- [Capture operations](cases/capture-run-accounting.md) · Distinguish failed requests from missing screenshots.
-- [Multi-source event aggregation](cases/event-normalization.md) · Resolve a date whose month depends on the publisher’s locale.
-- [Publication date reconciliation](cases/publication-date-audit.md) · Reconcile fallback matches with the original exception list.
-- [Research dataset preparation](cases/early-data-preparation.md) · Preserve both source values when two snapshots disagree.
-- [Regional business listings](cases/regional-listing-reports.md) · Count a listing once even if it appears in two regions.
-- [Job market research](cases/opportunity-research-joins.md) · Enrich a vacancy without losing its place in the original export.
+- [Mortgage lending directories](cases/directory-identity.md) · Reconcile 615 rows with 614 distinct populated license IDs and one unresolved record.
+- [Automated screenshot collection](cases/capture-run-accounting.md) · Identify which pages still need a capture after a batch finishes.
+- [Multi-source event aggregation](cases/event-normalization.md) · Flag an ambiguous date until the publisher’s locale is known.
+- [Content audit across 332 dated rows](cases/publication-date-audit.md) · Reconcile search-result dates with unresolved URLs. Original publication dates need separate verification.
+- [Data preparation for credit research](cases/early-data-preparation.md) · I prepared marketplace profile data for a team studying credit scoring for freelancers.
+- [Businesses for sale by region](cases/regional-listing-reports.md) · Four reports covered 1,234 regional entries. Cross-region overlap limits any count of unique businesses.
+- [Recruiting research](cases/opportunity-research-joins.md) · All 100 posting URLs kept their original order as candidate information was added.
 - [Context in social research](cases/contextual-record-review.md) · Interpret a comment in the context of the post it answers.
-- [Outreach operations](cases/campaign-response-ledger.md) · Tie a reply to a particular invitation.
+- [Conference outreach](cases/campaign-response-ledger.md) · Trace replies to invitations and flag ambiguous matches for review.
 
 <a name="product-workflows"></a>
 
@@ -85,7 +85,7 @@ I built systems for acquiring research records, measuring product demand and tra
 At Pricegram, our team brought offers from five stores into one product search. Other projects here cover service design, simulation and collaborative software.
 
 - [E-commerce price intelligence](cases/comparison-records.md) · Compare prices when shipping, condition and warranty terms differ.
-- [Sports news aggregation](cases/sports-feed-mvp.md) · Bring two publishers into one feed with a shared story format.
+- [Sports news aggregation](cases/sports-feed-mvp.md) · A prototype plan for bringing different team channels into one feed.
 - [Discrete-event simulation](cases/parking-flow-simulation.md) · Model the queue that a full car park conceals.
 
 <a name="time-series-and-simulation"></a>
@@ -94,5 +94,5 @@ At Pricegram, our team brought offers from five stores into one product search. 
 
 The financial dashboard gives researchers a watchlist they can export. The opportunity monitor handles recurring work and recovery after an interruption.
 
-- [Financial market analytics](cases/market-research-dashboard.md) · Map futures contracts, compare hourly and daily indicators and export a filtered watchlist.
+- [Futures analytics and chart research](cases/market-research-dashboard.md) · The archive held 7,177 observations across nine symbols. Try a fictional watchlist and read about the separate chart detector.
 - [Persistent monitoring and alerts](cases/scheduled-collection.md) · [Recover due jobs and saved listings together in SQLite](https://github.com/Me-AU/persistent-job-scheduler).

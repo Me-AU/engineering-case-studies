@@ -1,12 +1,16 @@
-# SCADA time-series engineering
+# Preparing solar SCADA data for forecasting
+
+<a name="scada-time-series-engineering"></a>
 
 <a name="preparing-industrial-telemetry-for-analysis"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built the SCADA pipeline that cleaned solar plant readings, checked timestamps and assembled consecutive observations for training. A missing measurement affected more than the row where it belonged.
+One missing solar plant reading can invalidate several training examples. Filling the gap with the next measurement would let a forecasting model see a value that had yet to arrive.
 
-In a quarter-hour forecast, copying the next observation back across a gap would give the model a reading from the future.
+I built a SCADA pipeline to clean readings, check timestamps and assemble windows for solar power forecasting. In the original forecasting notebook I used values from one and two rows back and set the power target three rows ahead. The elapsed time between those rows depends on the timestamps.
+
+The public example uses a separate, simpler rule. On a simulated quarter-hour grid, each target requires its two immediately preceding readings.
 
 **[Explore the readings ↗](https://me-au.github.io/engineering-case-studies/solar.html)** · Interactive example with fictional inputs · [How the solar models use time](https://me-au.github.io/engineering-case-studies/story-solar.html)
 

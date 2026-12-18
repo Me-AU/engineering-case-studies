@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-“Request a replacement card at the records desk.” For a banking support assistant, that sentence belongs in the model’s context when someone asks where to replace a card. I used a fictional document to follow the passage through retrieval.
+For a university banking support project, my team built a document assistant that could retrieve passages from an uploaded file and use them to answer a question. I worked on the Gradio upload interface, document chunking and the notebook connecting vector search to answer generation.
 
-My university team built a document assistant for banking support. I worked across the upload interface, document chunking and the notebook that connected vector search to answer generation.
+Even when the search finds the right instruction, a mix-up between the passage IDs and scores could put the wrong text in front of the generator. I isolated that handoff with a fictional card replacement policy.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

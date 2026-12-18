@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I coordinated two contributors and planned the backend for a sports news prototype. I handed off a collection workflow and proposed a common story format so that feeds from different publishers would fit on one timeline.
+A client building a sports app wanted to bring news from official team channels into a single timeline. I planned the backend, coordinated two contributors and handed off the collection workflow.
 
-The first interface decision concerned four fields. Each story needed its publisher, headline, publication time and a route back to the source.
+I proposed a common format for each story. The publisher and original link let a reader verify the report. The headline and publication time let the app place it on the timeline.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 

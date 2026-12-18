@@ -6,7 +6,7 @@
 
 A shop can have a jacket in stock and still have nothing to sell a customer who needs a large.
 
-My seven exports contained **293 entries for 287 distinct product links**. I followed apparel categories and read the sizes offered on each store’s product pages. Even after accounting for the six extra entries, I still needed to check availability for the size the shopper wanted.
+I collected apparel prices and size availability across three stores. Seven exports contained **293 entries for 287 distinct product links**. The crucial detail was whether a store marked the selected size as sold out or simply omitted it from the listing.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

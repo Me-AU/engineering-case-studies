@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-Our VisionRD hackathon team set out to label every frame of an action sequence. Batching clips of different lengths left a problem at the end of each short clip. How should the loss treat a frame that never existed?
+For the VisionRD hackathon, our team worked on temporal action segmentation, assigning an action label to every frame of a video. When short clips share a batch with longer ones, the training loop needs a way to tell where the footage ends.
 
-I co-designed the training workflow and wrote the notebook and training loop I used to inspect each batch. In this synthetic example, clip B ends one frame before clip A.
+I co-designed the training workflow and wrote the notebook and training loop to inspect how our loader handled those boundaries. In this synthetic batch, clip B ends one frame before clip A.
 
 <a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

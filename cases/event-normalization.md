@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-Is 09/05/25 May 9 or September 5? I kept the publisher’s original date alongside the normalized timestamp so I could revisit an ambiguous event without fetching the page again.
+A ticketing site lists a show on 09/05/25. A calendar lists the same title on May 9. Before combining them, an event aggregator has to account for the possibility that the first publisher means September 5.
 
-My dispatcher routed each publisher’s feed to a dedicated parser. Each parser wrote the same fields, including the original text.
+I built a Python dispatcher that routed each feed to a parser for that publisher. I kept the original date text alongside the normalized fields so I could investigate an ambiguous listing without fetching it again.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-Two meshes with identical vertex positions gave me a useful test. Swap two corners of a triangle in just one mesh. The distance between every pair of matching vertices is still zero, yet the triangle faces the other way.
+**Every point matches. One triangle faces the wrong way.** A distance check gives a perfect zero in this example, even though reversing two corners has flipped a surface normal.
 
-For [GeMorph](https://github.com/Me-AU/GeMorph) I built a workflow that selects aligned meshes, averages corresponding vertices and measures distances between shapes.
+I encountered this risk while building a reference shape for [GeMorph](https://github.com/Me-AU/GeMorph). I averaged corresponding vertices across aligned meshes. The original helper kept the first mesh’s triangles, which could hide a difference in how the other files connected the same points.
 
 **[Adjust the mesh ↗](https://me-au.github.io/engineering-case-studies/geometry.html)** · Interactive example with fictional inputs
 
@@ -26,4 +26,4 @@ Change the second triangle’s face order to (0, 2, 1). The script refuses to av
 
 <a name="my-contribution"></a>
 
-My original helper reused the first mesh’s faces even if the second file listed them in a different order. I added the face-order check in the separate public script. Matching face lists alone cannot establish that vertex 17 represents the same anatomical point.
+I added the face-order check in the separate public script. It catches a mismatch in the triangle list. A harder question remains even if every triangle passes. Does vertex 17 refer to the same anatomical point in both shapes? That has to be established before averaging.

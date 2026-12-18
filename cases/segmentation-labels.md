@@ -1,12 +1,14 @@
-# Segmentation data delivery
+# Interior segmentation samples for an annotation proposal
+
+<a name="segmentation-data-delivery"></a>
 
 <a name="building-and-checking-pixel-level-annotation-masks"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-For a manual room annotation job I delivered two versions of each label map. The training program needed exact class IDs. The person reviewing boundaries needed a color overlay.
+For an interior segmentation proposal, I annotated two rooms by hand. I prepared a grayscale mask for software to read and a transparent color overlay for a person to review against the photograph.
 
-I traced the surfaces by hand and compared the two files at individual pixels. In the fictional room below, the door is the most useful place to check.
+A door is a useful boundary check. If the wall label crosses the frame, the overlay makes the mistake visible. Inspecting a pixel in the mask tells me which class the software will actually read.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
@@ -35,4 +37,4 @@ The door should have zero opacity in the overlay. Reading a display color as a c
 
 <a name="my-contribution"></a>
 
-The original delivery was a manual annotation job. I drew these public examples separately to show how I checked the mask and the overlay.
+I drew this fictional room separately to demonstrate the checks I used on the proposal samples. The masks illustrate manual annotation. They contain no model predictions.

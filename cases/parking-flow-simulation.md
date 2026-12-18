@@ -1,12 +1,14 @@
-# Discrete-event simulation
+# Modeling parking queues in AnyLogic
+
+<a name="discrete-event-simulation"></a>
 
 <a name="tracing-vehicle-arrivals-through-a-parking-simulation"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A full parking lot looks the same on an occupancy chart whether one driver is waiting or twenty.
+A full parking lot looks the same on an occupancy chart whether one driver is waiting or twenty. To understand the delay, we needed to follow each vehicle through the queue.
 
-My university team modeled a parking facility in AnyLogic. I worked on the full path from vehicle arrivals and routing through parking and departure.
+My university team built a discrete-event model of a parking facility in AnyLogic. I worked on the vehicle flow from arrival and routing through parking and departure. In the example below, the key event is the moment a waiting driver can enter.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

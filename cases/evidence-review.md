@@ -6,9 +6,11 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-While correcting an AI answer, our reviewer sometimes introduced a fresh claim. I restricted it to judging statements already in the draft. I also changed how the system handled failed citations so an investigator would still get the verified timeline if the explanation fell apart.
+An investigator can establish when an event happened and still have two credible accounts of why. At GeMorph, our team built an investigative AI platform that lets the investigator follow each claim back to the case records and compare the accounts side by side.
 
-At GeMorph, my team and I built software for investigating case records. I co-designed the search planner, connected structured queries, graph traversal and text retrieval, and built the review and citation logic that lets an investigator open the passage behind each claim.
+I co-designed the search planner and connected three ways of finding evidence within a case. SQL queries establish facts such as times and counts. Graph traversal follows the links between records. Text search finds the passages that explain what happened.
+
+I also built the citation and review logic. When our AI reviewer introduced new claims while correcting an answer, I restricted it to evaluating statements already in the draft. That let us keep a supported timeline even when the explanation failed review.
 
 **[Review a case ↗](https://me-au.github.io/engineering-case-studies/evidence.html)** · Interactive example with fictional inputs · [Follow the investigation from question to answer](https://me-au.github.io/engineering-case-studies/story-investigation.html)
 
@@ -48,7 +50,7 @@ The diagram shows the team system. Here is how I would apply it to the fictional
 
 ## A review bug worth fixing
 
-I treat a proposed correction as a decision about a draft statement. If the reviewer supplies a new explanation of its own, that explanation has never been through the original search and citation checks.
+Our reviewer could introduce an explanation that had never been through the original search. I changed its role so that it can judge existing draft statements only. I also changed how the system handles a failed citation. When the evidence supports a time but leaves the cause unresolved, the investigator still sees the time and the competing accounts.
 
 For Kestrel 17, the distinction is between **what M42 reports** and **what caused the delay**. We can quote M42 accurately even when O06 gives a competing account. The investigator should see both excerpts alongside the timing.
 
@@ -58,7 +60,9 @@ In a local run of the team system, **38 response composition tests passed**, inc
 
 I built the public viewer from scratch around four records and one fixed question. Its ten tests cover citation behavior. You can inspect every decision without a model or a connection to the original platform.
 
-The [separate public evaluation](https://github.com/Me-AU/claim-evidence-tracer/tree/main/evaluation) compares expected and observed results on fictional cases. It runs independently of GeMorph’s platform.
+The [separate public evaluation](https://github.com/Me-AU/claim-evidence-tracer/tree/main/evaluation) asks whether following explicit record links keeps an unrelated train out of the answer. Across all 16 subsets of four fictional records, reading every report gave **12 exact matches** and following links gave **16**. Eight subsets omitted the departure log, so correctly withholding the delay counted toward both totals.
+
+Both methods matched only **3 of 8** additional challenges. The fixed parser missed paraphrases and the linked method depended on accurate links. These results describe the public viewer on invented records. They cannot establish the accuracy of the GeMorph platform or measure the change to its reviewer.
 
 ## Try the evidence trace
 

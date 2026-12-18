@@ -1,12 +1,14 @@
-# Outreach operations
+# Tracking replies to conference invitations
+
+<a name="outreach-operations"></a>
 
 <a name="separating-research-sends-and-conference-replies"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-In a conference outreach project I researched organizations, removed duplicates, prepared contact records and reviewed replies. Some replies in the original reports had no clear link to a particular invitation.
+For a conference outreach project, I researched target organizations, deduplicated contact records and tracked replies so the client could follow up. A reply could tell us that an organization was interested while leaving open which invitation prompted it.
 
-An organization might have received two invitations. Counting its response against both campaigns would give each credit for the same reply.
+Some replies in the reports lacked a clear link to a single invitation. Crediting both campaigns for the same response would inflate their results.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

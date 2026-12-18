@@ -1,12 +1,14 @@
-# Persistent monitoring and alerts
+# Recovering missed searches in a freelance opportunity monitor
+
+<a name="persistent-monitoring-and-alerts"></a>
 
 <a name="scheduled-collection-with-replay-protection"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built an opportunity monitor that ran scheduled searches, filtered listings, saved matches and prepared alerts. Recovery depended on two histories. The schedule told me which searches were due. The item history told me which listings were new.
+I built a local monitor to find freelance opportunities, filter listings and prepare alerts. After an interruption it had to answer two questions independently. Which searches were overdue? Which listings had I already seen?
 
-In the separate public scheduler I save the results and advance the schedule in the same SQLite transaction. If a write fails, the search stays due. If two searches turn up the same opportunity, its saved ID keeps the second run from adding it again.
+In a separate public replay, I used a SQLite transaction to save new listing IDs and advance the schedule together. A failed write leaves the search due. When two searches return the same listing, only the first successful write adds it.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

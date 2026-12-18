@@ -1,4 +1,6 @@
-# Multi-million-row data acquisition
+# Real estate research across 4.2 million records
+
+<a name="multi-million-row-data-acquisition"></a>
 
 <a name="collecting-42-million-rows-across-two-cohorts"></a>
 
@@ -6,9 +8,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-My collection pipeline saved **4,210,184 rows** across two research cohorts for a client. I split the workload by state so that a worker stopping in one state left the other jobs running.
+A lender researching property investors needed to compare markets before opening individual profiles. I built a pipeline that organized property and mortgage information into state files the team could filter. Across two research cohorts, the pipeline saved **4,210,184 rows**.
 
-Within each state I ran requests concurrently. On restart the worker read the URLs already in that state’s output and queued only the remaining inputs.
+I ran each state as an independent job with concurrent requests. If a worker stopped, the others could keep collecting. On restart the worker read the URLs in its state file and queued only the outstanding inputs.
 
 **[Interrupt a job ↗](https://me-au.github.io/engineering-case-studies/batch.html)** · Interactive example with fictional inputs · [How I reconciled two research datasets](https://me-au.github.io/engineering-case-studies/story-data.html)
 

@@ -1,4 +1,6 @@
-# AI assistance for executive email
+# Executive email automation with Gmail and Calendar
+
+<a name="ai-assistance-for-executive-email"></a>
 
 <a name="a-gmail-assistant-for-triage-drafts-and-scheduling"></a>
 
@@ -6,9 +8,11 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I let my executive inbox assistant file routine updates automatically. For a request to approve an attachment, I stopped at a draft. Sending even a two-word answer would make a decision on the executive’s behalf.
+An executive wanted help keeping up with email while retaining control over what went out in her name. I built a Python assistant that reads Gmail threads and attachments, files routine updates, checks Google Calendar and prepares replies in the original conversation.
 
-The Python assistant reads Gmail messages and attachments, prepares replies and checks Google Calendar. The executive decides which replies to edit and send.
+A request for approval stops at a draft. The assistant can read a revised document and prepare a response, but the executive decides whether to approve it.
+
+Project notes record a manual review of **100 recent emails**. After client feedback I adjusted reply length and formatting and addressed cases where the assistant drafted a reply to the executive herself. The notes give a sample size but no acceptance rate.
 
 **[Try the assistant ↗](https://me-au.github.io/engineering-case-studies/inbox.html)** · Interactive example with fictional inputs
 

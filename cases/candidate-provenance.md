@@ -1,12 +1,14 @@
-# Candidate matching and batch verification
+# Matching investors to candidate email addresses
+
+<a name="candidate-matching-and-batch-verification"></a>
 
 <a name="keeping-candidate-provenance-through-batch-verification"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-In my batch verification workflow, I had to account for searches returning several possible matches. I needed to know exactly which candidate a service had checked.
+A lender researching investors needed to distinguish a plausible email address from one that actually belonged to the intended person. I built a workflow that kept each suggested address, its source and its verification result together.
 
-I cleaned the inputs and tracked the source and lookup key with each reply. A positive result belonged to the candidate with that key.
+One batch contained **3,878 research records**. Of those, 1,666 had a recommended address. The verifier marked 661 as OK, 321 as catch-all, 423 as invalid and 261 as unknown. Another 2,212 records had no recommendation. Even an OK result left the question of identity open.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

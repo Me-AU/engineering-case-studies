@@ -1,4 +1,6 @@
-# Financial market research across timeframes
+# Futures screening and financial chart analysis
+
+<a name="financial-market-research-across-timeframes"></a>
 
 <a name="financial-market-analytics"></a>
 
@@ -8,9 +10,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-To screen futures across timeframes, I built a Python dashboard that mapped contracts to exchanges, retrieved prices and calculated indicators for a sortable watchlist and its exports.
+An independent trader wanted to see when a market was rising over one interval and falling over another. I built a Python research dashboard around Interactive Brokers data, with a sortable watchlist, indicator explanations and CSV exports.
 
-The saved histories held **7,177 dated observations across nine symbols**. I kept changes over different intervals in separate columns so a researcher could spot an instrument moving in opposite directions over the two periods.
+I mapped futures contracts to exchanges and kept changes over different timeframes in separate columns. The saved price histories contained **7,177 dated observations across nine symbols**. Keeping the price histories made it possible to check an exported signal against the observations behind it.
 
 **[Inspect the dashboard ↗](https://me-au.github.io/engineering-case-studies/market.html)** · Interactive example with fictional inputs
 
@@ -44,7 +46,11 @@ These selected columns from the interactive example’s day 6 export show the tw
 |---|---:|---:|---:|---:|---:|---:|
 | BIRCH | 6 | 21 | 22 | 18 | −1 | +3 |
 
-I explored pattern detection and notifications in a separate prototype.
+## A separate computer vision prototype for financial charts
+
+The trader also wanted to investigate shapes such as triangles and head-and-shoulders formations. I explored labeled charts and prototyped a detector that takes a chart image and marks a candidate region. The monitoring prototype and saved model weights document that work. I have no validated live detection rate or trading performance to report.
+
+The moving-average replay below uses only numerical closing prices. It illustrates an indicator calculation independently of the image detector.
 
 <details>
 <summary>Technical note · How the moving-average filter works</summary>

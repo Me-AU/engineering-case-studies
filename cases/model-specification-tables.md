@@ -4,7 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a catalog from listings and detail pages and exported model specifications to CSV and a workbook. For each missing value I needed to know whether we had actually reached the model’s page.
+A blank warranty field in a product catalog can mean the manufacturer left it out or the collector never reached the product page. Only one of those cases calls for another download.
+
+I built a catalog from product listings and model pages, then exported the specifications to CSV and a workbook. Matching each listing to its detail record gave me a list of pages to revisit.
 
 | What happened | Next step |
 |---|---|

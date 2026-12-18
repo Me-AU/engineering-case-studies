@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-In this recreated design review, the team approves draft B-2. Reopen an older version and the final report still points to B-2. A later edit to branch B should leave that approval intact too.
+A designer can explore an earlier draft without changing which version the team approved. I built the review interface for a creative AI prototype in React and TanStack, connecting each design session to its revision history and final report.
 
-I built the review views for a creative AI prototype in React and TanStack. I connected the design session, revision history and final report so a designer could trace each decision back to the exact draft.
+In the recreated workflow, the team approves B-2. A reviewer can reopen an earlier draft and still find B-2 in the report. Even if the designer keeps working on branch B, the approval belongs to that specific revision.
 
 **[Open the revision history ↗](https://me-au.github.io/engineering-case-studies/drafts.html)** · Interactive example with fictional inputs
 

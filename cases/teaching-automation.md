@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-In a Python automation lesson I asked a student to predict what an API client would save when an email arrived without a reference header.
+Alongside a client automation project, I taught Python through exercises drawn from the client’s work. One lesson followed an email from an encoded API response to a dictionary ready for export.
 
-We used one encoded message and changed one field at a time. The student could trace each change from the raw bytes to a Python dictionary without connecting a mailbox.
+We changed one field at a time so the student could predict which values the program would save. The exercise runs offline with a single encoded message.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 

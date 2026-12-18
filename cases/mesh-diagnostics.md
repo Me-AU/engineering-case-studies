@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-In GeMorph I wanted to see exactly where a reconstructed facial surface diverged from its reference. A single average gave me no way to locate the worst fit.
+Where did the model lose the shape? In our [GeMorph research](https://github.com/Me-AU/GeMorph/blob/main/RESEARCH.md), a single reconstruction score gave us no way to locate a poor fit on a facial surface.
 
-I co-designed the experiments, prepared reference geometry and measured displacement between corresponding vertices. Mapping those distances back onto the surface made it possible to inspect a local error alongside the average.
+I co-designed the experiments and prepared reference geometry. To see which regions needed attention, I measured the distance between corresponding vertices and colored the surface by that distance. The bright patch below is the part I would inspect first.
 
 **[Adjust the mesh ↗](https://me-au.github.io/engineering-case-studies/geometry.html)** · Interactive example with fictional inputs
 
@@ -16,7 +16,7 @@ I co-designed the experiments, prepared reference geometry and measured displace
 
 **Peak 0.22, mean 0.013.** I deliberately introduced a bump in this synthetic surface. Most of the 1,089 vertices barely moved. The bright patch shows where the change occurred. These values describe the injected error.
 
-In a [separate reconstruction experiment](https://github.com/Me-AU/mesh-fit-diagnostics/tree/main/experiment), I compared a fitted model with a baseline on held-out synthetic surfaces. Neither exercise measures genomic prediction.
+The same question matters when choosing a model. In a [separate compression test](https://github.com/Me-AU/mesh-fit-diagnostics#a-reconstruction-experiment), increasing the number of principal components from six to ten lowered mean error on all 32 altered synthetic surfaces. The worst error **grew on 17 of them**. Neither exercise measures how well genomic information predicts appearance.
 
 <details>
 <summary>Inspect the smaller example and the face-order check</summary>

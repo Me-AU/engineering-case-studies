@@ -1,14 +1,18 @@
-# Context in social research
+# Preserving context in public lending discussions
+
+<a name="context-in-social-research"></a>
 
 <a name="preserving-source-context-for-moderation-and-review"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-**“I’m interested.”** In a fictional museum forum, that reply signals interest in volunteering under one announcement and joining a reading group under another.
+A lender researching rental-property financing wanted to review relevant discussions in public groups. I prepared a comment file and a shortlist that linked back to the original posts. Keeping the date, group and parent post with each comment let a reviewer see what someone was responding to.
+
+Consider **“I’m interested.”** In a fictional museum forum, the same words could refer to volunteering or joining a reading group.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 
-For researchers studying group discussions, I designed a workflow that kept the parent post, date and group reference with each comment. Here are the two observations.
+The two observations below show why the parent post matters.
 
 | Seen in UTC | Parent | Topic |
 |---|---|---|

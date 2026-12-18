@@ -6,9 +6,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-During a computer vision internship I annotated aerial imagery. Overlapping flight tiles gave annotators two views of the same strip of ground.
+A drone photographing adjacent strips of land can capture the same object twice. During a computer vision internship I annotated aerial images and documented how an annotator could check for duplicate marks across overlapping views.
 
-I proposed comparing only the shared strip and sending likely duplicates to an annotator. The two stars below mark a single position in that strip.
+I proposed comparing only the shared strip, aligning the two sets of coordinates and sending likely matches to a person for review. The two stars below mark the same ground position.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 

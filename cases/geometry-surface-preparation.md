@@ -4,9 +4,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-In GeMorph I wanted to inspect changes in appearance separately from changes in facial shape. The simplest comparison held every vertex still.
+A patch of color appears in the wrong place on a 3D face. Did the surface move, or did the renderer sample a different part of the texture?
 
-I first assigned colors to indexed regions. Then I used Blender and UV coordinates to map a material onto the same geometry.
+In [GeMorph](https://github.com/Me-AU/GeMorph/blob/main/RESEARCH.md#trait-and-pigmentation-research), I built two ways to assign color. I could color a region directly by vertex index or use Blender’s UV coordinates to select part of an image. Holding the shape fixed let me isolate the effect of texture placement.
 
 <a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
@@ -22,6 +22,6 @@ The two triangles form a square. Give their corners UV coordinates between zero 
 
 <a name="my-contribution"></a>
 
-I drew this square and checked its two sample points separately from the original research assets.
+I drew this square and checked the sampling rule using synthetic colors. This checks texture placement alone. It tells us nothing about the accuracy of a pigmentation prediction.
 
 Compare the two texture samples with the [displacement map](mesh-diagnostics.md). Here the positions stay fixed and the color changes. In the reconstruction check the color encodes how far each point moved.

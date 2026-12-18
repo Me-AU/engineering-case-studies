@@ -1,4 +1,6 @@
-# Industrial computer vision for thermal inspection
+# Thermal image segmentation for industrial inspection
+
+<a name="industrial-computer-vision-for-thermal-inspection"></a>
 
 <a name="industrial-computer-vision"></a>
 
@@ -6,9 +8,13 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I ran segmentation and inference experiments on industrial thermal images and selected regions for inspection. The hard choice came when two detections overlapped. Did the model find the same piece twice or two pieces side by side?
+Two overlapping detections in a thermal image can represent the same component twice or two neighboring components. Suppress the lower score automatically and an inspector may never see the second component.
 
-Keeping the higher score alone risks hiding the only view of a neighboring object. In the example below, the strip on the right of the second box is where I would look first.
+I ran segmentation and inference experiments on industrial thermal images and selected regions for inspection. The illustration follows the decision from the image through the mask to the candidate regions.
+
+![Illustrative thermal image, segmentation mask and overlapping regions for inspection](../assets/thermal-review.svg)
+
+*The image, mask and boxes are synthetic illustrations. The example below isolates the effect of changing the overlap threshold.*
 
 **[Compare regions ↗](https://me-au.github.io/engineering-case-studies/regions.html)** · Interactive example with fictional inputs
 

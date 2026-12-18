@@ -1,4 +1,6 @@
-# Marketplace sales intelligence
+# Measuring demand for effects pedals from marketplace sales
+
+<a name="marketplace-sales-intelligence"></a>
 
 <a name="screening-111415-links-for-a-music-equipment-sales-study"></a>
 
@@ -6,9 +8,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A client wanted to rank music equipment by units sold and dollar volume. I screened **111,415 distinct marketplace links** and identified **6,718 distinct product links** in the category. Of those, **3,225** showed a sale in the 30-day window.
+Which effects pedals sold the most units, and which generated the most sales revenue? A client wanted both rankings. I started from the marketplace’s product directory so the research could include models with sales history even if no one was currently offering them.
 
-I collected transaction histories in parallel and reconciled retries against the input links. **Six qualifying links** turned up on retry. Checking coverage let me distinguish products with no recorded sales from histories the collector still needed to retrieve.
+I screened **111,415 distinct marketplace links** and collected transaction histories in parallel. Of the **6,718 distinct product links** in scope, **3,225** showed at least one sale over 30 days. The client could sort the report by units sold or dollar volume.
 
 [See how I counted retries and reconciled the two research datasets](https://me-au.github.io/engineering-case-studies/story-data.html)
 
@@ -18,7 +20,7 @@ I collected transaction histories in parallel and reconciled retries against the
 
 ## Reconciling the archived run
 
-The category screen wrote **111,541 attempt rows** for **111,415 distinct links**. The difference was 126 retries. Six were in the category and 120 fell outside it.
+The category screen wrote **111,541 attempt rows** for **111,415 distinct links**. The difference was 126 retries. **Six qualifying links** turned up on retry and 120 fell outside the category. I counted a page with no sales history separately from a page the collector had yet to retrieve.
 
 | History in the 30-day window ending April 10, 2025 | Distinct product links |
 |---|---:|

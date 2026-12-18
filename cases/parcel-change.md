@@ -1,16 +1,20 @@
-# Property data engineering
+# Public parcel monitoring with SQLite · Live-source demo
+
+<a name="property-data-engineering"></a>
 
 <a name="parcel-changes-and-repeatable-delivery"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I kept the previous parcel snapshot intact whenever a new download was incomplete. Otherwise, the change report would list every parcel in the missing portion as a removal.
+I built a public-records demo to test whether running the same collection twice would produce duplicate changes. The first pass over a live county feed returned **75 distinct parcel IDs**. A second pass over the same three pages returned the same IDs and **zero changes**. I simulated the delivery recipient.
 
-My monitoring pipeline compared snapshots in SQLite and produced change reports. I separated import validation from delivery retries so a failed delivery could reuse an export that had already passed validation.
+I kept the previous SQLite snapshot intact whenever a download was incomplete. Otherwise the report could flag every missing parcel as a removal. I also separated import validation from delivery retries so a retry could reuse an export that had already passed validation.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
-In these fictional files, both snapshots contain three rows. Comparing just their lengths would miss every change.
+## Comparing two complete snapshots
+
+The public comparison tool uses separate fictional files. Both snapshots contain three rows. Comparing just their lengths would miss every change.
 
 [Before](https://github.com/Me-AU/parcel-snapshot-diff/blob/main/before.csv) · [After](https://github.com/Me-AU/parcel-snapshot-diff/blob/main/after.csv) · [Expected CSV](https://github.com/Me-AU/parcel-snapshot-diff/blob/main/expected.csv)
 
@@ -29,6 +33,6 @@ A missing source is a different problem. [See what to preserve during an outage]
 
 ## Where the snapshot changes hands
 
-I worked with ZIP and DBF inputs and a paginated public data source. One recorded run fetched three pages of 25 parcel identifiers. I checked the input before comparing it with the previous SQLite state, then prepared a change export and exercised delivery retries with a simulated recipient.
+I worked with ZIP and DBF inputs as well as a paginated public data source. In the live-source demo I validated three pages of 25 identifiers each before comparing them with the previous SQLite state. The second pass tested whether identical input left the change file empty. I exercised delivery retries separately with a simulated recipient.
 
 The public tool isolates the comparison so the expected CSV can be checked line by line.

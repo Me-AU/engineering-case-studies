@@ -1,12 +1,14 @@
-# Job market research
+# Matching job openings to company research
+
+<a name="job-market-research"></a>
 
 <a name="keeping-opportunity-and-company-research-aligned"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-When I joined company research to job postings, I compared the full sequence of posting URLs before and after the join. A missing lookup should leave one vacancy unresolved and every other vacancy in place.
+An executive tracking job openings wanted to know who might be responsible for each vacancy. I joined job postings to company research and checked that the posting URLs stayed in their original order, including vacancies with no match.
 
-Even a spreadsheet with the right number of rows might attach a company to the wrong posting. Here is the smallest example I use to check the order.
+In a saved run of **100 postings**, all 100 URLs stayed aligned. The output included candidate names on 95 rows and profile links on 76. These were leads for further research. A name alone could not establish who owned the hiring decision.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 
@@ -21,6 +23,8 @@ Only the second posting has a research match. An inner join would make the first
 
 For this example I would give each posting an input position, restore that order after the join and check for JOB-1 followed by JOB-2. A row count alone would miss a substitution.
 
-The company export can now contain `CO-9 → North Works`. The separate recruiter export can hold `R-3 → CO-9 · tentative`. There is no evidence connecting R-3 to JOB-2. Keeping those tables separate prevents that inference.
+In separate work I organized recruiting firms and recruiters into linked tables. One firm export held 118 rows and a recruiter export held 1,651. Neither count indicates who was handling any particular vacancy.
+
+In the illustration the company export can contain `CO-9 → North Works`. The separate recruiter export can hold `R-3 → CO-9 · tentative`. There is no evidence connecting R-3 to JOB-2. Keeping those tables separate prevents that inference.
 
 Related checks include [missing directory keys](directory-identity.md) and [verifying several candidates for one row](candidate-provenance.md).

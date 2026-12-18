@@ -4,13 +4,13 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-While adapting a face reconstruction project to Python 3, I traced a startup failure to the renderer’s batch loop. It stopped before it reached the first mesh.
+A legacy 3D face renderer stopped before it drew its first mesh. During a Python 3 port I wanted to know whether the failure even reached the native rendering code.
 
-I isolated the loop without the native renderer. Even a batch of one failed before visiting index 0. I added an empty batch and a larger one to check the boundaries.
+I extracted the Python loop that hands a batch of meshes to the renderer. A one-item batch failed before visiting index 0. That gave me a way to reproduce the error without installing the native library or running a reconstruction model.
 
 <a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
-Under Python 3 the extracted header raised `NameError` on `xrange`. Changing the loop to `for i in range(batch_size):` gives a narrow, testable result.
+Under Python 3 the extracted loop raised `NameError` on `xrange`. Changing the loop to `for i in range(batch_size):` gives a narrow, testable result.
 
 | Batch size | Visited indices |
 |---|---|
