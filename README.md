@@ -4,36 +4,24 @@
 
 ## Start here
 
-I’m Syed Ahsan Ullah Tanweer, technical co-founder of GeMorph. These 37 cases trace decisions I made in research, product development and client work.
+I’m Syed Ahsan Ullah Tanweer, technical co-founder of GeMorph. Our team studies what DNA can tell us about 3D facial shape. These 37 cases trace decisions I made in research, product development and client work.
 
+- **GeMorph research** · [Compare a reconstruction with a prediction](https://github.com/Me-AU/GeMorph/blob/main/RESEARCH.md). The difference matters when the only input available is genomic data.
 - **Investigative AI** · [Follow the search](https://me-au.github.io/engineering-case-studies/story-investigation.html#search) from a misleading match to the reports tied to the right event. Then [withdraw the reports](https://me-au.github.io/engineering-case-studies/story-investigation.html#dispute) and check which claims survive.
-- **Research** · [Compare a reconstruction with a prediction](https://github.com/Me-AU/GeMorph/blob/main/RESEARCH.md). The difference matters when the only input available is genomic data.
 - **Client work** · [Explore the deliverables](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md#client-work) or try an [executive inbox and futures watchlist](https://me-au.github.io/engineering-case-studies/#automation) with fictional inputs.
 - **Software engineering** · [Inspect original code and run independent tests](https://github.com/Me-AU/Me-AU/blob/main/WORK-SAMPLES.md).
 
 | Project | What you can explore |
 |---|---|
-| [Investigative AI](https://me-au.github.io/engineering-case-studies/story-investigation.html) | Follow a case through search and [statement review](cases/evidence-review.md). Remove a source and see what still holds. |
 | [GeMorph](https://me-au.github.io/engineering-case-studies/story-geomorph.html) | From the NUST prototype to a startup, with a [3D reconstruction check](cases/mesh-diagnostics.md) and a reporting app. |
+| [Investigative AI](https://me-au.github.io/engineering-case-studies/story-investigation.html) | Follow a case through search and [statement review](cases/evidence-review.md). Remove a source and see what still holds. |
 | [Real estate and e-commerce](https://me-au.github.io/engineering-case-studies/story-data.html) | [Filter a fictional state file](https://me-au.github.io/engineering-case-studies/story-data.html#state-file) and examine a [marketplace sales study](cases/marketplace-histories.md). |
 | [Solar performance](https://me-au.github.io/engineering-case-studies/story-solar.html) | See how I selected an [operating model](cases/industrial-signal-modeling.md) and compare simulated forecasts across a day. |
 | [Pricegram](https://me-au.github.io/engineering-case-studies/story-pricegram.html) | Follow retailer offers from collection to product search. Change the shipping cost to see where the ranking reverses. |
 
 I’ve included anonymized counts from client work where I can share them. The interactive examples use fictional data.
 
-[AI agents](#ai-agents-and-intelligent-systems) · [3D research](#machine-learning-research-and-3d-vision) · [Industrial AI](#industrial-ai-and-computer-vision) · [Data engineering](#data-engineering-and-intelligence) · [Products](#product-and-software-engineering) · [Market analytics](#financial-analytics-and-automation)
-
-<a name="search-and-review"></a>
-
-## AI agents and intelligent systems
-
-In an investigation, a report can support a claim about what someone said while leaving the cause of an event unresolved. In an inbox, an attachment gives the assistant context for a draft while the executive retains authority to approve it.
-
-- [Investigative AI and evidence review](cases/evidence-review.md) · Keep the supported part of an answer when two documents disagree.
-- [AI assistance for executive email](cases/inbox-workflow.md) · See which messages an assistant can file and which decisions an executive must approve.
-- [Creative AI and design review](cases/visual-review-workspace.md) · Keep the approved revision attached to its report as a design evolves.
-- [Document retrieval for banking support](cases/coursework-document-retrieval.md) · Inspect the handoff to a banking assistant using a fixed search order.
-- [Teaching Python with email APIs](cases/teaching-automation.md) · Decode an email and handle a missing header using the standard library.
+[3D research](#machine-learning-research-and-3d-vision) · [AI agents](#ai-agents-and-intelligent-systems) · [Industrial AI](#industrial-ai-and-computer-vision) · [Data engineering](#data-engineering-and-intelligence) · [Products](#product-and-software-engineering) · [Market analytics](#financial-analytics-and-automation)
 
 <a name="research-and-geometric-learning"></a>
 
@@ -46,6 +34,18 @@ In my [controlled reconstruction experiment](https://github.com/Me-AU/mesh-fit-d
 - [Geometric correspondence](cases/mesh-reference-geometry.md) · Check face ordering before averaging two meshes.
 - [3D appearance and texture mapping](cases/geometry-surface-preparation.md) · Test a material change without moving a vertex.
 - [3D rendering compatibility](cases/renderer-python3.md) · Isolate a Python 3 issue in a legacy mesh renderer.
+
+<a name="search-and-review"></a>
+
+## AI agents and intelligent systems
+
+In an investigation, a report can support a claim about what someone said while leaving the cause of an event unresolved. In an inbox, an attachment gives the assistant context for a draft while the executive retains authority to approve it.
+
+- [Investigative AI and evidence review](cases/evidence-review.md) · Keep the supported part of an answer when two documents disagree.
+- [AI assistance for executive email](cases/inbox-workflow.md) · See which messages an assistant can file and which decisions an executive must approve.
+- [Creative AI and design review](cases/visual-review-workspace.md) · Keep the approved revision attached to its report as a design evolves.
+- [Document retrieval for banking support](cases/coursework-document-retrieval.md) · Inspect the handoff to a banking assistant using a fixed search order.
+- [Teaching Python with email APIs](cases/teaching-automation.md) · Decode an email and handle a missing header using the standard library.
 
 <a name="vision-and-annotation"></a>
 
