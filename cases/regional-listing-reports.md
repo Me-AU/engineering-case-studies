@@ -1,12 +1,14 @@
-# Regional business listings
+# Regional market research on businesses for sale
+
+<a name="regional-business-listings"></a>
 
 <a name="generating-comparable-reports-from-regional-listings"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-To compare asking prices for businesses for sale, researchers needed location and business type alongside the price. I built a collector that organized regional listings into seven-column workbooks so they could compare offers without reopening each page.
+I built a collector that turned regional business listings into seven-column workbooks. Researchers could compare asking prices by location and business type without reopening each listing.
 
-Four reports contained **1,234 regional entries**. Counting unique businesses across the country raised a different question. How could I recognize the same business advertised in two regions when the exports lacked a stable listing ID?
+The four reports contained **1,234 regional entries**. A business could appear in more than one region, and the files lacked a stable listing ID. A national count of unique businesses would need an additional matching step.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 

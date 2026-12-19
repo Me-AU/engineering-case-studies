@@ -1,4 +1,6 @@
-# GeMorph research reports in Flutter and FastAPI
+# GeMorph · Asynchronous report delivery with Flutter and FastAPI
+
+<a name="gemorph-research-reports-in-flutter-and-fastapi"></a>
 
 <a name="gemorphs-research-application"></a>
 
@@ -8,9 +10,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A user could submit a request to our [GeMorph research prototype](https://github.com/Me-AU/GeMorph), close the app during analysis and return later for the finished report. The first thing the app needed to save was the receipt.
+I built the Flutter and FastAPI reporting workflow for our [GeMorph research prototype](https://github.com/Me-AU/GeMorph). Users could submit a request, close the app while the analysis ran and come back for the report.
 
-I built the Flutter app and FastAPI reporting workflow around a persistent request ID. Flutter could use the ID to check progress and retrieve the result without resubmitting the material. I tested submission, status handling and report retrieval separately. An accepted request could still fail during processing.
+A persistent request ID let Flutter check progress and retrieve the result without submitting the material again. I tested submission, status handling and report retrieval separately. The service could accept a request and still fail later in processing.
 
 **[Step through the app ↗](https://me-au.github.io/engineering-case-studies/app.html)** · Interactive example with fictional inputs · [Explore the research behind the prototype](https://me-au.github.io/engineering-case-studies/story-geomorph.html)
 

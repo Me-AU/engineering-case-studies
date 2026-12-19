@@ -1,4 +1,6 @@
-# Tracking replies to conference invitations
+# Attributing conference replies to the right invitation
+
+<a name="tracking-replies-to-conference-invitations"></a>
 
 <a name="outreach-operations"></a>
 
@@ -6,9 +8,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A reply can tell an outreach team to stop following up with an organization while leaving a campaign manager unsure which invitation worked. I researched organizations for a conference, removed duplicate contacts and tracked replies.
+For a conference outreach team, I researched organizations, removed duplicate contacts and tracked replies. The team needed to decide whom to contact again and which invitations deserved credit for a response.
 
-Some replies in the reports lacked a clear link to a single invitation. Counting one reply toward two campaigns would overstate the response.
+A reply can settle the follow-up decision while leaving the campaign attribution unclear. Some replies lacked a link to a specific invitation. Crediting both campaigns would have counted the same response twice.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

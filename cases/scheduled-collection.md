@@ -1,4 +1,6 @@
-# Recovering missed searches in a freelance opportunity monitor
+# Recovering overdue searches without duplicating freelance listings
+
+<a name="recovering-missed-searches-in-a-freelance-opportunity-monitor"></a>
 
 <a name="persistent-monitoring-and-alerts"></a>
 
@@ -6,9 +8,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-After a restart, a freelance opportunity monitor needs to answer two questions. Which searches are overdue? Which listings has the monitor already collected?
+I built a local opportunity monitor that filtered freelance listings and prepared alerts. After an outage, two overdue searches could find the same listing. Both searches needed to finish, and the listing only needed to be saved once.
 
-I built a local monitor that filtered opportunities and prepared alerts. I kept separate histories for scheduled searches and previously collected listings. In a separate public replay I used one SQLite transaction to save new listing IDs and advance the schedule. A failed write leaves the search due, and overlapping searches can save a listing only once.
+I kept separate histories for scheduled searches and collected listings. In the public replay, a single SQLite transaction saves the new IDs and advances the schedule. If the write fails, the search stays due.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

@@ -1,4 +1,6 @@
-# Preparing marketplace data for credit research
+# Freelancer credit research across marketplace datasets
+
+<a name="preparing-marketplace-data-for-credit-research"></a>
 
 <a name="research-dataset-preparation"></a>
 
@@ -6,7 +8,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-In my first professional role, I prepared marketplace profile data for a team studying access to credit for freelancers. The team needed to compare records across sources that used different names for the same fields. I built collection and parsing jobs that could resume after interruptions, reconciled the fields and prepared the tables for the team’s credit scoring research.
+In my first professional role, I built collection and parsing jobs for a team studying credit scoring for freelancers. The jobs could resume after an interruption. I mapped equivalent fields across marketplaces and prepared tables the researchers could use to compare profiles.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

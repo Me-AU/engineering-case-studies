@@ -1,4 +1,6 @@
-# Real estate research across 4.2 million rows
+# State-by-state property research for a lender across 4.2 million rows
+
+<a name="real-estate-research-across-42-million-rows"></a>
 
 <a name="real-estate-research-across-42-million-records"></a>
 
@@ -10,9 +12,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A lender comparing real estate markets wanted to narrow the search by property and mortgage details before opening individual investor profiles. I delivered filterable state files containing **4,210,184 rows** across two potentially overlapping cohorts.
+A lender researched property investors one state at a time. I organized the collection pipeline around that same unit of work and delivered files the team could filter by property and mortgage details. They contained **4,210,184 rows** across two potentially overlapping cohorts.
 
-I made each state an independent collection job. Its output file doubled as a record of progress. If a worker stopped, the other states kept running. On restart, the worker read the URLs already on disk and issued concurrent requests for the remainder.
+Each state’s file doubled as a progress log. If a worker stopped, the other states kept running. On restart, the worker read the URLs already saved for that state and sent concurrent requests for the remaining records.
 
 **[Interrupt a job ↗](https://me-au.github.io/engineering-case-studies/batch.html)** · Interactive example with fictional inputs · [How I reconciled two research datasets](https://me-au.github.io/engineering-case-studies/story-data.html)
 

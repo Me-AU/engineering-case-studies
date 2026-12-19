@@ -1,4 +1,6 @@
-# Interior segmentation samples for an annotation proposal
+# Interior segmentation proposal · Pixel masks and review overlays
+
+<a name="interior-segmentation-samples-for-an-annotation-proposal"></a>
 
 <a name="segmentation-data-delivery"></a>
 
@@ -6,9 +8,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-For an interior segmentation proposal, I hand-labeled two rooms and prepared each sample for two readers. A reviewer could check a transparent overlay against the photograph. Training software could read the integer class at each pixel from a grayscale mask.
+For an interior segmentation proposal, I hand-labeled two rooms and prepared two versions of each annotation. A reviewer could inspect a transparent overlay on the photograph. A training script could read each pixel’s class from a grayscale mask.
 
-The edge of a door is a good place to compare them. The overlay reveals whether the wall label spills across the frame. Checking the same pixel in the mask confirms which class the training code would receive.
+At a doorway, the overlay shows whether the wall label spills across the frame. The corresponding pixel in the mask tells us which class the training code would receive.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

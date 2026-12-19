@@ -1,12 +1,14 @@
-# Temporal action segmentation
+# Training a video action segmenter on clips of unequal length
+
+<a name="temporal-action-segmentation"></a>
 
 <a name="testing-the-action-segmentation-batch-boundary"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-The last frame of a short video creates a training problem. Once the action ends, a batch may still have empty time slots to fill. Give those slots a valid label and the model learns an action that never happened.
+For the VisionRD hackathon, I co-designed our team’s temporal action segmentation workflow and wrote the notebook and training loop. We wanted the model to assign an action to every frame, even when clips in the same batch had different lengths.
 
-For the VisionRD hackathon, our team worked on temporal action segmentation, assigning an action to each frame. I co-designed the training workflow and wrote the notebook and training loop to check where each clip ends. In the synthetic batch below, clip B ends one frame before clip A.
+Shorter clips need padding. If a padded position gets a valid action label, the model trains on a frame that never existed. The synthetic batch below shows the problem where clip B ends one frame before clip A.
 
 <a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

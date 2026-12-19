@@ -1,4 +1,6 @@
-# Public parcel monitoring with SQLite · Live-source demo
+# Monitoring county parcel changes with SQLite · Live-source demo
+
+<a name="public-parcel-monitoring-with-sqlite--live-source-demo"></a>
 
 <a name="property-data-engineering"></a>
 
@@ -6,9 +8,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A county feed that stops halfway through a download can make entire groups of parcels look as though they disappeared. I kept the previous SQLite snapshot intact until the new import passed validation. A delivery retry could reuse that checked export.
+I tested a parcel monitoring workflow against a live county feed. I collected **75 distinct parcel IDs** across three pages, ran the check again and found the same IDs with **zero changes**.
 
-I tested the monitoring workflow against a live county feed. The first pass collected **75 distinct parcel IDs** across three pages. A repeat returned the same IDs and **zero changes**. I tested delivery separately with a simulated recipient.
+A partial download could make an entire group of properties appear to vanish. I kept the previous SQLite snapshot intact until the new import passed validation. I tested delivery retries with a simulated recipient. A retry could reuse the validated export.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

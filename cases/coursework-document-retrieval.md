@@ -1,12 +1,14 @@
-# Document retrieval for banking support
+# A university prototype for answering questions from banking documents
+
+<a name="document-retrieval-for-banking-support"></a>
 
 <a name="retrieving-support-documents-in-a-coursework-assistant"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-When a banking assistant answers a policy question, which paragraphs from the uploaded document actually reach the model? In a university team project I worked on the Gradio upload interface, split documents into passages and connected vector search to answer generation in a notebook.
+My university team built a banking assistant that searched uploaded documents before generating an answer. I worked on the Gradio upload interface, split documents into passages and connected vector retrieval to the generator in a notebook.
 
-A search can rank the right paragraph first and still send the wrong text to the model if the passage IDs and scores fall out of step. I tested that handoff separately using a fictional card replacement policy.
+An error between retrieval and generation can silently change the answer. If passage IDs drift out of order, the search can rank the correct paragraph first and pass a different one to the model. I isolated that step with a fictional card replacement policy.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

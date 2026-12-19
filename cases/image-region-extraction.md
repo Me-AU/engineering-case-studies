@@ -1,4 +1,6 @@
-# Thermal image segmentation for industrial inspection
+# Industrial thermal vision · Preserving neighboring components during segmentation
+
+<a name="thermal-image-segmentation-for-industrial-inspection"></a>
 
 <a name="industrial-computer-vision-for-thermal-inspection"></a>
 
@@ -8,9 +10,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-An inspector reviewing a thermal image sees only the regions that survive filtering. When two neighboring components overlap in the image, removing a supposed duplicate can hide the second component entirely.
+I ran segmentation and inference experiments on industrial thermal images to select regions for inspection. One decision came after detection. Two boxes might identify the same component twice, or they might mark neighboring components.
 
-I ran segmentation and inference experiments on industrial thermal images and selected regions for inspection. To show where a component can drop out, I traced two candidate regions from the mask through the overlap filter in the example below.
+An overlap filter can hide the second component from an inspector. I traced two candidate regions from a mask through the filter in the example below to show where that happens.
 
 ![Illustrative thermal image, segmentation mask and overlapping regions for inspection](../assets/thermal-review.svg)
 

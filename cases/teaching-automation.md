@@ -1,12 +1,14 @@
-# Teaching Python with email APIs
+# Teaching Python through a client’s email workflow
+
+<a name="teaching-python-with-email-apis"></a>
 
 <a name="teaching-python-through-an-automation-workflow"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I turned a client’s email automation workflow into a series of Python lessons. In one exercise the student followed an encoded API response through decoding, header extraction and export to a dictionary.
+I adapted a client’s email automation workflow into Python lessons. In one exercise, the student decoded an API response, extracted message headers and stored the results in a dictionary.
 
-We changed one header at a time and predicted the output before running the code. The version below uses a single offline message with a missing reference header.
+We changed one header at a time and predicted the result before running the code. The offline exercise below uses a single message with a missing reference header.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 

@@ -1,12 +1,14 @@
-# Product catalog engineering
+# Product catalogs · Matching specifications to individual models
+
+<a name="product-catalog-engineering"></a>
 
 <a name="turning-product-families-into-model-level-specification-tables"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A blank warranty cell in a product catalog calls for a decision. Did the manufacturer omit the term, or did the collector miss the entire page?
+I built a product catalog from listings and individual model pages, then exported the specifications to CSV and a workbook. I matched each listing to its saved detail record to decide which pages needed another download.
 
-I built a catalog from product listings and model pages, then exported the specifications to CSV and a workbook. By matching each listing to a saved detail record, I could identify which pages to fetch again and which blanks reflected the source.
+For instance, a missing warranty term could mean the manufacturer left it out. A missing detail record means every specification on that page still needs checking.
 
 | What happened | Next step |
 |---|---|

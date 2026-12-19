@@ -1,4 +1,6 @@
-# Preserving context in public lending discussions
+# Rental property lending research from public discussions
+
+<a name="preserving-context-in-public-lending-discussions"></a>
 
 <a name="context-in-social-research"></a>
 
@@ -6,7 +8,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-For a lender studying rental-property financing, I prepared a file of public comments and a shortlist for review. I kept the group, date and link to the original post with each discussion so the lender could see what prompted a reply before interpreting it.
+I prepared a file of public comments and a shortlist for a lender researching rental property financing. A short reply can mean very different things depending on the offer it answers. I kept the group, date and link to the original post with each discussion so the lender could read it in context.
 
 Consider **“I’m interested.”** In a fictional museum forum, the same words could refer to volunteering or joining a reading group.
 

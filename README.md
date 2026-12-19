@@ -1,25 +1,20 @@
 # Engineering case studies
 
-[Syed Ahsan Ullah Tanweer](https://github.com/Me-AU/) · [Interactive demos](https://me-au.github.io/engineering-case-studies/#demos) · [Source repositories](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md) · [Run the tests](https://github.com/Me-AU/Me-AU/blob/main/WORK-SAMPLES.md)
+I’m [Syed Ahsan Ullah Tanweer](https://github.com/Me-AU/), technical co-founder of GeMorph. These 37 cases cover research, product engineering and client work. The interactive examples use fictional inputs.
 
 ## Start here
 
-I’m Syed Ahsan Ullah Tanweer, technical co-founder of GeMorph. These 37 cases trace decisions I made in research, product development and client work.
+**[Investigative AI](https://me-au.github.io/engineering-case-studies/story-investigation.html#search)** · Trace a keyword match to the wrong event, then follow the right record to two different accounts.
 
-- **Investigative AI** · [Follow the search](https://me-au.github.io/engineering-case-studies/story-investigation.html#search) from a misleading match to the reports tied to the right event. Then [withdraw the reports](https://me-au.github.io/engineering-case-studies/story-investigation.html#dispute) and check which claims survive.
-- **Research** · [Compare a reconstruction with a prediction](https://github.com/Me-AU/GeMorph/blob/main/RESEARCH.md). The difference matters when the only input available is genomic data.
-- **Client work** · [Explore the deliverables](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md#client-work) or try an [executive inbox and futures watchlist](https://me-au.github.io/engineering-case-studies/#automation) with fictional inputs.
-- **Software engineering** · [Inspect original code and run independent tests](https://github.com/Me-AU/Me-AU/blob/main/WORK-SAMPLES.md).
+**[Computational genomics and 3D vision](https://me-au.github.io/engineering-case-studies/story-geomorph.html)** · See how I measured the detail a model lost when it reconstructed a known surface, and what that leaves unanswered about DNA.
 
-| Project | What you can explore |
-|---|---|
-| [Investigative AI](https://me-au.github.io/engineering-case-studies/story-investigation.html) | Follow a case through search and [statement review](cases/evidence-review.md). Remove a source and see what still holds. |
-| [GeMorph](https://me-au.github.io/engineering-case-studies/story-geomorph.html) | From the NUST prototype to a startup, with a [3D reconstruction check](cases/mesh-diagnostics.md) and a reporting app. |
-| [Real estate and e-commerce](https://me-au.github.io/engineering-case-studies/story-data.html) | [Filter a fictional state file](https://me-au.github.io/engineering-case-studies/story-data.html#state-file) and examine a [marketplace sales study](cases/marketplace-histories.md). |
-| [Solar performance](https://me-au.github.io/engineering-case-studies/story-solar.html) | See how I selected an [operating model](cases/industrial-signal-modeling.md) and compare simulated forecasts across a day. |
-| [Pricegram](https://me-au.github.io/engineering-case-studies/story-pricegram.html) | Follow retailer offers from collection to product search. Change the shipping cost to see where the ranking reverses. |
+**[Client work](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md#client-work)** · Compare state-level property research, marketplace demand, futures analytics and executive automation.
 
-I’ve included anonymized counts from client work where I can share them. The interactive examples use fictional data.
+**[Industrial ML](https://me-au.github.io/engineering-case-studies/story-solar.html)** · Estimate healthy solar output or [review overlapping detections](https://me-au.github.io/engineering-case-studies/regions.html) on a thermal image.
+
+**[Product search](https://me-au.github.io/engineering-case-studies/story-pricegram.html)** · Follow a laptop model number from a seller’s catalog to a shopping shortlist.
+
+[Run the code](https://github.com/Me-AU/Me-AU/blob/main/WORK-SAMPLES.md) · [Try 12 demos](https://me-au.github.io/engineering-case-studies/#demos)
 
 [AI agents](#ai-agents-and-intelligent-systems) · [3D research](#machine-learning-research-and-3d-vision) · [Industrial AI](#industrial-ai-and-computer-vision) · [Data engineering](#data-engineering-and-intelligence) · [Products](#product-and-software-engineering) · [Market analytics](#financial-analytics-and-automation)
 
@@ -90,14 +85,14 @@ I built systems for acquiring research records, measuring product demand and tra
 At Pricegram, our team brought offers from five stores into one product search. Other projects here cover service design, simulation and collaborative software.
 
 - [E-commerce price intelligence](cases/comparison-records.md) · Compare prices when shipping, condition and warranty terms differ.
-- [Sports news aggregation](cases/sports-feed-mvp.md) · A prototype plan for bringing different team channels into one feed.
+- [Sports news aggregation](cases/sports-feed-mvp.md) · Backend planning, coordination of two contributors and a handoff for collecting stories from team channels.
 - [Discrete-event simulation](cases/parking-flow-simulation.md) · Model the queue that a full car park conceals.
 
 <a name="time-series-and-simulation"></a>
 
 ## Financial analytics and automation
 
-The financial dashboard gives researchers a watchlist they can export. The opportunity monitor handles recurring work and recovery after an interruption.
+A futures contract can rise over one hour and fall over the day. My Interactive Brokers dashboard kept both moves visible in the exported watchlist.
 
 - [Futures analytics and chart research](cases/market-research-dashboard.md) · The archive held 7,177 observations across nine symbols. Try a fictional watchlist and read about the separate chart detector.
 - [Persistent monitoring and alerts](cases/scheduled-collection.md) · [Recover due jobs and saved listings together in SQLite](https://github.com/Me-AU/persistent-job-scheduler).

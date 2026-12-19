@@ -1,4 +1,6 @@
-# Screenshot collection and retry accounting
+# Reconciling screenshot requests with saved captures after retries
+
+<a name="screenshot-collection-and-retry-accounting"></a>
 
 <a name="capture-operations"></a>
 
@@ -6,9 +8,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a screenshot collection pipeline that tracked a job through to the saved file. A timeout on the first attempt told me little about whether the page was still missing after retries.
+I built a screenshot pipeline and a report that showed which pages still needed a capture. The job log alone could send a successful page back into the queue if its first attempt had timed out.
 
-My report matched each URL to its attempts and archived files. If a later attempt succeeded, I could leave that URL out of the next batch even though its earlier failure still appeared in the log.
+I matched each URL to all its attempts and the files in the archive. A saved capture from a later attempt took the page out of the next batch.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 
