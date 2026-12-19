@@ -1,6 +1,4 @@
-# Building forecast windows from incomplete solar SCADA data
-
-<a name="preparing-solar-scada-data-for-forecasting"></a>
+# Preparing solar SCADA data for forecasting
 
 <a name="scada-time-series-engineering"></a>
 
@@ -8,9 +6,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a pipeline to clean solar plant SCADA readings, check timestamps and prepare training data for power forecasts. In the original notebook I used readings one and two rows back to predict power three rows ahead.
+A forecast target three rows ahead moves farther into the future when a sensor skips a reading. Filling the gap with the next measurement creates a different problem. It can give the model information that was unavailable when the forecast was issued.
 
-One skipped reading can stretch that forecast horizon. Filling the gap with the next measurement can also leak information from the future. I checked the elapsed time between readings to see which observations belonged in each window.
+I built a SCADA pipeline to clean solar plant readings, check timestamps and prepare forecasting windows. In the original notebook I used values from one and two rows back to predict power three rows ahead. Checking the timestamps was how I could tell what time interval those rows actually covered.
 
 The public example uses a separate, simpler rule. On a simulated quarter-hour grid, each target requires its two immediately preceding readings.
 

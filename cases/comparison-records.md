@@ -1,14 +1,12 @@
-# Pricegram and the retailer data behind laptop comparisons
-
-<a name="e-commerce-price-intelligence"></a>
+# E-commerce price intelligence
 
 <a name="preserving-warranty-and-delivery-terms-in-product-comparisons"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-Two different laptop models can list the same Core i5 processor, memory and storage capacity. On [Pricegram’s founding team](https://github.com/Me-AU/pricegram), I co-designed the shopping experience and built crawlers for five Pakistani retailers. My parsers captured the model numbers, specifications and seller terms that buyers needed to compare offers.
+A laptop listed as “Core i5” in a store’s title may have the buyer’s exact memory and storage configuration buried in a table. A search across five stores is only as good as the specifications it can compare.
 
-In [our team’s search example](https://github.com/Me-AU/pricegram#how-a-shopper-finds-a-product), the search engine ranks laptops against seven combinations of three requirements, then checks the shortlisted specifications field by field. Our five-person team reached the NUST FICS 2023 finals.
+As the data engineer on [Pricegram’s founding team](https://github.com/Me-AU/pricegram), I co-designed the shopping experience and built the crawlers for five Pakistani retailers. In [our team’s search example](https://github.com/Me-AU/pricegram#how-a-shopper-finds-a-product), three requirements produce seven possible combinations. The engine ranks candidates across those queries, then checks individual fields. Our five-person team reached the NUST FICS 2023 finals.
 
 Once the configuration matches, buyers still need to compare delivery and warranty terms. I designed this separate example to show when those details change the decision.
 

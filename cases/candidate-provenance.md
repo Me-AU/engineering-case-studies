@@ -1,6 +1,4 @@
-# Property investor research and email verification
-
-<a name="matching-investors-to-candidate-email-addresses"></a>
+# Matching investors to candidate email addresses
 
 <a name="candidate-matching-and-batch-verification"></a>
 
@@ -8,7 +6,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-For a lender researching property investors, I built a workflow that recorded where each suggested email address came from and how the verification service classified it. That gave a reviewer two separate checks. Could the address receive mail? What tied it to this investor?
+A lender researching property investors needed to know why an email address appeared beside a particular name. A verifier could accept the address and still leave the owner’s identity in doubt. I built a workflow that kept the candidate, the source that suggested it and the verification result together.
 
 One batch contained **3,878 research records**. Of those, 1,666 had a recommended address. The verifier marked 661 as OK, 321 as catch-all, 423 as invalid and 261 as unknown. Another 2,212 records had no recommendation. Even an OK result left the question of identity open.
 

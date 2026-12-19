@@ -1,6 +1,4 @@
-# Counting distinct licenses in a mortgage officer directory
-
-<a name="reconciling-mortgage-loan-officer-directories"></a>
+# Reconciling mortgage loan officer directories
 
 <a name="directory-data-quality"></a>
 
@@ -8,9 +6,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I compiled a mortgage loan officer directory for a lender, standardized the licensing IDs and reconciled **615 rows against 614 distinct populated IDs**.
+**615 rows, 614 distinct license IDs and one open question.** Was the row with a blank ID another officer or a repeat of someone already listed?
 
-One row had no ID. Counting it as another officer would assume the very fact the directory needed to establish. That row still needed an identity check.
+I compiled a mortgage loan officer directory for a lender and standardized the licensing IDs. The cleaned export supported a count of distinct populated licenses. Resolving the remaining record required a separate identity check.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

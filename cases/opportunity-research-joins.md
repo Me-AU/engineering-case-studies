@@ -1,6 +1,4 @@
-# Recruiting research · Linking vacancies to potential hiring contacts
-
-<a name="matching-job-openings-to-company-research"></a>
+# Matching job openings to company research
 
 <a name="job-market-research"></a>
 
@@ -8,7 +6,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I joined job postings to company research so an executive could review potential hiring contacts beside each opening. A single unsuccessful lookup could shift every subsequent contact to the wrong vacancy if I combined the files by position. I checked the output against the original sequence of posting URLs.
+An executive wanted potential hiring contacts beside each vacancy. One unsuccessful search could shift every later contact onto the wrong job if I lined up the two lists by position. I joined postings to company research and checked the output against the original sequence of posting URLs.
 
 In a saved run of **100 postings**, all 100 URLs stayed aligned. The output included candidate names on 95 rows and profile links on 76. These were leads for further research. A name alone could not establish who owned the hiring decision.
 

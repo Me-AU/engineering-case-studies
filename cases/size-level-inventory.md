@@ -1,14 +1,12 @@
-# Apparel pricing and stock by size across three stores
-
-<a name="retail-inventory-by-size"></a>
+# Retail inventory by size
 
 <a name="capturing-size-level-stock-across-storefronts"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I collected apparel prices and stock by size across three stores. Shoppers looking for a large jacket can find an item marked available even when only smaller sizes remain.
+A store can advertise a jacket as in stock even when the shopper’s size has sold out. I collected apparel prices and availability by size across three stores so each offer could be checked against a specific purchase.
 
-Seven exports contained **293 entries for 287 distinct product links**. An explicit sold-out label told me a shopper could not buy that size. When a store omitted the size entirely, its availability remained unknown.
+Seven exports contained **293 entries for 287 distinct product links**. A missing size needed its own treatment. If a store omitted size L, I could not tell whether a shopper could buy it. An explicit sold-out label settled the question.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

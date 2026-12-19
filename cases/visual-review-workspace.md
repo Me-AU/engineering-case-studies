@@ -1,14 +1,12 @@
-# Tracking approved design revisions in a creative AI workspace
-
-<a name="creative-ai-and-design-review"></a>
+# Creative AI and design review
 
 <a name="making-visual-draft-decisions-traceable"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a React and TanStack review interface for a creative AI prototype. Each design session had its own revision history so designers could revisit earlier work while the final report kept the exact draft the team approved.
+A designer may keep exploring after a team approves a draft. The final report still needs to show the exact revision everyone signed off on.
 
-In the recreated workflow, the team approves B-2. Reopen an earlier draft, then check the revision that appears in the report.
+I built a React and TanStack interface for a creative AI prototype that kept a separate revision history for each design session. In the recreated workflow below, the team approves B-2. Reopen an earlier draft, then check which revision the report still displays.
 
 **[Open the revision history ↗](https://me-au.github.io/engineering-case-studies/drafts.html)** · Interactive example with fictional inputs
 

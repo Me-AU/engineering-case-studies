@@ -1,6 +1,4 @@
-# Executive inbox automation with Gmail, Calendar and human approval
-
-<a name="executive-email-automation-with-gmail-and-calendar"></a>
+# Executive email automation with Gmail and Calendar
 
 <a name="ai-assistance-for-executive-email"></a>
 
@@ -10,9 +8,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a Python assistant for an executive who wanted to delegate inbox triage and keep control of approvals. It reads Gmail threads and attachments, files routine updates, checks Google Calendar and prepares replies in the original thread.
+An executive wanted to delegate the work of reading routine updates, filing attachments and preparing replies while keeping control of approvals. I built a Python assistant that reads Gmail threads and attachments, files routine updates, checks Google Calendar and prepares a draft in the original thread.
 
-One draft addressed the executive herself. After her feedback, I revised how the assistant handled messages she had sent and adjusted reply length and formatting. When someone requests approval, the executive reviews the draft and decides what to send.
+Client feedback changed the way I handled the conversation. I revised reply length and formatting and addressed cases where the assistant drafted a reply to the executive herself. For approval requests, the executive reviews the draft and decides what to send.
 
 The project notes record a manual review of **100 recent emails**. They give the sample size without an acceptance rate. The [scheduling replay](#replaying-the-scheduling-bug) illustrates the intended behavior for a defect that remains open in the original helper.
 

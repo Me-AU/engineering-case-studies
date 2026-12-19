@@ -1,6 +1,4 @@
-# Drone imagery annotation and a proposed check for duplicate objects
-
-<a name="aerial-annotation--a-proposal-for-reviewing-overlapping-flight-tiles"></a>
+# Aerial annotation · A proposal for reviewing overlapping flight tiles
 
 <a name="aerial-imagery-annotation"></a>
 
@@ -8,9 +6,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I annotated drone imagery during a computer vision internship. Where two passes overlapped, an object near the right edge of one image could reappear near the left edge of the next.
+On adjacent drone passes, the same object can appear on the far right of one image and the far left of the next. During a computer vision internship I annotated aerial imagery and proposed a way to spot possible duplicates.
 
-I proposed aligning the overlapping strips in a shared coordinate system so a reviewer could check likely duplicates. The two stars below mark the same ground position.
+My proposal was to align the coordinates in the strip where the images overlap and send likely matches to a person for review. The two stars below mark the same ground position.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a><a name="my-contribution"></a>
 

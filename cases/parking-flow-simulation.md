@@ -1,6 +1,4 @@
-# Simulating driver wait times in AnyLogic
-
-<a name="modeling-parking-queues-in-anylogic"></a>
+# Modeling parking queues in AnyLogic
 
 <a name="discrete-event-simulation"></a>
 
@@ -8,9 +6,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-My university team built a discrete-event parking simulation in AnyLogic. I worked on routing vehicles from arrival through parking and departure.
+A full car park with one waiting driver has the same occupancy as one with twenty waiting drivers. Estimating delay requires knowing when each driver arrived and when a space opened up.
 
-A full car park can have one driver waiting outside or twenty. To estimate the delay, we needed to track when each driver joined the queue and when a departing vehicle freed a space. The hand calculation below follows one waiting driver.
+My university team built a discrete-event simulation in AnyLogic. I worked on vehicle routing from arrival through parking and departure. The hand calculation below follows a waiting driver until a departing vehicle frees a space.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

@@ -1,6 +1,4 @@
-# Investigative AI at GeMorph · From a case search to a cited answer
-
-<a name="investigative-ai-and-evidence-review"></a>
+# Investigative AI and evidence review
 
 <a name="how-i-trace-an-ai-answer-back-to-case-records"></a>
 
@@ -8,11 +6,11 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A keyword search can find the right phrase in a report about the wrong event. At GeMorph, I co-designed the search planner and connected SQL, graph traversal and text retrieval so investigators could trace an answer back to the records in their case.
+An investigator can establish when an event happened long before the reports agree on why. At GeMorph I build software that lets investigators follow an AI answer back to the case records, compare conflicting accounts and keep the findings that hold up.
 
-The planner can use each result to narrow its next search. A structured query locates the event, links in the graph identify related reports, and a text search within those reports brings the relevant passages together.
+I co-designed the search planner and connected SQL, graph traversal and text retrieval. A result from one search can change the next question. Once the system locates an event, it can narrow the text search to reports linked to that event within the investigator’s case.
 
-I also built the citation and review logic. Our AI reviewer sometimes added an explanation while correcting an answer. I restricted it to checking claims already in the draft. Investigators could keep a verified timeline while comparing competing accounts of the cause.
+I also built the citation and review logic. A reviewer that could rewrite an answer sometimes introduced claims the search had never established. I restricted it to judging statements already in the draft.
 
 **[Review a case ↗](https://me-au.github.io/engineering-case-studies/evidence.html)** · Interactive example with fictional inputs · [Follow the investigation from question to answer](https://me-au.github.io/engineering-case-studies/story-investigation.html)
 

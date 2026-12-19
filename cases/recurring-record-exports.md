@@ -1,14 +1,12 @@
-# Simulating daily property exports during a county feed outage
-
-<a name="incremental-record-delivery"></a>
+# Incremental record delivery
 
 <a name="keeping-incremental-exports-correct-during-a-source-outage"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a three-day simulation of incremental CSV delivery for two fictional counties. On the last day one county stops sending records while a property in the other changes status.
+When one county’s feed goes offline, a subscriber still needs the other county’s updates. Dropping every record missing from today’s download would turn the outage into a false removal notice.
 
-Subscribers still need that update. The collector keeps each county’s last complete records so it can deliver changes from one feed without reporting false removals from the other.
+I built a three-day simulation with fictional counties. The collector keeps each county’s last complete records and sends only changes in the daily CSV. On the final day one county falls silent while a record in the other changes status.
 
 **[Replay the exports ↗](https://me-au.github.io/engineering-case-studies/exports.html)** · Interactive example with fictional inputs
 

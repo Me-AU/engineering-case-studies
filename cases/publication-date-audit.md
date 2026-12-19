@@ -1,14 +1,12 @@
-# Auditing search result dates across 332 content records
-
-<a name="publication-date-reconciliation"></a>
+# Publication date reconciliation
 
 <a name="reconciling-dates-across-two-collection-passes"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I compiled **332 rows** of page titles, URLs and dates for a client’s content audit. The dates came from search results. Establishing when a publisher first released a page would require separate evidence.
+For a client auditing published content, I compiled **332 rows** of titles, URLs and dates visible in search results. Each date recorded what the search engine showed. Establishing when a publisher first released a page would require separate evidence.
 
-I kept a separate file of undated URLs for review. After a second lookup, I matched each recovered date back to the original URL before clearing the exception.
+I kept undated URLs in an exception file for the reviewer. After a second lookup I checked each recovered date against the original URL before clearing the exception.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

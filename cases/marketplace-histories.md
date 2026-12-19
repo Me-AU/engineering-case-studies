@@ -1,6 +1,4 @@
-# Ranking effects pedals by 30-day sales and revenue
-
-<a name="measuring-demand-for-effects-pedals-from-marketplace-sales"></a>
+# Measuring demand for effects pedals from marketplace sales
 
 <a name="marketplace-sales-intelligence"></a>
 
@@ -10,9 +8,9 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A client wanted to know which effects pedals sold the most units and which generated the most revenue over 30 days. A sale could take the last active listing off the market. To include those products, I started with the product directory and collected transaction histories in parallel.
+A client wanted to rank effects pedals by units sold and revenue over 30 days. Starting with active listings risked leaving out pedals that sold during the month and had since disappeared from sale. I started with the marketplace’s product directory.
 
-I screened **111,415 distinct marketplace links**. Of **6,718 distinct product links** in scope, **3,225** showed a sale during the period. The client could rank the same set of products by either measure.
+I screened **111,415 distinct marketplace links** and collected transaction histories in parallel. Of **6,718 distinct product links** in scope, **3,225** showed a sale during the period. The client could compare the leaders by units sold with the leaders by revenue and check whether the same pedals topped both lists.
 
 [See how I counted retries and reconciled the two research datasets](https://me-au.github.io/engineering-case-studies/story-data.html)
 

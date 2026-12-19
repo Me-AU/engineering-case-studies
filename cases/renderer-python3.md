@@ -1,14 +1,12 @@
-# Isolating a Python 3 compatibility bug in a 3D face renderer
-
-<a name="3d-rendering-compatibility"></a>
+# 3D rendering compatibility
 
 <a name="porting-a-face-reconstruction-renderer-to-python-3"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-While porting a legacy face renderer to Python 3, I hit an error before the first 3D mesh appeared. I extracted the loop that passes each mesh in a batch to the renderer and traced a single item through it.
+While porting a legacy 3D face renderer to Python 3, I hit a failure before the first mesh appeared. I wanted the smallest test that could tell me whether the native renderer had even been called.
 
-The loop failed before it reached index 0. That gave me a way to reproduce the error without loading the native rendering library or running a reconstruction model.
+I extracted the loop that passes a batch of meshes to the renderer. A one-item batch failed before visiting index 0, so I could reproduce the problem without the native library or a reconstruction model.
 
 <a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

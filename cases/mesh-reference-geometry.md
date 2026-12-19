@@ -1,14 +1,12 @@
-# Building a reference face from aligned 3D meshes
-
-<a name="geometric-correspondence"></a>
+# Geometric correspondence
 
 <a name="building-a-reference-mesh-from-aligned-shapes"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a reference shape for [GeMorph](https://github.com/Me-AU/GeMorph) by averaging corresponding vertices across aligned meshes. I found that the original helper kept the first mesh’s triangle list even when the second listed a triangle’s corners in reverse order.
+**Every vertex matches. One triangle faces the wrong way.** Swap two corners of a triangle and its surface normal reverses. A check based on vertex distances alone reports zero error.
 
-That reversal can flip the direction a triangle faces while leaving the distance between corresponding vertices at **zero**. I isolated the failure in the two-mesh example below.
+I built a reference shape for [GeMorph](https://github.com/Me-AU/GeMorph) by averaging corresponding vertices across aligned meshes. The original helper reused the first mesh’s triangle list, so the output could look consistent even if an input listed its corners in the opposite order. I isolated that failure in a two-mesh example.
 
 **[Adjust the mesh ↗](https://me-au.github.io/engineering-case-studies/geometry.html)** · Interactive example with fictional inputs
 

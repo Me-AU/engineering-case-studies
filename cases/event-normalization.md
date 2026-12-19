@@ -1,14 +1,12 @@
-# Combining event feeds with different date conventions
-
-<a name="multi-source-event-aggregation"></a>
+# Multi-source event aggregation
 
 <a name="normalizing-event-listings-from-multiple-sources"></a>
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-I built a Python dispatcher that sent each publisher’s event feed to a dedicated parser. The parsers produced a common set of fields and preserved the date exactly as the publisher wrote it.
+An event aggregator can accidentally put a May performance on the September calendar. The date `09/05/25` supports both readings, and two publishers may use different conventions even when they list the same show.
 
-That original text matters when a listing says `09/05/25`. Depending on the publisher’s convention, the same show could land on the calendar in May or September. I could revisit the source date without downloading the listing again.
+I built a Python dispatcher that selected a parser for each publisher. Alongside the fields shared by all feeds, I kept the original date text so I could revisit an ambiguous listing without fetching it again.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 
