@@ -4,7 +4,7 @@
 
 ## Start here
 
-I’m Syed Ahsan Ullah Tanweer, technical co-founder of GeMorph. I co-led the computational work on our team’s DNA-to-Face prototype. We tested how our choice of starting face affected the result. We also built an investigative AI platform for tracing claims to case records.
+I’m Syed Ahsan Ullah Tanweer, technical co-founder of GeMorph. I co-led the computational research behind DNA-to-Face and built the workflow that returned a report. My team and I also built investigative AI. Both projects made us ask which parts of a result we could trace back to the input.
 
 These 37 cases follow decisions I made across research, product development and client delivery. Start with the decision that matters to you, then inspect the code or try the example.
 

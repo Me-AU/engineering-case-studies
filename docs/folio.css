@@ -159,3 +159,21 @@ blockquote{margin:0;font:normal clamp(21px,2.2vw,28px)/1.32 Georgia,serif}
 .diagnosis summary:focus-visible{outline:3px solid #277466;outline-offset:5px}
 .diagnosis details p{margin:.8em 0 0}
 @media(max-width:740px){.pair-grid{grid-template-columns:minmax(0,1fr)}}
+#workflow{margin:3.4rem 0;scroll-margin-top:2rem}
+#workflow h2{margin:.4em 0 .7em}
+.case-flow,.review-pair{padding:0;display:grid;gap:1rem;grid-template-columns:repeat(4,minmax(0,1fr))}
+.case-flow{list-style:none;counter-reset:point}
+.case-flow li{counter-increment:point;padding:1.15rem;background:#edf1ea;border-top:3px solid var(--green)}
+.case-flow li:before{content:counter(point,decimal-leading-zero);font:600 .83rem/1.5 monospace;color:var(--green)}
+.case-flow strong,.case-flow span{display:block}
+.case-flow strong{margin:.55em 0 .25em}
+.case-flow span{font-size:1rem;line-height:1.48}
+.case-flow li:last-child{grid-column:span 2;background:var(--dark);color:white}
+.case-flow li:last-child:before{color:var(--ice)}
+.loop-note{max-width:65ch}
+.review-pair{grid-template-columns:1fr 1fr;margin-top:1.3rem}
+.review-pair>div{padding:1rem 1.25rem;border:1px solid var(--hair)}
+.review-pair p{margin:.3rem 0}
+@media(max-width:930px){.case-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.case-flow,.review-pair{grid-template-columns:1fr}.case-flow li:last-child{grid-column:auto}.case-flow li{padding:.85rem 1rem}.case-flow strong{display:inline;margin-left:.65em}}
+
