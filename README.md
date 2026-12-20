@@ -8,6 +8,8 @@ I’m Syed Ahsan Ullah Tanweer, technical co-founder of GeMorph. I co-led the co
 
 These 37 cases follow decisions I made across research, product development and client delivery. Start with the decision that matters to you, then inspect the code or try the example.
 
+[Study the geometry](https://me-au.github.io/engineering-case-studies/story-geomorph.html#mesh-lab) · [Trace the investigation architecture](https://me-au.github.io/engineering-case-studies/story-investigation.html#architecture) · [Compare laptop offers](https://me-au.github.io/engineering-case-studies/story-pricegram.html#shortlist)
+
 - **GeMorph research** · [Compare a reconstruction with a prediction](https://github.com/Me-AU/GeMorph/blob/main/RESEARCH.md). The difference matters when the only input available is genomic data.
 - **Investigative AI** · [Follow the search](https://me-au.github.io/engineering-case-studies/story-investigation.html#search) from a misleading match to the reports tied to the right event. Then [withdraw the reports](https://me-au.github.io/engineering-case-studies/story-investigation.html#dispute) and check which claims survive.
 - **Client work** · [Explore the deliverables](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md#client-work) or try an [executive inbox and futures watchlist](https://me-au.github.io/engineering-case-studies/#automation) with fictional inputs.

@@ -28,6 +28,8 @@ During evaluation we saw a question pass through the system without a document s
 
 [Follow the seven stages of an investigation](https://me-au.github.io/engineering-case-studies/story-investigation.html#workflow) from a question to a finding the records support.
 
+[Inspect the system architecture](https://me-au.github.io/engineering-case-studies/story-investigation.html#architecture). The planner can send a new lead back through retrieval. The reviewer checks the claims that made it into the draft.
+
 ## From question to checked answer
 
 “How many departures were delayed?” calls for a count. “Why was Kestrel 17 late?” requires a sequence of decisions. The planner can use the records returned by one step to choose what to examine next. Each piece of evidence keeps a reference to its source.

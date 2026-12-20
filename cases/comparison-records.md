@@ -4,6 +4,8 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
+[Try a fictional laptop search](https://me-au.github.io/engineering-case-studies/story-pricegram.html#shortlist). Change the requirements, compare the model numbers and see how delivery changes the total.
+
 A laptop listed as “Core i5” in a store’s title may have the buyer’s exact memory and storage configuration buried in a table. A search across five stores is only as good as the specifications it can compare.
 
 As the data engineer on [Pricegram’s founding team](https://github.com/Me-AU/pricegram), I developed the comparison service with four teammates and built the crawlers for five Pakistani retailers. In [our team’s search example](https://github.com/Me-AU/pricegram#how-a-shopper-finds-a-product), three requirements produce seven possible combinations. The engine ranks candidates across those queries, then checks individual fields. Our five-person team reached the NUST FICS 2023 finals.
