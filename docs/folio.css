@@ -193,5 +193,25 @@ blockquote{margin:0;font:normal clamp(21px,2.2vw,28px)/1.32 Georgia,serif}
 .feedback{position:relative}.feedback:after{content:"";position:absolute;right:-28px;top:36px;bottom:22px;width:28px;border:2px solid #915011;border-left:0;border-radius:0 16px 16px 0;pointer-events:none}
 .feedback:before{content:"◀";position:absolute;right:-10px;top:24px;color:#915011}
 @media(max-width:760px){.lanes,.surfaces,.retrievers{grid-template-columns:1fr}.retrievers{gap:6px}.lab .line{flex-wrap:wrap}.lab fieldset{min-width:0}.lab .surfaces svg{max-height:190px}.circuit{padding-right:24px}.feedback:after{right:-20px;width:20px}.feedback:before{right:-9px}}
-
-
+/* Research comparison and retail field checks */
+#report{scroll-margin-top:20px}
+.offers16{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(166px,100%),1fr));gap:12px}
+.offers16>div{padding:14px;background:#fffdf6;border-radius:12px;border:1px solid #9cb8ad}
+.offers16>div[data-excluded=true]{background:transparent;border-style:dashed}
+.offers16 strong{font-size:.87rem;color:#086249}
+.offers16 [data-excluded=true] strong{color:#834019}
+@media(max-width:760px){
+ #mesh-lab .surfaces{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}
+ #mesh-lab .surfaces>div{padding:7px;font-size:.9rem}
+ #mesh-lab .surfaces>div:last-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(62px,1fr) 67%;align-items:center}
+ #mesh-lab .surfaces svg{max-height:135px}
+ #mesh-lab .line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+ #mesh-lab .line label{grid-column:1/-1;margin:0}
+ #flatten{width:100%;min-width:0}
+ #mesh-lab .key,#residual{font-size:.9rem;margin:10px 0}
+ .offers16{grid-template-columns:1fr;gap:7px}
+ .offers16>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px;padding:11px}
+ .offers16 p{grid-column:1/-1;grid-row:2;font-size:.85rem;margin:0}
+ .offers16 p br{display:block}
+ .offers16 strong{font-size:.77rem;max-width:12ch;text-align:right}
+}
