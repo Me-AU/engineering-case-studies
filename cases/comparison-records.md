@@ -27,6 +27,10 @@ A price sort puts B first. A filter for a documented one-year warranty returns A
 
 [Try a different pair in the Pricegram crawler](https://github.com/Me-AU/pricegram-crawler) · [Compare size-level stock](size-level-inventory.md)
 
+## Testing the shopping experience
+
+The 2023 FICS finalist project led to a [follow-up study in 2024](https://github.com/Me-AU/pricegram#testing-pricegram). We asked students to locate a saved product and find price history. Those tasks tested whether a shopper could return to a comparison after the first search. They offer no measure of sales or conversion.
+
 ## Related extraction prototype
 
 In an independent electronics study, I checked exported shipping and warranty terms against the original store pages. A saved JSON sample contains 14 laptop records. It shows the fields available for comparison without establishing coverage across stores.

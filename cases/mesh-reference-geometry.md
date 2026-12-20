@@ -16,6 +16,8 @@ First, keep the corner order fixed and move just one vertex between two triangle
 
 ![Two input triangles and the resulting mean shape](../assets/mesh-reference-mean.png)
 
+**Why the reference mattered** · In [DNA-to-Face](https://me-au.github.io/engineering-case-studies/story-geomorph.html#starting-face), a group-specific reference could improve the fit when the correct group was known. Using a common reference removed that assumption. Before either comparison, we had to know we were averaging corresponding points.
+
 ## Reproduce the example
 
 Run [the standalone script](../demos/mesh-reference-demo.py) with `python mesh-reference-demo.py` on Python 3.10+. The face remains (0, 1, 2).

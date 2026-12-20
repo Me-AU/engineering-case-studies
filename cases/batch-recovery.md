@@ -20,6 +20,8 @@ I made each state an independent collection job. Its output file doubled as a re
 
 <a name="my-contribution"></a>
 
+**What the lender received** · Each file let the team narrow a market by property and mortgage details before reviewing individual profiles. The row total describes the records delivered. The two groups can overlap, so the total cannot tell us how many distinct investors the lender reached.
+
 ## The original collection job
 
 ~~~mermaid

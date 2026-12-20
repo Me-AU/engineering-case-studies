@@ -146,3 +146,16 @@ blockquote{margin:0;font:normal clamp(21px,2.2vw,28px)/1.32 Georgia,serif}
   .trace button { flex:1 1 115px; padding:6px 8px }
   .trace button:last-child { flex-basis:100% }
 }
+
+.study-pair{margin:2.6rem 0 3.3rem}
+.study-pair h2{max-width:26em}
+.pair-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.3rem 0}
+.pair-grid h3{margin:.55rem 0}
+.paths{display:grid;gap:.5rem;padding:.85rem 0}
+.paths span{background:#e1eee9;color:#133f38;padding:.64rem .75rem;border-left:3px solid #277466;font-size:clamp(.88rem,1.45vw,1rem);line-height:1.45}
+.pair-grid>div+div .paths span{background:#f5ebd5;border-color:#956622;color:#563c18}
+.diagnosis details{padding:.85rem 0;border-bottom:1px solid #93ada5}
+.diagnosis summary{cursor:pointer;font-weight:700;color:#175e55}
+.diagnosis summary:focus-visible{outline:3px solid #277466;outline-offset:5px}
+.diagnosis details p{margin:.8em 0 0}
+@media(max-width:740px){.pair-grid{grid-template-columns:minmax(0,1fr)}}

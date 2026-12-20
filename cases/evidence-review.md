@@ -12,6 +12,12 @@ I co-designed the search planner and connected SQL, graph traversal and text ret
 
 I also built the citation and review logic. A reviewer that could rewrite an answer sometimes introduced claims the search had never established. I restricted it to judging statements already in the draft.
 
+### When “insufficient evidence” hides two different failures
+
+During evaluation we saw a question pass through the system without a document search. In a separate test, the system found useful material but still failed to answer. The first problem called for inspecting the route the planner took. The second called for comparing the retrieved passages with the claims that survived into the answer.
+
+[Walk through both failures with fictional records](https://me-au.github.io/engineering-case-studies/story-investigation.html#diagnosis). We evaluated these stages separately because a low answer score alone couldn’t tell us which part to revisit.
+
 **[Review a case ↗](https://me-au.github.io/engineering-case-studies/evidence.html)** · Interactive example with fictional inputs · [Follow the investigation from question to answer](https://me-au.github.io/engineering-case-studies/story-investigation.html)
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>

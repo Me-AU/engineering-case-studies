@@ -4,7 +4,7 @@
 
 ## Start here
 
-I’m Syed Ahsan Ullah Tanweer, technical co-founder of GeMorph. My team and I developed a research prototype to study what DNA can tell us about 3D facial shape. We also built an investigative AI platform for tracing claims to case records.
+I’m Syed Ahsan Ullah Tanweer, technical co-founder of GeMorph. I co-led the computational work on our team’s DNA-to-Face prototype. We tested how our choice of starting face affected the result. We also built an investigative AI platform for tracing claims to case records.
 
 These 37 cases follow decisions I made across research, product development and client delivery. Start with the decision that matters to you, then inspect the code or try the example.
 
