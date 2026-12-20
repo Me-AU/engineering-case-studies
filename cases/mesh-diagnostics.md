@@ -6,7 +6,7 @@
 
 A low average reconstruction error can hide the loss of a distinctive facial feature. In our [GeMorph research](https://github.com/Me-AU/GeMorph/blob/main/RESEARCH.md), I needed a way to locate the areas that warranted a closer look.
 
-I co-designed the experiments and prepared the reference geometry. I measured distances between corresponding vertices and mapped those distances back onto the surface. That let me inspect the shape a model could reconstruct when it already had the mesh as input. Predicting a shape from genomic data requires a separate evaluation.
+My teammates and I developed the prototype and evaluated its reconstructions. I co-designed the experiments and prepared the reference geometry. I measured distances between corresponding vertices and mapped those distances back onto the surface. That let me inspect the shape a model could reconstruct when it already had the mesh as input. Predicting a shape from genomic data requires a separate evaluation.
 
 **[Adjust the mesh ↗](https://me-au.github.io/engineering-case-studies/geometry.html)** · Interactive example with fictional inputs
 

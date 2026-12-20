@@ -4,7 +4,9 @@
 
 ## Start here
 
-I’m Syed Ahsan Ullah Tanweer, technical co-founder of GeMorph. Our team studies what DNA can tell us about 3D facial shape. These 37 cases trace decisions I made in research, product development and client work.
+I’m Syed Ahsan Ullah Tanweer, technical co-founder of GeMorph. My team and I developed a research prototype to study what DNA can tell us about 3D facial shape. We also built an investigative AI platform for tracing claims to case records.
+
+These 37 cases follow decisions I made across research, product development and client delivery. Start with the decision that matters to you, then inspect the code or try the example.
 
 - **GeMorph research** · [Compare a reconstruction with a prediction](https://github.com/Me-AU/GeMorph/blob/main/RESEARCH.md). The difference matters when the only input available is genomic data.
 - **Investigative AI** · [Follow the search](https://me-au.github.io/engineering-case-studies/story-investigation.html#search) from a misleading match to the reports tied to the right event. Then [withdraw the reports](https://me-au.github.io/engineering-case-studies/story-investigation.html#dispute) and check which claims survive.

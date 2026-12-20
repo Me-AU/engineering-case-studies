@@ -4,7 +4,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-For a client’s sports news app, I planned the backend, coordinated two contributors and handed off the collection workflow. One decision shaped the first release I proposed. Fans should be able to follow news across teams and open the official source of any headline.
+For a client’s sports news app, I planned the backend, coordinated two contributors and handed off the collection workflow. I scoped the proposed first release around a fan’s ability to follow several teams and open the official source for each headline.
 
 I proposed a shared record for every team channel. A headline and publication time would put the story on the timeline. The publisher and original link would let a reader check the announcement.
 

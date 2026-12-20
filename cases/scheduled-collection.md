@@ -8,7 +8,7 @@
 
 After a restart, a freelance opportunity monitor needs to answer two questions. Which searches are overdue? Which listings has the monitor already collected?
 
-I built a local monitor that filtered opportunities and prepared alerts. I kept separate histories for scheduled searches and previously collected listings. In a separate public replay I used one SQLite transaction to save new listing IDs and advance the schedule. A failed write leaves the search due, and overlapping searches can save a listing only once.
+I designed and built the local monitor to find relevant opportunities, filter repeat listings and prepare alerts. I kept separate histories for scheduled searches and previously collected listings. In a separate public replay I used one SQLite transaction to save new listing IDs and advance the schedule. A failed write leaves the search due, and overlapping searches can save a listing only once.
 
 <a name="what-the-design-enables"></a><a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

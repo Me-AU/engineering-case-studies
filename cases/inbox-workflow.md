@@ -10,7 +10,7 @@
 
 An executive wanted to delegate the work of reading routine updates, filing attachments and preparing replies while keeping control of approvals. I built a Python assistant that reads Gmail threads and attachments, files routine updates, checks Google Calendar and prepares a draft in the original thread.
 
-Client feedback changed the way I handled the conversation. I revised reply length and formatting and addressed cases where the assistant drafted a reply to the executive herself. For approval requests, the executive reviews the draft and decides what to send.
+A draft addressed to the executive herself revealed a problem with how the assistant interpreted a thread. I revised that behavior and adjusted reply length and formatting after her feedback. She reviews approval requests and decides what to send.
 
 The project notes record a manual review of **100 recent emails**. They give the sample size without an acceptance rate. The [scheduling replay](#replaying-the-scheduling-bug) illustrates the intended behavior for a defect that remains open in the original helper.
 

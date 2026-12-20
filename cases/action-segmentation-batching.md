@@ -6,7 +6,7 @@
 
 The last frame of a short video creates a training problem. Once the action ends, a batch may still have empty time slots to fill. Give those slots a valid label and the model learns an action that never happened.
 
-For the VisionRD hackathon, our team worked on temporal action segmentation, assigning an action to each frame. I co-designed the training workflow and wrote the notebook and training loop to check where each clip ends. In the synthetic batch below, clip B ends one frame before clip A.
+For the VisionRD hackathon, my teammates and I developed a temporal action segmentation pipeline, assigning an action to each frame. I co-designed the training workflow and wrote the notebook and training loop to check where each clip ends. In the synthetic batch below, clip B ends one frame before clip A.
 
 <a name="example-with-invented-inputs"></a><a name="architecture"></a><a name="verification"></a>
 

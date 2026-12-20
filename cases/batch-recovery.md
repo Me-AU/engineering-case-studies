@@ -10,7 +10,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A lender comparing real estate markets wanted to narrow the search by property and mortgage details before opening individual investor profiles. I delivered filterable state files containing **4,210,184 rows** across two potentially overlapping cohorts.
+A lender comparing real estate markets wanted to narrow the search by property and mortgage details before opening individual investor profiles. I designed the pipeline and delivered 24 filterable state files containing **4,210,184 rows** across two potentially overlapping cohorts.
 
 I made each state an independent collection job. Its output file doubled as a record of progress. If a worker stopped, the other states kept running. On restart, the worker read the URLs already on disk and issued concurrent requests for the remainder.
 

@@ -10,7 +10,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-A futures contract can climb in the last hour and still close below yesterday’s price. I built a Python dashboard with Interactive Brokers data so an independent trader could spot these reversals across a watchlist, inspect the indicators and export a shortlist to CSV.
+A futures contract can climb in the last hour and still close below yesterday’s price. I designed and built a Python dashboard using Interactive Brokers data so an independent trader could spot these reversals across a watchlist, inspect the indicators and export a shortlist to CSV.
 
 I mapped contracts to exchanges and displayed each timeframe in its own column. The saved price histories contain **7,177 dated observations across nine symbols**. They let me trace an exported figure back to the prices behind it.
 

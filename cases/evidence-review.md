@@ -6,7 +6,7 @@
 
 [Engineering cases](../README.md) · [Project index](https://github.com/Me-AU/Me-AU/blob/main/PROJECTS.md)
 
-An investigator can establish when an event happened long before the reports agree on why. At GeMorph I build software that lets investigators follow an AI answer back to the case records, compare conflicting accounts and keep the findings that hold up.
+An investigator can establish when an event happened long before the reports agree on why. At GeMorph, my team and I designed, built and tested a platform that lets investigators follow an AI answer back to the case records, compare conflicting accounts and keep the findings that hold up.
 
 I co-designed the search planner and connected SQL, graph traversal and text retrieval. A result from one search can change the next question. Once the system locates an event, it can narrow the text search to reports linked to that event within the investigator’s case.
 

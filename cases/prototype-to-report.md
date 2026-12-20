@@ -10,7 +10,7 @@
 
 A user could submit a request to our [GeMorph research prototype](https://github.com/Me-AU/GeMorph), close the app during analysis and return later for the finished report. The first thing the app needed to save was the receipt.
 
-I built the Flutter app and FastAPI reporting workflow around a persistent request ID. Flutter could use the ID to check progress and retrieve the result without resubmitting the material. I tested submission, status handling and report retrieval separately. An accepted request could still fail during processing.
+I developed the research prototype with my teammates. For the Flutter app and FastAPI reporting workflow, I used one persistent request ID to connect submission, status and retrieval. Flutter could use the ID to check progress and retrieve the result without resubmitting the material. I tested submission, status handling and report retrieval separately. An accepted request could still fail during processing.
 
 **[Step through the app ↗](https://me-au.github.io/engineering-case-studies/app.html)** · Interactive example with fictional inputs · [Explore the research behind the prototype](https://me-au.github.io/engineering-case-studies/story-geomorph.html)
 
